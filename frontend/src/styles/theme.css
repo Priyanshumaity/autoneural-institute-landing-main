@@ -1,0 +1,217 @@
+@theme {
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-outfit), "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-surface-border: #E2E8F0;
+  --color-obsidian: #0B1120;
+  --color-ink-secondary: #475569;
+  --color-cobalt: #2563EB;
+  --color-cobalt-hover: #1D4ED8;
+  --color-cobalt-soft: #EFF6FF;
+  --color-cobalt-blush: #DBEAFE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-obsidian);
+    background-color: var(--color-canvas);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-obsidian);
+    overflow-x: clip;
+    font-weight: 500;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.bg-blue-black-gradient {
+  background-image: linear-gradient(135deg, #173B8F 0%, #0B193D 42%, #070B14 100%);
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes reserve-shake {
+  0%, 70%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  74% {
+    transform: translate3d(-4px, 0, 0) rotate(-1.4deg);
+  }
+  78% {
+    transform: translate3d(4px, 0, 0) rotate(1.4deg);
+  }
+  82% {
+    transform: translate3d(-3px, 0, 0) rotate(-1deg);
+  }
+  86% {
+    transform: translate3d(3px, 0, 0) rotate(1deg);
+  }
+  90% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-0.5deg);
+  }
+  94% {
+    transform: translate3d(1.5px, 0, 0) rotate(0.5deg);
+  }
+}
+
+.animate-cta-shake {
+  animation: reserve-shake 3s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  will-change: transform;
+}
+
+.animate-cta-shake:hover,
+.animate-cta-shake:focus-visible {
+  animation-play-state: paused;
+}
+
+@keyframes mentor-stage-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mentor-side-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(0.95);
+  }
+  100% {
+    opacity: 0.96;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mentor-bar-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes human-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) scale(1.01);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) scale(1.03);
+  }
+}
+
+.animate-mentor-stage {
+  animation: mentor-stage-enter 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-mentor-side {
+  animation: mentor-side-enter 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-mentor-progress {
+  transform-origin: left center;
+  animation: mentor-bar-fill 4.5s linear forwards;
+  will-change: transform;
+}
+
+.animate-human-float {
+  animation: human-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Detailed Architectural Hero Blueprint Grid Structure */
+.hero-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.085) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hero-blueprint-grid-major {
+  background-image:
+    linear-gradient(to right, rgba(11, 17, 32, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 17, 32, 0.1) 1px, transparent 1px);
+  background-size: 144px 144px;
+}
+
+.hero-blueprint-dots {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.28) 1.25px, transparent 1.25px);
+  background-size: 144px 144px;
+  background-position: -0.625px -0.625px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,243 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Security Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() &&
+        request.auth.token.email is string &&
+        request.auth.token.email == 'maitypriyanshu998@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+        (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.role in ['admin', 'super_admin'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidWebinarConfig(data) {
+      return data.keys().hasAll([
+          'title', 'originalPriceInr', 'offerPriceInr', 'gstNote',
+          'scheduleDays', 'scheduleTime', 'nextSessionDate',
+          'countdownDeadlineIso', 'offerStatus', 'expiredMessage', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'originalPriceInr', 'offerPriceInr', 'gstNote',
+          'scheduleDays', 'scheduleTime', 'nextSessionDate',
+          'countdownDeadlineIso', 'offerStatus', 'expiredMessage', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 200 &&
+        data.originalPriceInr is number && data.originalPriceInr >= 1 && data.originalPriceInr <= 500000 &&
+        data.offerPriceInr is number && data.offerPriceInr >= 1 && data.offerPriceInr <= 100000 &&
+        data.gstNote is string && data.gstNote.size() <= 200 &&
+        data.scheduleDays is string && data.scheduleDays.size() >= 2 && data.scheduleDays.size() <= 100 &&
+        data.scheduleTime is string && data.scheduleTime.size() >= 2 && data.scheduleTime.size() <= 100 &&
+        data.nextSessionDate is string && data.nextSessionDate.size() <= 100 &&
+        data.countdownDeadlineIso is string && data.countdownDeadlineIso.size() >= 10 && data.countdownDeadlineIso.size() <= 40 &&
+        data.offerStatus in ['active', 'expired', 'closed'] &&
+        data.expiredMessage is string && data.expiredMessage.size() <= 240 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWebinarAccess(data) {
+      return data.keys().hasAll([
+          'liveJoinUrl', 'whatsappCommunityUrl', 'resourceVaultUrl',
+          'emailAutomationEnabled', 'whatsappAutomationEnabled',
+          'reminderHoursBefore', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'liveJoinUrl', 'whatsappCommunityUrl', 'resourceVaultUrl',
+          'emailAutomationEnabled', 'whatsappAutomationEnabled',
+          'reminderHoursBefore', 'updatedAt'
+        ]) &&
+        data.liveJoinUrl is string && data.liveJoinUrl.size() <= 300 &&
+        data.whatsappCommunityUrl is string && data.whatsappCommunityUrl.size() <= 300 &&
+        data.resourceVaultUrl is string && data.resourceVaultUrl.size() <= 300 &&
+        data.emailAutomationEnabled is bool &&
+        data.whatsappAutomationEnabled is bool &&
+        data.reminderHoursBefore is number && data.reminderHoursBefore >= 0 && data.reminderHoursBefore <= 168 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTrainerProfile(data) {
+      return data.keys().hasAll([
+          'name', 'headline', 'featured', 'featuredLabel', 'yearsExperience',
+          'imageUrl', 'linkedinUrl', 'keyAchievement', 'bioSummary', 'displayOrder', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'headline', 'featured', 'featuredLabel', 'yearsExperience',
+          'imageUrl', 'linkedinUrl', 'keyAchievement', 'bioSummary', 'displayOrder', 'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.headline is string && data.headline.size() >= 2 && data.headline.size() <= 200 &&
+        data.featured is bool &&
+        data.featuredLabel is string && data.featuredLabel.size() <= 100 &&
+        data.yearsExperience is string && data.yearsExperience.size() <= 40 &&
+        data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 300 &&
+        data.linkedinUrl is string && data.linkedinUrl.size() >= 10 && data.linkedinUrl.size() <= 300 &&
+        data.keyAchievement is string && data.keyAchievement.size() <= 400 &&
+        data.bioSummary is string && data.bioSummary.size() <= 600 &&
+        data.displayOrder is number && data.displayOrder >= 1 && data.displayOrder <= 100 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBonusResource(data) {
+      return data.keys().hasAll([
+          'code', 'title', 'subtitle', 'description', 'formatLabel', 'displayOrder', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'title', 'subtitle', 'description', 'formatLabel', 'displayOrder', 'updatedAt'
+        ]) &&
+        data.code is string && data.code.size() >= 2 && data.code.size() <= 40 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 160 &&
+        data.subtitle is string && data.subtitle.size() <= 200 &&
+        data.description is string && data.description.size() >= 2 && data.description.size() <= 600 &&
+        data.formatLabel is string && data.formatLabel.size() <= 80 &&
+        data.displayOrder is number && data.displayOrder >= 1 && data.displayOrder <= 50 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRegistrationMirror(data) {
+      return data.keys().hasAll([
+          'registrationCode', 'fullName', 'email', 'mobile', 'currentStatus',
+          'background', 'paymentStatus', 'amountInr', 'razorpayOrderId',
+          'razorpayPaymentId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'registrationCode', 'fullName', 'email', 'mobile', 'currentStatus',
+          'background', 'paymentStatus', 'amountInr', 'razorpayOrderId',
+          'razorpayPaymentId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.registrationCode is string && data.registrationCode.size() >= 4 && data.registrationCode.size() <= 40 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.mobile is string && data.mobile.size() == 10 && data.mobile.matches('^[6-9][0-9]{9}$') &&
+        data.currentStatus in ['Student', 'Working Professional', 'Job Seeker', 'Freelancer', 'Entrepreneur', 'Business Owner', 'Other'] &&
+        data.background is string && data.background.size() <= 300 &&
+        data.paymentStatus in ['pending', 'confirmed', 'failed'] &&
+        data.amountInr is number && data.amountInr >= 1 && data.amountInr <= 100000 &&
+        data.razorpayOrderId is string && data.razorpayOrderId.size() <= 100 &&
+        data.razorpayPaymentId is string && data.razorpayPaymentId.size() <= 100 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /admins/{adminUid} ---
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isBootstrappedAdmin() || (isVerifiedUser() && request.auth.uid == adminUid));
+      allow list: if isBootstrappedAdmin();
+      allow create: if isBootstrappedAdmin() && isValidId(adminUid) && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if isBootstrappedAdmin() && isValidId(adminUid) && isValidAdminUser(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid);
+    }
+
+    // --- Collection: /webinar_config/{configId} (Public read, Admin write) ---
+    match /webinar_config/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(configId) && isValidWebinarConfig(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(configId) && isValidWebinarConfig(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'originalPriceInr', 'offerPriceInr', 'gstNote',
+          'scheduleDays', 'scheduleTime', 'nextSessionDate',
+          'countdownDeadlineIso', 'offerStatus', 'expiredMessage', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // --- Collection: /webinar_access/{accessId} (Admin only — private meeting links) ---
+    match /webinar_access/{accessId} {
+      allow get: if isValidId(accessId) && isAdmin();
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(accessId) && isValidWebinarAccess(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(accessId) && isValidWebinarAccess(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'liveJoinUrl', 'whatsappCommunityUrl', 'resourceVaultUrl',
+          'emailAutomationEnabled', 'whatsappAutomationEnabled',
+          'reminderHoursBefore', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // --- Collection: /trainers/{trainerId} (Public read, Admin write) ---
+    match /trainers/{trainerId} {
+      allow get: if isValidId(trainerId);
+      allow list: if resource.data.displayOrder >= 1;
+      allow create: if isAdmin() && isValidId(trainerId) && isValidTrainerProfile(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(trainerId) && isValidTrainerProfile(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'headline', 'featured', 'featuredLabel', 'yearsExperience',
+          'imageUrl', 'linkedinUrl', 'keyAchievement', 'bioSummary', 'displayOrder', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(trainerId);
+    }
+
+    // --- Collection: /bonuses/{bonusId} (Public read, Admin write) ---
+    match /bonuses/{bonusId} {
+      allow get: if isValidId(bonusId);
+      allow list: if resource.data.displayOrder >= 1;
+      allow create: if isAdmin() && isValidId(bonusId) && isValidBonusResource(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(bonusId) && isValidBonusResource(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'title', 'subtitle', 'description', 'formatLabel', 'displayOrder', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(bonusId);
+    }
+
+    // --- Collection: /registrations/{registrationId} (Strict Admin-Only PII Isolation) ---
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId) && isAdmin();
+      allow list: if isAdmin() && resource.data.amountInr >= 1;
+      allow create: if isAdmin() && isValidId(registrationId) && isValidRegistrationMirror(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(registrationId) && isValidRegistrationMirror(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'paymentStatus', 'razorpayOrderId', 'razorpayPaymentId', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

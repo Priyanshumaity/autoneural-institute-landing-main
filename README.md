@@ -1,11 +1,22 @@
-<div align="center">
+# AutoNeural Institute of Technology (AIT) Platform
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Full-stack web platform for **AutoNeural Institute of Technology** built with a **Next.js (JavaScript & React JSX)** frontend and a **Python Django + Django REST Framework** backend.
 
-  <h1>Built with AI Studio</h2>
+## Quick Start
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Install Python dependencies (already configured in `backend/.venv`) and JavaScript dependencies:
+   ```bash
+   npm install
+   ```
+2. Run migrations, seed default AIT data, and launch both Django (`127.0.0.1:8001`) and Next.js (`0.0.0.0:3000`):
+   ```bash
+   npm run dev
+   ```
+3. Run tests and verification checks:
+   ```bash
+   npm run lint
+   npm test
+   npm run build
+   ```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+See `docs/ARCHITECTURE.md` and `docs/API.md` for architecture and API details.

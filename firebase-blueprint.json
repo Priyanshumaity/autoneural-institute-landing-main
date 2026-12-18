@@ -1,0 +1,349 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account mapped to a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "super_admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "WebinarConfig": {
+      "title": "WebinarConfig",
+      "description": "Publicly readable webinar offer, pricing, schedule, and countdown configuration.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "originalPriceInr": {
+          "type": "number"
+        },
+        "offerPriceInr": {
+          "type": "number"
+        },
+        "gstNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "scheduleDays": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "scheduleTime": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "nextSessionDate": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "countdownDeadlineIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "offerStatus": {
+          "type": "string",
+          "enum": ["active", "expired", "closed"]
+        },
+        "expiredMessage": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "originalPriceInr",
+        "offerPriceInr",
+        "gstNote",
+        "scheduleDays",
+        "scheduleTime",
+        "nextSessionDate",
+        "countdownDeadlineIso",
+        "offerStatus",
+        "expiredMessage",
+        "updatedAt"
+      ]
+    },
+    "WebinarAccess": {
+      "title": "WebinarAccess",
+      "description": "Restricted webinar joining link and communication automation settings managed by admins.",
+      "type": "object",
+      "properties": {
+        "liveJoinUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "whatsappCommunityUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "resourceVaultUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "emailAutomationEnabled": {
+          "type": "boolean"
+        },
+        "whatsappAutomationEnabled": {
+          "type": "boolean"
+        },
+        "reminderHoursBefore": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "liveJoinUrl",
+        "whatsappCommunityUrl",
+        "resourceVaultUrl",
+        "emailAutomationEnabled",
+        "whatsappAutomationEnabled",
+        "reminderHoursBefore",
+        "updatedAt"
+      ]
+    },
+    "TrainerProfile": {
+      "title": "TrainerProfile",
+      "description": "Public industry trainer profile displayed on the AutoNeural webinar landing page.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "featuredLabel": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "yearsExperience": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "keyAchievement": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "bioSummary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "displayOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "headline",
+        "featured",
+        "featuredLabel",
+        "yearsExperience",
+        "imageUrl",
+        "linkedinUrl",
+        "keyAchievement",
+        "bioSummary",
+        "displayOrder",
+        "updatedAt"
+      ]
+    },
+    "BonusResource": {
+      "title": "BonusResource",
+      "description": "Free learning resource or perk included with webinar registration.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "formatLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "displayOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "subtitle",
+        "description",
+        "formatLabel",
+        "displayOrder",
+        "updatedAt"
+      ]
+    },
+    "RegistrationMirror": {
+      "title": "RegistrationMirror",
+      "description": "Admin-restricted registration record containing participant PII and server-verified payment status.",
+      "type": "object",
+      "properties": {
+        "registrationCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "mobile": {
+          "type": "string",
+          "pattern": "^[6-9][0-9]{9}$",
+          "maxLength": 15
+        },
+        "currentStatus": {
+          "type": "string",
+          "enum": [
+            "Student",
+            "Working Professional",
+            "Job Seeker",
+            "Freelancer",
+            "Entrepreneur",
+            "Business Owner",
+            "Other"
+          ]
+        },
+        "background": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "failed"]
+        },
+        "amountInr": {
+          "type": "number"
+        },
+        "razorpayOrderId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "razorpayPaymentId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "registrationCode",
+        "fullName",
+        "email",
+        "mobile",
+        "currentStatus",
+        "background",
+        "paymentStatus",
+        "amountInr",
+        "razorpayOrderId",
+        "razorpayPaymentId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized admin role registry keyed by Firebase Auth UID."
+    },
+    "/webinar_config/{configId}": {
+      "schema": {
+        "$ref": "#/entities/WebinarConfig"
+      },
+      "description": "Public webinar schedule, pricing, and countdown configuration."
+    },
+    "/webinar_access/{accessId}": {
+      "schema": {
+        "$ref": "#/entities/WebinarAccess"
+      },
+      "description": "Admin-only webinar access links and communication automation settings."
+    },
+    "/trainers/{trainerId}": {
+      "schema": {
+        "$ref": "#/entities/TrainerProfile"
+      },
+      "description": "Public trainer portfolio items managed by admins."
+    },
+    "/bonuses/{bonusId}": {
+      "schema": {
+        "$ref": "#/entities/BonusResource"
+      },
+      "description": "Public bonus learning resources managed by admins."
+    },
+    "/registrations/{registrationId}": {
+      "schema": {
+        "$ref": "#/entities/RegistrationMirror"
+      },
+      "description": "Admin-only mirrored registration and verified payment records (strictly isolated PII)."
+    }
+  }
+}
