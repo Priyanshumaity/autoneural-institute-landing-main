@@ -4,10 +4,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+bash "$ROOT_DIR/scripts/ensure-python-deps.sh"
 PYTHON_BIN="$ROOT_DIR/backend/.venv/bin/python"
-if [ ! -x "$PYTHON_BIN" ]; then
-  PYTHON_BIN="$(command -v python3)"
-fi
 
 if [ -x "$ROOT_DIR/node_modules/.bin/next" ]; then
   NEXT_BIN="$ROOT_DIR/node_modules/.bin/next"
@@ -26,11 +24,24 @@ export DJANGO_INTERNAL_URL="${DJANGO_INTERNAL_URL:-http://127.0.0.1:8001}"
 "$PYTHON_BIN" "$ROOT_DIR/backend/manage.py" runserver 127.0.0.1:8001 --noreload >/tmp/ait-django-prod.log 2>&1 &
 DJANGO_PID=$!
 
+NEXT_PID=""
 cleanup() {
+  if [ -n "$NEXT_PID" ] && kill -0 "$NEXT_PID" 2>/dev/null; then
+    kill "$NEXT_PID" 2>/dev/null || true
+  fi
   if kill -0 "$DJANGO_PID" 2>/dev/null; then
     kill "$DJANGO_PID" 2>/dev/null || true
   fi
 }
 trap cleanup EXIT INT TERM
 
-exec "$NEXT_BIN" start "$ROOT_DIR/frontend" -H 0.0.0.0 -p 3000
+for _ in $(seq 1 40); do
+  if "$PYTHON_BIN" -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/api/health', timeout=1)" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 0.25
+done
+
+"$NEXT_BIN" start "$ROOT_DIR/frontend" -H 0.0.0.0 -p 3000 &
+NEXT_PID=$!
+wait "$NEXT_PID"
