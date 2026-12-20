@@ -187,22 +187,28 @@
 /* Detailed Architectural Hero Blueprint Grid Structure */
 .hero-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.085) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 99, 235, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.1) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 .hero-blueprint-grid-major {
   background-image:
-    linear-gradient(to right, rgba(11, 17, 32, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 17, 32, 0.1) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 17, 32, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 17, 32, 0.11) 1px, transparent 1px);
   background-size: 144px 144px;
 }
 
 .hero-blueprint-dots {
-  background-image: radial-gradient(rgba(37, 99, 235, 0.28) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(rgba(245, 158, 11, 0.45) 1.5px, transparent 1.5px);
   background-size: 144px 144px;
-  background-position: -0.625px -0.625px;
+  background-position: -0.75px -0.75px;
+}
+
+.highlight-marker-amber {
+  background-image: linear-gradient(120deg, rgba(253, 230, 138, 0.72) 0%, rgba(252, 211, 77, 0.85) 100%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 @media (prefers-reduced-motion: reduce) {

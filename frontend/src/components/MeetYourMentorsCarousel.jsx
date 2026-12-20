@@ -79,31 +79,32 @@ export function MeetYourMentorsCarousel({ trainers, config }) {
       onMouseLeave={() => setHoverPaused(false)}
     >
       <div
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-96 w-[760px] rounded-full bg-[#2563EB]/25 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-96 w-[760px] rounded-full bg-[#2563EB]/30 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#1D4ED8]/20 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#F59E0B]/15 blur-3xl"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-3">
-            <span className="hidden sm:block h-px w-10 bg-[#60A5FA]/40" aria-hidden="true" />
-            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#93C5FD]">
+            <span className="hidden sm:block h-px w-10 bg-[#FBBF24]/60" aria-hidden="true" />
+            <span className="rounded-md bg-[#FBBF24]/15 border border-[#FBBF24]/40 px-3 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#FDE68A]">
               Our Industry Mentors
             </span>
-            <span className="hidden sm:block h-px w-10 bg-[#60A5FA]/40" aria-hidden="true" />
+            <span className="hidden sm:block h-px w-10 bg-[#FBBF24]/60" aria-hidden="true" />
           </div>
 
           <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.05]">
-            Learn. <span className="text-[#60A5FA]">Build.</span> Grow.
+            Learn. <span className="text-[#FBBF24]">Build.</span>{' '}
+            <span className="text-[#38BDF8]">10x Faster.</span>
           </h2>
 
-          <p className="mt-3.5 text-sm sm:text-lg font-semibold text-blue-100/85 leading-relaxed">
+          <p className="mt-3.5 text-sm sm:text-lg font-semibold text-blue-100/90 leading-relaxed">
             Live guidance from production engineers, AI architects &amp; founders from{' '}
-            <strong className="text-white font-extrabold underline decoration-[#2563EB] decoration-2 underline-offset-4">
+            <strong className="text-white font-extrabold underline decoration-[#FBBF24] decoration-2 underline-offset-4">
               Microsoft, Jio, McKinsey, FYND, Deloitte, TCS &amp; IIT Kharagpur
             </strong>
             .
@@ -129,16 +130,16 @@ export function MeetYourMentorsCarousel({ trainers, config }) {
                   onClick={() => setActiveIndex(idx)}
                   className={`shrink-0 flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-left transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-[#2563EB] text-white border-[#93C5FD] shadow-[0_12px_28px_-10px_rgba(37,99,235,0.85)]'
-                      : 'bg-white/[0.06] text-blue-100 border-white/15 hover:border-[#60A5FA]/60 hover:bg-white/[0.11]'
+                      ? 'bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] text-[#0B1120] border-[#FDE68A] shadow-[0_12px_28px_-10px_rgba(245,158,11,0.75)]'
+                      : 'bg-white/[0.07] text-blue-100 border-white/15 hover:border-[#38BDF8]/70 hover:bg-white/[0.12]'
                   }`}
                 >
                   <span className="text-xs font-extrabold whitespace-nowrap">{firstName}</span>
                   <span
                     className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold whitespace-nowrap ${
                       isSelected
-                        ? 'bg-[#0B1120] text-[#93C5FD]'
-                        : 'bg-black/30 text-blue-200/80'
+                        ? 'bg-[#0B1120] text-[#FDE68A]'
+                        : 'bg-black/35 text-cyan-200'
                     }`}
                   >
                     {companyTag}
@@ -152,16 +153,16 @@ export function MeetYourMentorsCarousel({ trainers, config }) {
             type="button"
             onClick={() => setUserPaused((p) => !p)}
             aria-label={userPaused ? 'Resume auto-rotating mentors' : 'Pause auto-rotating mentors'}
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.08] px-3 py-2 text-xs font-bold text-blue-100 hover:border-[#60A5FA] hover:text-white transition-colors cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-white/[0.08] px-3 py-2 text-xs font-bold text-cyan-100 hover:border-[#FBBF24] hover:text-white transition-colors cursor-pointer"
           >
             {userPaused ? (
               <>
-                <Play className="h-3.5 w-3.5 text-[#60A5FA]" aria-hidden="true" />
+                <Play className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
                 Auto Play
               </>
             ) : (
               <>
-                <Pause className="h-3.5 w-3.5 text-[#60A5FA]" aria-hidden="true" />
+                <Pause className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
                 Live Auto
               </>
             )}

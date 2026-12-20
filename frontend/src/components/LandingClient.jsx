@@ -72,11 +72,11 @@ export function LandingClient({
         <ScheduleFaqFooter config={config} />
       </main>
 
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#E2E8F0] bg-white/95 backdrop-blur-md px-4 py-2.5 shadow-[0_-8px_24px_-12px_rgba(11,17,32,0.18)]">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t-2 border-[#F59E0B] bg-white/95 backdrop-blur-md px-4 py-2.5 shadow-[0_-8px_24px_-12px_rgba(11,17,32,0.22)]">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#475569]">
-              1-Day Pass + ₹10K Perks
+            <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
+              3-Hr Pass + ₹10.5K Bonuses
             </div>
             <div className="flex items-baseline gap-1.5">
               <span className="font-display text-lg font-extrabold text-[#0B1120] tabular-nums">
@@ -89,7 +89,7 @@ export function LandingClient({
           </div>
           <Link
             href="/#hero-register"
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-2.5 text-sm font-extrabold text-white hover:from-[#1D4ED8] hover:to-[#1E3A8A] transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-4 py-2.5 text-sm font-extrabold text-[#0B1120] hover:brightness-105 transition-all"
           >
             Reserve ₹{config.offerPriceInr} Seat
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

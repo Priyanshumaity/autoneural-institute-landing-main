@@ -42,24 +42,123 @@ export const COHORT_HUMAN_AVATARS = [
   },
 ];
 
+export const AI_TOOL_SHOWCASE = [
+  {
+    tool: 'chatgpt',
+    name: 'ChatGPT (GPT-4o)',
+    role: '24/7 AI Assistant',
+    useCase: 'Prompt engineering, deep client research, SOPs & structured briefs.',
+    ringClass: 'border-emerald-300 bg-gradient-to-br from-emerald-50 to-white',
+    badgeTextClass: 'text-emerald-700',
+  },
+  {
+    tool: 'claude',
+    name: 'Claude Projects',
+    role: 'Writing & Coding AI',
+    useCase: 'High-accuracy documents, strategy decks & rapid app prototyping.',
+    ringClass: 'border-orange-300 bg-gradient-to-br from-orange-50 to-white',
+    badgeTextClass: 'text-orange-700',
+  },
+  {
+    tool: 'excel',
+    name: 'Microsoft Excel AI',
+    role: 'Zero Formula Memorizing',
+    useCase: 'Generate XLOOKUPs, dashboards & clean large data sheets in seconds.',
+    ringClass: 'border-green-300 bg-gradient-to-br from-green-50 to-white',
+    badgeTextClass: 'text-green-700',
+  },
+  {
+    tool: 'powerpoint',
+    name: 'PowerPoint & Deck AI',
+    role: 'Slides Under 60 Sec',
+    useCase: 'Turn raw notes or Word docs into boardroom-ready slide decks fast.',
+    ringClass: 'border-amber-300 bg-gradient-to-br from-amber-50 to-white',
+    badgeTextClass: 'text-amber-700',
+  },
+  {
+    tool: 'gemini',
+    name: 'Google Gemini',
+    role: 'Workspace Copilot',
+    useCase: 'Connect Docs, Gmail, Sheets & live research workflows effortlessly.',
+    ringClass: 'border-blue-300 bg-gradient-to-br from-blue-50 to-white',
+    badgeTextClass: 'text-blue-700',
+  },
+  {
+    tool: 'perplexity',
+    name: 'Perplexity AI',
+    role: 'Cited Research Engine',
+    useCase: 'Complete market research & competitor reports in under 30 minutes.',
+    ringClass: 'border-cyan-300 bg-gradient-to-br from-cyan-50 to-white',
+    badgeTextClass: 'text-cyan-700',
+  },
+  {
+    tool: 'n8n',
+    name: 'n8n Automation',
+    role: 'Autonomous Workflows',
+    useCase: 'Build AI lead routers, WhatsApp alerts & 24/7 CRM pipelines.',
+    ringClass: 'border-rose-300 bg-gradient-to-br from-rose-50 to-white',
+    badgeTextClass: 'text-rose-700',
+  },
+  {
+    tool: 'vscode',
+    name: 'VS Code + AI Coding',
+    role: 'Code With Zero Experience',
+    useCase: 'Build functional web apps, scripts & calculators without prior syntax.',
+    ringClass: 'border-sky-300 bg-gradient-to-br from-sky-50 to-white',
+    badgeTextClass: 'text-sky-700',
+  },
+  {
+    tool: 'canva',
+    name: 'Canva AI Studio',
+    role: 'Brand & Visual Design',
+    useCase: 'Ship client-grade graphics, pitch visuals & ad creatives quickly.',
+    ringClass: 'border-indigo-300 bg-gradient-to-br from-indigo-50 to-white',
+    badgeTextClass: 'text-indigo-700',
+  },
+  {
+    tool: 'make',
+    name: 'Make & Webhooks',
+    role: 'No-Code API Glue',
+    useCase: 'Automate invoices, Notion, Slack, email & lead forms visually.',
+    ringClass: 'border-fuchsia-300 bg-gradient-to-br from-fuchsia-50 to-white',
+    badgeTextClass: 'text-fuchsia-700',
+  },
+  {
+    tool: 'notebooklm',
+    name: 'NotebookLM',
+    role: 'Audio & PDF Intelligence',
+    useCase: 'Turn dense reports & PDFs into instant summaries and Q&A briefs.',
+    ringClass: 'border-teal-300 bg-gradient-to-br from-teal-50 to-white',
+    badgeTextClass: 'text-teal-700',
+  },
+  {
+    tool: 'linkedin',
+    name: 'LinkedIn Growth AI',
+    role: 'Career & 2nd Income',
+    useCase: 'Optimize profiles, interview prep & outbound client lead systems.',
+    ringClass: 'border-blue-300 bg-gradient-to-br from-blue-50 to-white',
+    badgeTextClass: 'text-blue-700',
+  },
+];
+
 export const DEFAULT_WEBINAR_CONFIG = {
-  title: 'AI Productivity, Development & Business Automation — Launch Webinar',
-  checkoutTitle: 'AI PRODUCTIVITY, DEVELOPMENT & BUSINESS AUTOMATION · LAUNCH WEBINAR',
+  title: 'AI Tools, ChatGPT & Workflow Automation — 3-Hour Live Workshop',
+  checkoutTitle: 'AI TOOLS, CHATGPT & WORKFLOW AUTOMATION · 3-HR LIVE WORKSHOP',
   originalPriceInr: 5000,
   offerPriceInr: 9,
   gstLabel: '+ GST',
   gstNote: 'One-time promotional registration fee. No hidden charges or recurring billing.',
   scheduleDays: 'Saturday or Sunday (Pick 1 Day)',
-  saturdayDate: 'Sat, 19 Dec 2026',
-  sundayDate: 'Sun, 20 Dec 2026',
+  saturdayDate: 'Sat, 26 Dec 2026',
+  sundayDate: 'Sun, 27 Dec 2026',
   scheduleTime: '3:00 PM IST',
-  durationLabel: '2 hrs',
+  durationLabel: '3 hrs',
   meetingPlatform: 'Zoom',
   liveJoinUrl: 'https://zoom.us/j/autoneural-ai-cohort',
   whatsappCommunityUrl: 'https://chat.whatsapp.com/autoneural-ai-cohort',
   showJoiningLink: false,
-  nextSessionDate: 'Sun, 20 Dec 2026',
-  countdownDeadlineIso: '2026-12-19T09:30:00.000Z',
+  nextSessionDate: 'Sun, 27 Dec 2026',
+  countdownDeadlineIso: '2026-12-26T18:29:59.000Z',
   offerStatus: 'active',
   expiredMessage:
     'The promotional ₹9 registration window for this cohort has closed. Please check back for the next scheduled session.',
@@ -223,154 +322,113 @@ export const INITIAL_TRAINERS = [
   },
 ];
 
-export const LEARNING_MODULES = [
-  {
-    number: '01',
-    title: 'AI Foundations & Personal Productivity',
-    summary:
-      'Understand modern AI, LLMs, tokens, hallucinations, and human verification across ChatGPT, Claude, Gemini, Perplexity & NotebookLM.',
-    outcomes: [
-      'Explain what AI can and cannot do and map high-value tasks for study or work',
-      'Draft structured emails, proposals, reports & meeting action lists accurately',
-      'Build repeatable weekly planners and simple Standard Operating Procedures (SOPs)',
-    ],
-    toolsCovered: ['ChatGPT', 'Claude', 'Gemini', 'Perplexity', 'NotebookLM'],
-  },
-  {
-    number: '02',
-    title: 'Prompt Engineering & Custom Assistants',
-    summary:
-      'Turn weak ad-hoc prompts into structured prompt templates, JSON/table extraction pipelines, and specialised role assistants.',
-    outcomes: [
-      'Master role, objective, context, input, constraints, and acceptance criteria',
-      'Extract messy enquiries into structured tables, schemas, and spreadsheets',
-      'Configure Custom GPTs, Claude Projects/Skills, and Gemini Gems with guardrails',
-    ],
-    toolsCovered: ['Custom GPTs', 'Claude Projects', 'Gemini Gems', 'Sheets'],
-  },
-  {
-    number: '03',
-    title: 'AI Visual, Presentation & Video Production',
-    summary:
-      'Produce brand-consistent images, pitch decks, voice-led explainers, and short-form content operations pipelines.',
-    outcomes: [
-      'Generate on-brand visuals, mini brand kits, and social creatives responsibly',
-      'Build 5–7 slide executive presentations and one-page decision summaries',
-      'Storyboard short videos, clone/clean narration audio, and ship content calendars',
-    ],
-    toolsCovered: ['Canva', 'ChatGPT Images', 'Runway', 'ElevenLabs', 'CapCut'],
-  },
-  {
-    number: '04',
-    title: 'Data Analysis, n8n Automation & APIs',
-    summary:
-      'Clean business datasets and connect forms, spreadsheets, Gmail, webhooks, and REST APIs inside live n8n workflows.',
-    outcomes: [
-      'Build triggers, conditions, branches, retries, and error logs in n8n',
-      'Understand HTTP methods, JSON mapping, webhooks, API keys, and OAuth',
-      'Connect Google Forms, Google Sheets, and Gmail with transparent test logging',
-    ],
-    toolsCovered: ['n8n', 'Google Sheets', 'Excel', 'Webhooks & APIs', 'Postman'],
-  },
-];
-
 export const INITIAL_BONUSES = [
   {
-    id: 'bonus-certificate',
-    code: 'PERK 01',
-    title: 'AutoNeural Institute of Technology Certificate',
-    subtitle: 'Official participation & completion certificate',
+    id: 'bonus-client-playbook',
+    code: 'BONUS 01 · WORTH ₹5,000',
+    title: 'AI Client Acquisition & Freelance Playbook',
+    subtitle: 'Find, pitch, and close businesses that pay for AI workflows',
     description:
-      'Receive an official AutoNeural Institute of Technology completion certificate after attending your live session.',
+      'Step-by-step outreach scripts, cold discovery frameworks, and live pitch decks so you know exactly how to monetize AI tools & automations.',
     deliverables: [
-      'Verifiable AutoNeural Institute of Technology completion certificate',
-      'Ready to showcase on LinkedIn and resumes',
+      'Done-for-you outreach & discovery call templates for businesses',
+      '50+ tested ChatGPT & Claude prompts for high-value client work',
     ],
-    formatLabel: 'Digital PDF Certificate',
-    includedLabel: 'Included Free',
-    footnote: 'Issued by AutoNeural Institute of Technology upon meeting session attendance requirements.',
+    formatLabel: 'Playbook + Outreach Kit',
+    includedLabel: 'FREE Before Midnight',
+    footnote: 'Unlocked immediately upon ₹9 registration before tonight’s cohort cutoff.',
     displayOrder: 1,
   },
   {
-    id: 'bonus-automation-ideas',
-    code: 'PERK 02',
-    title: '25 Ready-to-Use AI Automation Ideas',
-    subtitle: 'Practical blueprints across business and productivity',
+    id: 'bonus-opportunity-scanner',
+    code: 'BONUS 02 · WORTH ₹3,000',
+    title: 'AI Opportunity Scanner + 25 Automation Blueprints',
+    subtitle: 'Spot high-ROI workflows inside Excel, CRM & daily operations',
     description:
-      'A structured playbook of 25 actionable AI automation ideas mapped by trigger, AI step, and expected output.',
+      'Audit any company workflow in minutes and deploy 25 battle-tested n8n, Excel AI, and PowerPoint automation blueprints without coding.',
     deliverables: [
-      'Business operations & daily workflow automation blueprints',
-      'Marketing, sales follow-up & lead generation flows',
+      '25 ready-to-import n8n, Excel & CRM workflow blueprints',
+      '5-point AI workflow audit checklist for teams & startups',
     ],
-    formatLabel: 'Structured Playbook & Sheet',
-    includedLabel: 'Included Free',
+    formatLabel: 'Workflow Blueprints',
+    includedLabel: 'FREE Before Midnight',
+    footnote: '',
     displayOrder: 2,
   },
   {
-    id: 'bonus-toolkit-roadmap',
-    code: 'PERK 03',
-    title: 'AI Toolkit + Structured Career Roadmap',
-    subtitle: 'Curated tools, tested prompts, and skill progression',
+    id: 'bonus-pricing-calculator',
+    code: 'BONUS 03 · WORTH ₹2,500',
+    title: 'AI Service Offer & Pricing Calculator + Verified Certificate',
+    subtitle: 'Price AI deliverables confidently + earn your AIT credential',
     description:
-      'Cut through daily tool fatigue with a curated directory of practical AI tools, reusable prompts, and a clear learning roadmap.',
+      'Never underprice an AI build again. Calculate ROI-backed project fees, submit your build for mentor feedback, and unlock your official AIT certificate.',
     deliverables: [
-      'Curated AI tool directory organized by real-world use case',
-      'Beginner-to-advanced skill progression & career paths',
+      'Interactive ROI & service pricing calculator for AI projects',
+      'Official AutoNeural Institute of Technology Completion Certificate',
     ],
-    formatLabel: 'Resource Directory + PDF',
-    includedLabel: 'Included Free',
+    formatLabel: 'Calculator + Certificate',
+    includedLabel: 'FREE Before Midnight',
+    footnote: 'Certificate issued by AutoNeural Institute of Technology after live session completion.',
     displayOrder: 3,
   },
+];
+
+export const LEARNING_MODULES = [
   {
-    id: 'bonus-project-templates',
-    code: 'PERK 04',
-    title: 'Practical Project Templates',
-    subtitle: 'Downloadable blueprints for real AI projects',
-    description:
-      'Ready-to-customize project templates, visual workflow diagrams, and documentation checklists for hands-on practice.',
-    deliverables: [
-      'AI project blueprints and workflow architecture diagrams',
-      'Portfolio documentation templates',
+    number: '01',
+    title: 'AI Tools & Daily Productivity (ChatGPT, Claude, Excel & PPT)',
+    summary:
+      'Automate spreadsheets without memorizing Excel formulas, create presentations in 60 seconds, and synthesize research with Perplexity & NotebookLM.',
+    outcomes: [
+      'Generate complex Excel formulas & clean dashboards using natural language',
+      'Turn raw docs & briefs into executive PowerPoint decks in under a minute',
+      'Draft structured emails, proposals, reports & verified research briefs',
     ],
-    formatLabel: 'Template Bundle',
-    includedLabel: 'Included Free',
-    displayOrder: 4,
+    toolsCovered: ['ChatGPT', 'Claude', 'Excel AI', 'PowerPoint AI', 'Perplexity'],
   },
   {
-    id: 'bonus-project-feedback',
-    code: 'PERK 05',
-    title: 'Guided Project Feedback',
-    subtitle: 'Structured review on your practical build',
-    description:
-      'Submit the AI Agent exercise you build using our templates to receive structured, rubric-based cohort feedback.',
-    deliverables: [
-      'Clear submission checklist and rubric shared inside Student LMS Portal',
-      'Written actionable feedback within the cohort review window',
+    number: '02',
+    title: 'Prompt Engineering & 24/7 Custom Assistants',
+    summary:
+      'Build structured prompt systems, Custom GPTs, Claude Projects & zero-code web prototypes in VS Code.',
+    outcomes: [
+      'Design reliable prompt templates with role, context & constraints',
+      'Build functional interactive calculators & web apps with zero prior coding',
+      'Configure Custom GPTs and Claude Projects with guardrails',
     ],
-    formatLabel: 'Cohort Exercise Review',
-    includedLabel: 'Included Free',
-    footnote: 'Covers one submitted practice project per verified participant within the cohort review window.',
-    displayOrder: 5,
+    toolsCovered: ['Custom GPTs', 'Claude Projects', 'Gemini', 'VS Code AI'],
+  },
+  {
+    number: '03',
+    title: 'n8n Workflow Automation & Client Delivery Systems',
+    summary:
+      'Connect forms, spreadsheets, WhatsApp/Gmail alerts, and AI replies inside live n8n & Make workflows.',
+    outcomes: [
+      'Build triggers, conditions, branches & CRM qualification inside n8n',
+      'Connect webhooks & APIs visually without server engineering',
+      'Price AI automation projects confidently for freelance & business clients',
+    ],
+    toolsCovered: ['n8n', 'Make', 'Google Sheets', 'Canva', 'LinkedIn AI'],
   },
 ];
 
 export const PORTAL_LEARN_CARDS = [
   {
     id: 'learn-1',
-    title: 'AI Productivity & Prompt Systems',
-    subtitle: 'Master structured prompting, custom assistants, and fast document workflows across ChatGPT, Claude, and Gemini.',
-    tag: 'Live Foundations',
+    title: 'AI Tools Mastery (ChatGPT, Claude, Excel & PPT)',
+    subtitle: 'Turn 2 hours of spreadsheets, slides, and research into 10-minute automated workflows.',
+    tag: 'Daily Productivity',
   },
   {
     id: 'learn-2',
-    title: 'Live Supervised AI Agent & n8n Demo',
-    subtitle: 'Watch mentors route forms, sheets, webhooks, and human-approved AI replies step by step — zero prior code needed.',
+    title: '24/7 AI Assistant & Zero-Code n8n Workflows',
+    subtitle: 'Watch mentors connect forms, sheets, webhooks, and AI replies live without prior coding.',
     tag: 'Hands-On Build',
   },
   {
     id: 'learn-3',
-    title: 'Real Client Projects & Certificate Path',
-    subtitle: 'Submit your practical build for merit review on AutoNeural client engagements and unlock ₹10,000 perks.',
+    title: 'Real Client Projects & ₹10,500 Bonus Stack',
+    subtitle: 'Qualify on merit for real AutoNeural client engagements and keep all 3 fast-action bonuses.',
     tag: 'AutoNeural Track',
   },
 ];
@@ -379,60 +437,60 @@ export const PORTAL_CHECKLIST_ITEMS = [
   {
     id: 'chk-laptop',
     title: 'Keep a laptop ready with Chrome / Edge',
-    detail: 'Joining from a desktop or laptop makes following the live AI workflow & n8n build effortless.',
+    detail: 'Joining from a laptop lets you follow Excel AI, PowerPoint AI, and n8n demos effortlessly.',
   },
   {
     id: 'chk-accounts',
-    title: 'Create free ChatGPT, Claude & Google Gemini accounts',
-    detail: 'Having assistant tabs open before the 2-hour session starts saves 15 minutes during guided practice.',
+    title: 'Open free ChatGPT, Claude & Google Gemini accounts',
+    detail: 'Having assistant tabs ready before the 3-hour session saves 15 minutes during guided practice.',
   },
   {
     id: 'chk-calendar',
-    title: 'Block 2 hours on your weekend calendar',
-    detail: 'Join your chosen Saturday or Sunday slot on time without distractions.',
+    title: 'Block 3 hours on your weekend calendar',
+    detail: 'Join your chosen Saturday or Sunday slot on time to catch all live tool demos and bonuses.',
   },
   {
     id: 'chk-email',
-    title: 'Save your LMS Login ID (Email) & chosen Password',
-    detail: 'Your live meeting link, practical templates, and ₹10,000 bonus pack live inside this Student Portal.',
+    title: 'Save your Login Email & chosen Password',
+    detail: 'Your live meeting link, practical templates, and ₹10,500 bonus stack arrive right after booking.',
   },
 ];
 
 export const FAQ_ITEMS = [
   {
     id: 'faq-1',
-    question: 'What is covered in the ₹9 Live Weekend AI Masterclass?',
+    question: 'What is covered in the ₹9 Live AI Tools & Automation Workshop?',
     answer:
-      'Your ₹9 Weekend Masterclass covers practical AI productivity, structured prompting, a live hands-on n8n & AI Agent CRM workflow demonstration, ₹10,000 free perks, and your official completion certificate.',
+      'In 3 live hours you master Microsoft Excel AI without memorizing formulas, create full PowerPoint decks in 60 seconds, automate research with Perplexity & NotebookLM, build apps with zero coding, deploy a 24/7 AI assistant in n8n, unlock ₹10,500 in bonuses, and qualify for your AIT certificate.',
   },
   {
     id: 'faq-2',
-    question: 'Do I need any prior coding experience?',
+    question: 'Do I need any technical or coding background to join?',
     answer:
-      'No coding experience is required. We start from scratch with ChatGPT, Claude, Gemini, spreadsheets, and Canva before walking through n8n workflows, CRM pipelines, and AI-assisted web builders.',
+      'Zero coding knowledge is required. Everything is taught from first principles — ideal for working professionals, students, managers, freelancers, and business owners.',
   },
   {
     id: 'faq-3',
-    question: 'How do I access my workshop details after paying?',
+    question: 'When and how do I get the ₹10,500 bonuses and joining link?',
     answer:
-      'During registration you choose your own Password alongside your Email (Login ID). Right after Razorpay confirmation, you receive your confirmation email and booking code with joining instructions.',
+      'Right after Razorpay confirmation of your ₹9 seat, your booking receipt, Zoom workshop invite, and access to the ₹10,500 bonus playbooks & templates are unlocked automatically.',
   },
   {
     id: 'faq-4',
     question: 'How does the chance to work on real client projects at AutoNeural work?',
     answer:
-      'Standout learners who actively participate and submit their practical AI workflow exercise are considered on merit for real AutoNeural client sprints mentored by our engineering leaders.',
+      'Participants who complete the live workshop and submit their practical AI workflow exercise are shortlisted on merit for real AutoNeural client sprints mentored by our engineering leaders.',
   },
   {
     id: 'faq-5',
-    question: 'Does AIT guarantee a job or salary, or claim university accreditation?',
+    question: 'Will this help me save hours at work or earn a 2nd income?',
     answer:
-      'No — we stay completely transparent. You learn transferable skills to apply AI to real work, create digital assets/prototypes, and automate CRM/business processes. Outcomes depend on individual practice and scope; completion certificates accurately reflect AIT completion.',
+      'Yes — we focus 100% on practical time-saving automation (spreadsheets, slides, research, reports, CRM pipelines) and show you how freelancers package these AI workflows for clients. Results depend on your individual practice and scope.',
   },
   {
     id: 'faq-6',
     question: 'Can I switch between Saturday and Sunday if my weekend schedule changes?',
     answer:
-      'Yes. Each ₹9 seat covers your chosen 1-day live slot (Saturday OR Sunday), and you can update your cohort slot anytime.',
+      'Yes. Each ₹9 pass covers your chosen 1-day live slot (Saturday OR Sunday), and you can update your cohort day anytime.',
   },
 ];

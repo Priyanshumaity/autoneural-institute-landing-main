@@ -48,37 +48,37 @@ export function RealClientProjectSection({ config }) {
       className="relative scroll-mt-16 overflow-hidden bg-gradient-to-br from-[#163A8C] via-[#0B1A40] to-[#050811] text-white py-16 sm:py-24 border-b border-white/10"
     >
       <div
-        className="pointer-events-none absolute -top-28 right-1/4 h-96 w-96 rounded-full bg-[#3B82F6]/20 blur-3xl"
+        className="pointer-events-none absolute -top-28 right-1/4 h-96 w-96 rounded-full bg-[#38BDF8]/25 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-28 left-1/4 h-80 w-80 rounded-full bg-[#1D4ED8]/25 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 left-1/4 h-80 w-80 rounded-full bg-[#F59E0B]/20 blur-3xl"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#93C5FD]">
+            <span className="inline-block rounded-md bg-[#FBBF24]/20 border border-[#FBBF24]/50 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#FDE68A]">
               Exclusive AutoNeural Opportunity
-            </p>
+            </span>
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-[1.08]">
               Get a Chance to Work on a{' '}
-              <span className="bg-gradient-to-r from-[#60A5FA] via-[#93C5FD] to-white bg-clip-text text-transparent">
+              <span className="text-[#FBBF24] underline decoration-[#38BDF8] decoration-4 underline-offset-4">
                 Real Client Project
               </span>{' '}
               at AutoNeural with Top Leaders.
             </h2>
 
-            <p className="text-sm sm:text-base font-semibold text-blue-100/85 leading-relaxed">
+            <p className="text-sm sm:text-base font-semibold text-blue-100/90 leading-relaxed">
               We don&apos;t stop at slides. Standout learners from the weekend workshop get
               shortlisted to collaborate on real AutoNeural client AI projects — guided directly by
               our engineering leaders and industry mentors.
             </p>
 
-            <div className="rounded-2xl border border-white/15 bg-black/35 backdrop-blur-md p-5 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#93C5FD]">
+            <div className="rounded-2xl border-2 border-[#38BDF8]/35 bg-black/40 backdrop-blur-md p-5 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#38BDF8]">
                 <Code2 className="h-4 w-4" aria-hidden="true" />
                 How You Qualify Inside This Cohort
               </div>
@@ -86,10 +86,10 @@ export function RealClientProjectSection({ config }) {
                 {SELECTION_HIGHLIGHTS.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-white/90 leading-relaxed"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-white/95 leading-relaxed"
                   >
                     <CheckCircle2
-                      className="h-4 w-4 text-[#60A5FA] shrink-0 mt-0.5"
+                      className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{point}</span>
@@ -99,14 +99,14 @@ export function RealClientProjectSection({ config }) {
             </div>
 
             <div className="space-y-2.5">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-200/70">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-200/85">
                 Guided by Industry Leaders Associated With
               </p>
               <div className="flex flex-wrap items-center gap-2.5">
                 {['Microsoft', 'Jio', 'McKinsey & Company', 'FYND', 'Deloitte'].map((org) => (
                   <div
                     key={org}
-                    className="rounded-xl bg-white px-3 py-1.5 shadow-sm"
+                    className="rounded-xl bg-white px-3 py-1.5 shadow-sm ring-1 ring-[#FBBF24]/30"
                   >
                     <OriginalBrandLogo name={org} size="xs" />
                   </div>
@@ -127,19 +127,19 @@ export function RealClientProjectSection({ config }) {
             <div className="pt-1 flex flex-wrap items-center gap-4">
               <Link
                 href="/#hero-register"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] border border-[#93C5FD]/40 px-6 py-3.5 text-sm font-extrabold text-white hover:from-[#3B82F6] hover:to-[#1D4ED8] transition-all shadow-[0_14px_34px_-10px_rgba(37,99,235,0.75)]"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-6 py-3.5 text-sm font-extrabold text-[#0B1120] hover:brightness-105 transition-all shadow-[0_14px_34px_-10px_rgba(245,158,11,0.65)]"
               >
                 Start With Your ₹{config.offerPriceInr} Seat
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <span className="text-xs font-bold text-blue-200/80">
+              <span className="text-xs font-bold text-cyan-200">
                 Selection based on live cohort project submission
               </span>
             </div>
           </div>
 
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative overflow-hidden rounded-2xl border border-[#60A5FA]/35 bg-[#070B14] shadow-xl">
+            <div className="relative overflow-hidden rounded-2xl border-2 border-[#38BDF8]/45 bg-[#070B14] shadow-xl">
               <div className="aspect-[16/9] w-full overflow-hidden">
                 <img
                   src={CLIENT_SPRINT_IMAGE_URL}
@@ -156,7 +156,7 @@ export function RealClientProjectSection({ config }) {
                 <span className="text-xs font-extrabold text-white">
                   Mentored Client Project Sprints · Team Collaboration
                 </span>
-                <span className="rounded-md bg-[#2563EB] px-2 py-0.5 text-[10px] font-extrabold text-white">
+                <span className="rounded-md bg-emerald-500 px-2.5 py-0.5 text-[10px] font-extrabold text-white">
                   Real Production Work
                 </span>
               </div>
@@ -166,23 +166,23 @@ export function RealClientProjectSection({ config }) {
               return (
                 <div
                   key={pillar.step}
-                  className="group rounded-2xl border border-[#60A5FA]/25 bg-gradient-to-r from-white/[0.09] to-black/35 backdrop-blur-md p-5 sm:p-6 hover:border-[#93C5FD]/60 transition-all"
+                  className="group rounded-2xl border border-[#38BDF8]/30 bg-gradient-to-r from-white/[0.1] to-black/35 backdrop-blur-md p-5 sm:p-6 hover:border-[#FBBF24]/70 transition-all"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#0D2154] border border-[#93C5FD]/35 text-white shadow-md">
-                      <Icon className="h-5 w-5 text-[#BFDBFE]" aria-hidden="true" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FBBF24] to-[#F59E0B] text-[#0B1120] shadow-md">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] font-extrabold text-[#60A5FA]">
+                        <span className="font-mono text-[11px] font-extrabold text-[#38BDF8]">
                           STAGE {pillar.step}
                         </span>
-                        <span className="h-px w-8 bg-[#60A5FA]/35" aria-hidden="true" />
+                        <span className="h-px w-8 bg-[#38BDF8]/40" aria-hidden="true" />
                       </div>
                       <h3 className="mt-1 font-display text-lg sm:text-xl font-extrabold text-white">
                         {pillar.title}
                       </h3>
-                      <p className="mt-1.5 text-xs sm:text-sm font-medium text-blue-100/80 leading-relaxed">
+                      <p className="mt-1.5 text-xs sm:text-sm font-medium text-blue-100/85 leading-relaxed">
                         {pillar.desc}
                       </p>
                     </div>
@@ -191,21 +191,21 @@ export function RealClientProjectSection({ config }) {
               );
             })}
 
-            <div className="rounded-2xl border border-[#93C5FD]/30 bg-white text-[#0B1120] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg">
+            <div className="rounded-2xl border-2 border-[#FBBF24]/60 bg-white text-[#0B1120] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800 border border-amber-300">
                   <Layers className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
                   <div className="font-display text-sm sm:text-base font-extrabold text-[#0B1120]">
                     AutoNeural Real-World AI Sprint
                   </div>
-                  <div className="text-xs font-semibold text-[#475569]">
+                  <div className="text-xs font-semibold text-[#334155]">
                     Direct mentor review + client workflow deployment track
                   </div>
                 </div>
               </div>
-              <span className="rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0F2A6B] px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shrink-0">
+              <span className="rounded-lg bg-gradient-to-r from-[#10B981] to-[#059669] px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white shrink-0">
                 Merit Track
               </span>
             </div>

@@ -164,79 +164,49 @@ INITIAL_TRAINERS = [
 
 INITIAL_BONUSES = [
     {
-        'id': 'bonus-certificate',
-        'code': 'PERK 01',
-        'title': 'AutoNeural Institute of Technology Certificate',
-        'subtitle': 'Official participation & completion certificate',
-        'description': 'Receive an official AutoNeural Institute of Technology completion certificate after attending your live session.',
+        'id': 'bonus-client-playbook',
+        'code': 'BONUS 01 · WORTH ₹5,000',
+        'title': 'AI Client Acquisition & Freelance Playbook',
+        'subtitle': 'Find, pitch, and close businesses that pay for AI workflows',
+        'description': 'Step-by-step outreach scripts, cold discovery frameworks, and live pitch decks so you know exactly how to monetize AI tools & automations.',
         'deliverables': [
-            'Verifiable AutoNeural Institute of Technology completion certificate',
-            'Ready to showcase on LinkedIn and resumes',
+            'Done-for-you outreach & discovery call templates for businesses',
+            '50+ tested ChatGPT & Claude prompts for high-value client work',
         ],
-        'format_label': 'Digital PDF Certificate',
-        'included_label': 'Included Free',
-        'footnote': 'Issued by AutoNeural Institute of Technology upon meeting session attendance requirements.',
+        'format_label': 'Playbook + Outreach Kit',
+        'included_label': 'FREE Before Midnight',
+        'footnote': 'Unlocked immediately upon ₹9 registration before tonight’s cohort cutoff.',
         'display_order': 1,
     },
     {
-        'id': 'bonus-automation-ideas',
-        'code': 'PERK 02',
-        'title': '25 Ready-to-Use AI Automation Ideas',
-        'subtitle': 'Practical blueprints across business and productivity',
-        'description': 'A structured playbook of 25 actionable AI automation ideas mapped by trigger, AI step, and expected output.',
+        'id': 'bonus-opportunity-scanner',
+        'code': 'BONUS 02 · WORTH ₹3,000',
+        'title': 'AI Opportunity Scanner + 25 Automation Blueprints',
+        'subtitle': 'Spot high-ROI workflows inside Excel, CRM & daily operations',
+        'description': 'Audit any company workflow in minutes and deploy 25 battle-tested n8n, Excel AI, and PowerPoint automation blueprints without coding.',
         'deliverables': [
-            'Business operations & daily workflow automation blueprints',
-            'Marketing, sales follow-up & lead generation flows',
+            '25 ready-to-import n8n, Excel & CRM workflow blueprints',
+            '5-point AI workflow audit checklist for teams & startups',
         ],
-        'format_label': 'Structured Playbook & Sheet',
-        'included_label': 'Included Free',
+        'format_label': 'Workflow Blueprints',
+        'included_label': 'FREE Before Midnight',
         'footnote': '',
         'display_order': 2,
     },
     {
-        'id': 'bonus-toolkit-roadmap',
-        'code': 'PERK 03',
-        'title': 'AI Toolkit + Structured Career Roadmap',
-        'subtitle': 'Curated tools, tested prompts, and skill progression',
-        'description': 'Cut through daily tool fatigue with a curated directory of practical AI tools, reusable prompts, and a clear learning roadmap.',
+        'id': 'bonus-pricing-calculator',
+        'code': 'BONUS 03 · WORTH ₹2,500',
+        'title': 'AI Service Offer & Pricing Calculator + Verified Certificate',
+        'subtitle': 'Price AI deliverables confidently + earn your AIT credential',
+        'description': 'Never underprice an AI build again. Calculate ROI-backed project fees, submit your build for mentor feedback, and unlock your official AIT certificate.',
         'deliverables': [
-            'Curated AI tool directory organized by real-world use case',
-            'Beginner-to-advanced skill progression & career paths',
+            'Interactive ROI & service pricing calculator for AI projects',
+            'Official AutoNeural Institute of Technology Completion Certificate',
         ],
-        'format_label': 'Resource Directory + PDF',
-        'included_label': 'Included Free',
-        'footnote': '',
+        'format_label': 'Calculator + Certificate',
+        'included_label': 'FREE Before Midnight',
+        'footnote': 'Certificate issued by AutoNeural Institute of Technology after live session completion.',
         'display_order': 3,
-    },
-    {
-        'id': 'bonus-project-templates',
-        'code': 'PERK 04',
-        'title': 'Practical Project Templates',
-        'subtitle': 'Downloadable blueprints for real AI projects',
-        'description': 'Ready-to-customize project templates, visual workflow diagrams, and documentation checklists for hands-on practice.',
-        'deliverables': [
-            'AI project blueprints and workflow architecture diagrams',
-            'Portfolio documentation templates',
-        ],
-        'format_label': 'Template Bundle',
-        'included_label': 'Included Free',
-        'footnote': '',
-        'display_order': 4,
-    },
-    {
-        'id': 'bonus-project-feedback',
-        'code': 'PERK 05',
-        'title': 'Guided Project Feedback',
-        'subtitle': 'Structured review on your practical build',
-        'description': 'Submit the AI Agent exercise you build using our templates to receive structured, rubric-based cohort feedback.',
-        'deliverables': [
-            'Clear submission checklist and rubric shared inside Student LMS Portal',
-            'Written actionable feedback within the cohort review window',
-        ],
-        'format_label': 'Cohort Exercise Review',
-        'included_label': 'Included Free',
-        'footnote': 'Covers one submitted practice project per verified participant within the cohort review window.',
-        'display_order': 5,
     },
 ]
 
@@ -298,36 +268,44 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         AdminControlState.objects.get_or_create(singleton_key='master')
 
-        config, _ = WebinarConfig.objects.get_or_create(
+        default_config = {
+            'title': 'AI Tools, ChatGPT & Workflow Automation — 3-Hour Live Workshop',
+            'checkout_title': 'AI TOOLS, CHATGPT & WORKFLOW AUTOMATION · 3-HR LIVE WORKSHOP',
+            'original_price_inr': 5000,
+            'offer_price_inr': 9,
+            'gst_label': '+ GST',
+            'gst_note': 'One-time promotional registration fee. No hidden charges or recurring billing.',
+            'schedule_days': 'Saturday or Sunday (Pick 1 Day)',
+            'saturday_date': 'Sat, 26 Dec 2026',
+            'sunday_date': 'Sun, 27 Dec 2026',
+            'schedule_time': '3:00 PM IST',
+            'duration_label': '3 hrs',
+            'meeting_platform': 'Zoom',
+            'live_join_url': 'https://zoom.us/j/autoneural-ai-cohort',
+            'whatsapp_community_url': 'https://chat.whatsapp.com/autoneural-ai-cohort',
+            'show_joining_link': False,
+            'next_session_date': 'Sun, 27 Dec 2026',
+            'countdown_deadline_iso': '2026-12-26T18:29:59.000Z',
+            'offer_status': 'active',
+            'expired_message': 'The promotional ₹9 registration window for this cohort has closed. Please check back for the next scheduled session.',
+        }
+
+        config, created = WebinarConfig.objects.get_or_create(
             singleton_key='active',
-            defaults={
-                'title': 'AI Productivity, Development & Business Automation — Launch Webinar',
-                'checkout_title': 'AI PRODUCTIVITY, DEVELOPMENT & BUSINESS AUTOMATION · LAUNCH WEBINAR',
-                'original_price_inr': 5000,
-                'offer_price_inr': 9,
-                'gst_label': '+ GST',
-                'gst_note': 'One-time promotional registration fee. No hidden charges or recurring billing.',
-                'schedule_days': 'Saturday or Sunday (Pick 1 Day)',
-                'saturday_date': 'Sat, 19 Dec 2026',
-                'sunday_date': 'Sun, 20 Dec 2026',
-                'schedule_time': '3:00 PM IST',
-                'duration_label': '2 hrs',
-                'meeting_platform': 'Zoom',
-                'live_join_url': 'https://zoom.us/j/autoneural-ai-cohort',
-                'whatsapp_community_url': 'https://chat.whatsapp.com/autoneural-ai-cohort',
-                'show_joining_link': False,
-                'next_session_date': 'Sun, 20 Dec 2026',
-                'countdown_deadline_iso': '2026-12-19T09:30:00.000Z',
-                'offer_status': 'active',
-                'expired_message': 'The promotional ₹9 registration window for this cohort has closed. Please check back for the next scheduled session.',
-            },
+            defaults=default_config,
         )
+        if not created:
+            now_iso = timezone.now().isoformat()
+            if not config.countdown_deadline_iso or config.countdown_deadline_iso < now_iso:
+                for field, value in default_config.items():
+                    setattr(config, field, value)
+                config.save()
 
         course, _ = Course.objects.get_or_create(
             slug='ai-productivity-automation-masterclass',
             defaults={
                 'title': config.title,
-                'description': 'Live weekend cohort covering practical AI workflows, n8n automations, CRM qualification, and AI Agent builds.',
+                'description': 'Live weekend cohort covering practical AI tools, Excel & PowerPoint AI, n8n automations, and AI Agent builds.',
                 'price_inr': config.offer_price_inr,
                 'duration_label': config.duration_label,
                 'is_active': True,
@@ -341,6 +319,8 @@ class Command(BaseCommand):
                 defaults=mod,
             )
 
+        desired_bonus_ids = [b['id'] for b in INITIAL_BONUSES]
+        BonusResource.objects.exclude(id__in=desired_bonus_ids).delete()
         for bonus in INITIAL_BONUSES:
             BonusResource.objects.update_or_create(
                 id=bonus['id'],

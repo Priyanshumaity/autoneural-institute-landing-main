@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Calendar, ChevronDown, Clock } from 'lucide-react';
+import { ArrowRight, Calendar, ChevronDown, Clock, Sparkles } from 'lucide-react';
 import { BRAND_LOGO_DARK_URL, FAQ_ITEMS } from '@/data/webinarData';
 
 export function ScheduleFaqFooter({ config }) {
@@ -10,49 +10,70 @@ export function ScheduleFaqFooter({ config }) {
 
   return (
     <>
-      <section className="bg-[#F8F8F9] py-16 sm:py-20 border-b border-[#E5E7EB]">
+      <section className="bg-[#F8FAFC] py-16 sm:py-20 border-b border-[#E5E7EB]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2563EB]">
-              Pick Your 1-Day Pass
-            </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111318]">
-              Choose Saturday OR Sunday for ₹{config.offerPriceInr}
+            <span className="inline-block rounded-md bg-blue-100 border border-blue-300 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]">
+              Pick Your 1-Day Live Pass
+            </span>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1120]">
+              Choose Saturday OR Sunday for{' '}
+              <span className="highlight-marker-amber rounded-md px-1.5 text-[#0B1120]">
+                ₹{config.offerPriceInr}
+              </span>
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#4B5563]">
-              Each ₹{config.offerPriceInr} seat grants live access to one full weekend day with
-              instant email and WhatsApp joining instructions.
+            <p className="mt-2 text-sm sm:text-base font-medium text-[#334155]">
+              Each ₹{config.offerPriceInr} seat grants live access to one full weekend workshop plus
+              instant email &amp; WhatsApp confirmation and all ₹10,500 fast-action bonuses.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {[
-              { day: 'Saturday', dateLabel: config.saturdayDate },
-              { day: 'Sunday', dateLabel: config.sundayDate },
+              {
+                day: 'Saturday',
+                dateLabel: config.saturdayDate,
+                recommended: false,
+                cardStyle: 'border-2 border-[#CBD5E1] bg-white hover:border-[#2563EB]',
+                btnStyle: 'bg-[#0B1120] text-white hover:bg-[#2563EB]',
+              },
+              {
+                day: 'Sunday',
+                dateLabel: config.sundayDate,
+                recommended: true,
+                cardStyle: 'border-2 border-[#F59E0B] bg-gradient-to-b from-[#FFFBEB]/60 to-white shadow-[0_18px_40px_-24px_rgba(245,158,11,0.45)]',
+                btnStyle: 'bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] text-[#0B1120] hover:brightness-105',
+              },
             ].map((slot) => (
               <div
                 key={slot.day}
-                className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-[#2563EB] transition-colors shadow-xs"
+                className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all ${slot.cardStyle}`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                    <span className="text-[#2563EB] uppercase tracking-wider">
+                  <div className="flex items-center justify-between gap-2 text-xs font-extrabold">
+                    <span className="inline-flex items-center gap-1.5 text-[#1D4ED8] uppercase tracking-wider">
+                      {slot.recommended && (
+                        <span className="inline-flex items-center gap-1 rounded bg-emerald-600 px-2 py-0.5 text-[10px] text-white">
+                          <Sparkles className="h-3 w-3" aria-hidden="true" />
+                          Most Popular
+                        </span>
+                      )}
                       1-Day Live Pass
                     </span>
-                    <span className="font-mono text-sm font-extrabold text-[#111318] tabular-nums">
+                    <span className="font-mono text-sm font-extrabold text-[#0B1120] tabular-nums">
                       ₹{config.offerPriceInr} {config.gstLabel}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-extrabold text-[#111318]">
+                  <h3 className="mt-3 font-display text-2xl font-extrabold text-[#0B1120]">
                     {slot.day} Cohort
                   </h3>
-                  <div className="mt-3 space-y-2 text-sm font-semibold text-[#4B5563]">
+                  <div className="mt-3 space-y-2 text-sm font-semibold text-[#334155]">
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
                       <span>{slot.dateLabel}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                      <Clock className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                       <span>
                         {config.scheduleTime} · {config.durationLabel} ({config.meetingPlatform})
                       </span>
@@ -62,7 +83,7 @@ export function ScheduleFaqFooter({ config }) {
 
                 <Link
                   href={`/checkout?day=${slot.day}`}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#111318] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#2563EB] transition-colors"
+                  className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-extrabold transition-all ${slot.btnStyle}`}
                 >
                   Book {slot.day} Slot for ₹{config.offerPriceInr}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -76,10 +97,10 @@ export function ScheduleFaqFooter({ config }) {
       <section id="faq" className="scroll-mt-16 bg-white py-16 sm:py-20 border-b border-[#E5E7EB]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2563EB]">
+            <span className="inline-block rounded-md bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-amber-900">
               Common Questions
-            </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111318]">
+            </span>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1120]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -90,8 +111,10 @@ export function ScheduleFaqFooter({ config }) {
               return (
                 <div
                   key={item.id}
-                  className={`rounded-2xl border transition-colors ${
-                    isOpen ? 'border-[#2563EB] bg-[#EFF6FF]/30' : 'border-[#E5E7EB] bg-white'
+                  className={`rounded-2xl border-2 transition-colors ${
+                    isOpen
+                      ? 'border-[#2563EB] bg-gradient-to-r from-[#EFF6FF]/75 to-amber-50/40'
+                      : 'border-[#E2E8F0] bg-white hover:border-[#93C5FD]'
                   }`}
                 >
                   <button
@@ -100,18 +123,18 @@ export function ScheduleFaqFooter({ config }) {
                     aria-expanded={isOpen}
                     className="w-full flex items-center justify-between gap-4 p-5 text-left cursor-pointer"
                   >
-                    <span className="font-display text-sm sm:text-base font-bold text-[#111318]">
+                    <span className="font-display text-sm sm:text-base font-extrabold text-[#0B1120]">
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#4B5563] transition-transform ${
+                      className={`h-5 w-5 shrink-0 text-[#475569] transition-transform ${
                         isOpen ? 'rotate-180 text-[#2563EB]' : ''
                       }`}
                       aria-hidden="true"
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-sm text-[#4B5563] leading-relaxed">
+                    <div className="px-5 pb-5 text-sm font-medium text-[#334155] leading-relaxed">
                       {item.answer}
                     </div>
                   )}
@@ -124,32 +147,32 @@ export function ScheduleFaqFooter({ config }) {
 
       <footer className="bg-gradient-to-r from-[#0F2A6B] via-[#09142E] to-[#050811] text-white py-12 pb-24 md:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/12">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/15">
             <div className="space-y-3 max-w-md">
               <img
                 src={BRAND_LOGO_DARK_URL}
                 alt="AutoNeural Institute of Technology"
                 className="h-9 w-auto"
               />
-              <p className="text-xs text-white/75 leading-relaxed">
-                AutoNeural Institute of Technology (AutoNeural Solutions Pvt Ltd) · AI
-                Productivity, Development &amp; Business Automation. Results depend on individual
-                practice, tool access and project scope; employment or income is not guaranteed.
+              <p className="text-xs text-blue-100/80 leading-relaxed">
+                AutoNeural Institute of Technology (AutoNeural Solutions Pvt Ltd) · AI Tools,
+                Productivity &amp; Business Automation. Outcomes depend on individual practice, tool
+                access, and project scope; employment or income is not guaranteed.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/#hero-register"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-xs sm:text-sm font-extrabold text-white hover:bg-[#1D4ED8] transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-5 py-3 text-xs sm:text-sm font-extrabold text-[#0B1120] hover:brightness-105 transition-all shadow-md"
               >
-                Reserve Your ₹{config.offerPriceInr} Seat
+                Reserve Your ₹{config.offerPriceInr} Seat + ₹10,500 Bonuses
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-200/70">
             <span>© 2026 AutoNeural Solutions Pvt Ltd. All rights reserved.</span>
             <span>Razorpay Secured Checkout · Instant Email &amp; Workshop Invite</span>
           </div>
