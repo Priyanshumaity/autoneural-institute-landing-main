@@ -19,7 +19,6 @@ const SHORT_COMPANY_LABEL = {
   'trainer-amit-kumar-das': 'Ex-Microsoft · Jio',
   'trainer-priyabrata-saha': 'Ex-Deloitte · TCS',
   'trainer-devrat-dubey': 'Solytics · VIT',
-  'trainer-sayak-moulic': 'IIT Kharagpur',
 };
 
 const AUTO_ADVANCE_MS = 4500;
@@ -105,7 +104,7 @@ export function MeetYourMentorsCarousel({ trainers, config }) {
           <p className="mt-3.5 text-sm sm:text-lg font-semibold text-blue-100/90 leading-relaxed">
             Live guidance from production engineers, AI architects &amp; founders from{' '}
             <strong className="text-white font-extrabold underline decoration-[#FBBF24] decoration-2 underline-offset-4">
-              Microsoft, Jio, McKinsey, FYND, Deloitte, TCS &amp; IIT Kharagpur
+              Microsoft, Jio, McKinsey, FYND, Deloitte &amp; TCS
             </strong>
             .
           </p>

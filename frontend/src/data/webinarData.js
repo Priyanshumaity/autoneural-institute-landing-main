@@ -1,10 +1,11 @@
-// Official AutoNeural Institute of Technology brand lockups & ISO 9001:2015 seal
+// Official AutoNeural Institute of Technology brand lockups, parent company logo & accreditation seals
 export const BRAND_LOGO_URL = '/images/autoneural-logo-light.png?v=2';
 export const BRAND_LOGO_DARK_URL = '/images/autoneural-logo-dark.png?v=2';
 export const ISO_CERTIFIED_LOGO_URL = '/images/iso-9001-certified.png?v=2';
+export const IAF_LOGO_URL = '/images/iaf-logo.png?v=1';
+export const AUTONEURAL_COMPANY_LOGO_URL = '/images/autoneural-company-logo.png?v=1';
 
 export const TRAINER_PORTRAITS = {
-  sayak: '/assets/aistudio/Screenshot_2026-12-09_at_16.19.05_5a65f999.png',
   subhasish: '/assets/aistudio/Screenshot_2026-12-09_at_16.20.01_60e88f59.png',
   amit: '/assets/aistudio/Screenshot_2026-12-09_at_16.19.25_e0e22f6a.png',
   devrat: '/assets/aistudio/Screenshot_2026-12-09_at_16.19.43_c6199c2f.png',
@@ -225,34 +226,6 @@ export const INITIAL_TRAINERS = [
       { name: 'VIT Vellore', shortMark: 'VIT Vellore', relationship: 'Alumnus', roleDetail: 'Graduate' },
     ],
     displayOrder: 4,
-  },
-  {
-    id: 'trainer-sayak-moulic',
-    name: 'Sayak Moulic',
-    roleLine: 'Student @ IIT Kharagpur · AI Automations & Web Builder',
-    primaryOrg: 'IIT Kharagpur',
-    headline: 'Currently Studying at IIT Kharagpur · Web Development, SEO & AI Automations Practitioner',
-    featured: false,
-    featuredLabel: 'IIT Kharagpur · AI Automations',
-    yearsExperience: 'IIT Kharagpur',
-    imageUrl: TRAINER_PORTRAITS.sayak,
-    linkedinUrl: 'https://www.linkedin.com/in/sayak-moulic-seo-web-dev-ai-automations/',
-    keyAchievement:
-      'IIT Kharagpur builder specializing in practical AI automations, web development & SEO workflows.',
-    highlights: [
-      'Currently studying at IIT Kharagpur',
-      'Builder in AI automations, web & SEO',
-      'Beginner-friendly n8n & AI agent demos',
-    ],
-    bioSummary:
-      'IIT Kharagpur builder making AI automations simple for students and freelancers.',
-    shortCardSummary:
-      'IIT Kharagpur · AI Automations, Web & Growth Systems.',
-    tags: ['AI Automations', 'Web & SEO', 'IIT KGP'],
-    affiliations: [
-      { name: 'IIT Kharagpur', shortMark: 'IIT KGP', relationship: 'Student', roleDetail: 'Currently Studying' },
-    ],
-    displayOrder: 5,
   },
 ];
 

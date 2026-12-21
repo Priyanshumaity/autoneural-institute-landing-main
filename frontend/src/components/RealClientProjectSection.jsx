@@ -24,7 +24,7 @@ const CLIENT_PROJECT_PILLARS = [
   {
     step: '02',
     title: 'Build Directly With Top Leaders',
-    desc: 'Collaborate side-by-side with senior engineers and leaders from Microsoft, Jio, McKinsey, FYND, Deloitte, and IIT Kharagpur.',
+    desc: 'Collaborate side-by-side with senior engineers and leaders from Microsoft, Jio, McKinsey, FYND, and Deloitte.',
     icon: Users,
   },
   {

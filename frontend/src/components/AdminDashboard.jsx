@@ -41,7 +41,7 @@ export function AdminDashboard() {
   const [authError, setAuthError] = useState(null);
   const [authLoading, setAuthLoading] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('settings');
+  const [activeTab, setActiveTab] = useState('registrations');
   const [config, setConfig] = useState(null);
   const [registrations, setRegistrations] = useState([]);
   const [emailLogs, setEmailLogs] = useState([]);
@@ -90,26 +90,35 @@ export function AdminDashboard() {
 
   const loadOverview = useCallback(
     async (token) => {
-      const res = await fetch('/api/admin/overview', {
-        headers: { Authorization: `Bearer ${token}` },
-        cache: 'no-store',
-      });
-      if (!res.ok) {
-        setAdminToken(null);
-        return;
+      try {
+        const res = await fetch('/api/admin/overview', {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
+        });
+        if (res.status === 401 || res.status === 403) {
+          setAuthError('Your admin session expired. Please sign in again.');
+          setAdminToken(null);
+          return;
+        }
+        if (!res.ok) {
+          setSaveError('Failed to load latest records from database. Please click Refresh.');
+          return;
+        }
+        const data = await res.json();
+        setConfig(data.webinarConfig);
+        setRegistrations(data.registrations || []);
+        setEmailLogs(data.emailLogs || []);
+        setSupportTickets(data.supportTickets || []);
+        setTransactions(data.transactions || []);
+        setCourses(data.courses || []);
+        setMaterials(data.materials || []);
+        setCertificates(data.certificates || []);
+        setFacultyAccounts(data.facultyAccounts || []);
+        setAuditLogs(data.auditLogs || []);
+        setAnalytics(data.analytics || null);
+      } catch {
+        setSaveError('Network error while loading records from database. Please click Refresh.');
       }
-      const data = await res.json();
-      setConfig(data.webinarConfig);
-      setRegistrations(data.registrations || []);
-      setEmailLogs(data.emailLogs || []);
-      setSupportTickets(data.supportTickets || []);
-      setTransactions(data.transactions || []);
-      setCourses(data.courses || []);
-      setMaterials(data.materials || []);
-      setCertificates(data.certificates || []);
-      setFacultyAccounts(data.facultyAccounts || []);
-      setAuditLogs(data.auditLogs || []);
-      setAnalytics(data.analytics || null);
     },
     [setAdminToken]
   );
@@ -377,30 +386,52 @@ export function AdminDashboard() {
     void loadOverview(adminToken);
   }
 
+  function formatSubmittedAt(iso) {
+    if (!iso) return '—';
+    const parsed = new Date(iso);
+    if (Number.isNaN(parsed.getTime())) return String(iso);
+    return parsed.toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+  }
+
   function handleExportCsv() {
     const headers = [
       'BookingCode',
+      'SubmittedAt',
       'FullName',
       'Email',
       'Mobile',
       'Age',
       'Profession',
+      'Background',
       'Day',
       'AmountINR',
       'Status',
+      'OrderID',
       'PaymentID',
+      'FailureReason',
     ];
     const rows = registrations.map((r) => [
-      r.registrationCode,
-      `"${r.fullName.replace(/"/g, '""')}"`,
-      r.email,
-      `+91${r.mobile}`,
-      r.ageGroup,
-      `"${r.currentStatus}"`,
-      r.selectedSessionDay,
-      r.amountInr,
-      r.paymentStatus,
+      r.registrationCode || '',
+      `"${formatSubmittedAt(r.createdAtIso)}"`,
+      `"${String(r.fullName || '').replace(/"/g, '""')}"`,
+      r.email || '',
+      r.mobile ? `+91${r.mobile}` : '',
+      r.ageGroup || '',
+      `"${String(r.currentStatus || '').replace(/"/g, '""')}"`,
+      `"${String(r.background || '').replace(/"/g, '""')}"`,
+      r.selectedSessionDay || '',
+      r.amountInr ?? '',
+      r.paymentStatus || '',
+      r.razorpayOrderId || '',
       r.razorpayPaymentId || '',
+      `"${String(r.failureReason || '').replace(/"/g, '""')}"`,
     ]);
     const csv = [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -540,26 +571,33 @@ export function AdminDashboard() {
     );
   }
 
+  const totalSubmissions = analytics?.totalRegistrations ?? registrations.length;
   const confirmedCount = analytics?.confirmedSeats ?? registrations.filter((r) => r.paymentStatus === 'confirmed').length;
+  const pendingCount = analytics?.pendingOrders ?? registrations.filter((r) => r.paymentStatus === 'pending').length;
+  const failedCount = analytics?.failedPayments ?? registrations.filter((r) => r.paymentStatus === 'failed').length;
   const totalRevenueInr =
     analytics?.verifiedRevenueInr ??
-    registrations.filter((r) => r.paymentStatus === 'confirmed').reduce((sum, r) => sum + r.amountInr, 0);
+    registrations.filter((r) => r.paymentStatus === 'confirmed').reduce((sum, r) => sum + (Number(r.amountInr) || 0), 0);
 
   const filteredRegs = registrations.filter((r) => {
     const matchesStatus = statusFilter === 'all' || r.paymentStatus === statusFilter;
     const q = searchQuery.trim().toLowerCase();
     const matchesQuery =
       !q ||
-      r.fullName.toLowerCase().includes(q) ||
-      r.email.toLowerCase().includes(q) ||
-      r.registrationCode.toLowerCase().includes(q) ||
-      r.mobile.includes(q);
+      String(r.fullName || '').toLowerCase().includes(q) ||
+      String(r.email || '').toLowerCase().includes(q) ||
+      String(r.registrationCode || '').toLowerCase().includes(q) ||
+      String(r.mobile || '').includes(q) ||
+      String(r.currentStatus || '').toLowerCase().includes(q) ||
+      String(r.ageGroup || '').toLowerCase().includes(q) ||
+      String(r.razorpayOrderId || '').toLowerCase().includes(q) ||
+      String(r.razorpayPaymentId || '').toLowerCase().includes(q);
     return matchesStatus && matchesQuery;
   });
 
   const adminTabs = [
+    { id: 'registrations', label: `Form Submissions (${registrations.length})`, icon: Users },
     { id: 'settings', label: 'Time, Date & Price', icon: Settings },
-    { id: 'registrations', label: `Admissions (${registrations.length})`, icon: Users },
     { id: 'payments', label: `Transactions (${transactions.length})`, icon: CreditCard },
     { id: 'academic', label: 'Courses, Faculty & LMS', icon: BookOpen },
     { id: 'emails', label: `Mail & Support (${emailLogs.length})`, icon: Mail },
@@ -612,14 +650,21 @@ export function AdminDashboard() {
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-              Active Offer Price
+          <button
+            type="button"
+            onClick={() => setActiveTab('registrations')}
+            className="text-left rounded-2xl border border-[#2563EB]/30 bg-white p-5 hover:border-[#2563EB] transition-colors cursor-pointer"
+          >
+            <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              Total Form Submissions
             </div>
-            <div className="mt-1 font-display text-3xl font-extrabold text-[#2563EB] tabular-nums">
-              ₹{config?.offerPriceInr ?? 9}
+            <div className="mt-1 font-display text-3xl font-extrabold text-[#111318] tabular-nums">
+              {totalSubmissions}
             </div>
-          </div>
+            <div className="mt-1 text-[11px] font-semibold text-[#6B7280]">
+              {confirmedCount} confirmed · {pendingCount} pending · {failedCount} failed
+            </div>
+          </button>
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5">
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
               Confirmed Seats
@@ -638,10 +683,10 @@ export function AdminDashboard() {
           </div>
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5">
             <div className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-              Avg LMS Progress
+              Active Offer Price
             </div>
-            <div className="mt-1 font-display text-3xl font-extrabold text-[#111318] tabular-nums">
-              {analytics?.averageLmsProgress ?? 0}%
+            <div className="mt-1 font-display text-3xl font-extrabold text-[#2563EB] tabular-nums">
+              ₹{config?.offerPriceInr ?? 9}
             </div>
           </div>
         </div>
@@ -876,9 +921,20 @@ export function AdminDashboard() {
           </form>
         )}
 
-        {/* TAB 2: REGISTRATIONS */}
+        {/* TAB 1: FORM SUBMISSIONS / REGISTRATIONS */}
         {activeTab === 'registrations' && (
           <div className="rounded-3xl border border-[#E5E7EB] bg-white overflow-hidden">
+            <div className="px-5 pt-5 pb-3 border-b border-[#F3F4F6] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h1 className="font-display text-lg font-extrabold text-[#111318]">
+                  Submitted Form Entries ({filteredRegs.length} of {registrations.length})
+                </h1>
+                <p className="text-xs text-[#6B7280]">
+                  Every booking form submission (confirmed, pending checkout, and cancelled) is stored in the database and displayed here.
+                </p>
+              </div>
+            </div>
+
             <div className="p-5 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
               <div className="relative flex-1 min-w-[220px] max-w-sm">
                 <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9CA3AF]" />
@@ -886,7 +942,7 @@ export function AdminDashboard() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search name, email, code..."
+                  placeholder="Search name, email, phone, profession, code..."
                   className="w-full rounded-xl border border-[#D1D5DB] pl-9 pr-3 py-2 text-xs font-medium"
                 />
               </div>
@@ -901,7 +957,7 @@ export function AdminDashboard() {
                   <option value="all">All Statuses</option>
                   <option value="confirmed">Confirmed</option>
                   <option value="pending">Pending</option>
-                  <option value="failed">Failed</option>
+                  <option value="failed">Failed / Cancelled</option>
                   <option value="refunded">Refunded</option>
                 </select>
                 <button
@@ -919,10 +975,11 @@ export function AdminDashboard() {
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#F8F8F9] border-b border-[#E5E7EB] text-[#6B7280] uppercase">
                   <tr>
-                    <th className="px-4 py-3 font-bold">Booking Code</th>
-                    <th className="px-4 py-3 font-bold">Student</th>
-                    <th className="px-4 py-3 font-bold">Day</th>
-                    <th className="px-4 py-3 font-bold">Amount</th>
+                    <th className="px-4 py-3 font-bold">Booking &amp; Time</th>
+                    <th className="px-4 py-3 font-bold">Student Details</th>
+                    <th className="px-4 py-3 font-bold">Age &amp; Profession</th>
+                    <th className="px-4 py-3 font-bold">Slot</th>
+                    <th className="px-4 py-3 font-bold">Payment Details</th>
                     <th className="px-4 py-3 font-bold">Status</th>
                     <th className="px-4 py-3 font-bold">Actions</th>
                   </tr>
@@ -930,56 +987,96 @@ export function AdminDashboard() {
                 <tbody className="divide-y divide-[#F3F4F6]">
                   {filteredRegs.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-8 text-center text-[#6B7280] font-semibold">
+                      <td colSpan={7} className="px-4 py-8 text-center text-[#6B7280] font-semibold">
                         No registrations matching current filters.
                       </td>
                     </tr>
                   ) : (
                     filteredRegs.map((r) => (
-                      <tr key={r.id} className="hover:bg-[#F8F8F9]">
-                        <td className="px-4 py-3 font-mono font-bold text-[#111318]">
-                          {r.registrationCode}
+                      <tr key={r.id} className="hover:bg-[#F8F8F9] align-top">
+                        <td className="px-4 py-3 whitespace-nowrap">
+                          <div className="font-mono font-bold text-[#111318]">
+                            {r.registrationCode}
+                          </div>
+                          <div className="text-[11px] text-[#6B7280] tabular-nums mt-0.5">
+                            {formatSubmittedAt(r.createdAtIso)}
+                          </div>
                         </td>
                         <td className="px-4 py-3">
                           <div className="font-bold text-[#111318]">{r.fullName}</div>
-                          <div className="text-[#6B7280]">
-                            {r.email} · +91 {r.mobile}
+                          <div className="text-[#4B5563]">{r.email}</div>
+                          <div className="text-[#6B7280] font-mono text-[11px]">
+                            +91 {r.mobile}
                           </div>
                         </td>
-                        <td className="px-4 py-3 font-semibold">{r.selectedSessionDay}</td>
-                        <td className="px-4 py-3 font-bold tabular-nums">₹{r.amountInr}</td>
                         <td className="px-4 py-3">
+                          <div className="font-semibold text-[#111318]">
+                            {r.currentStatus || '—'}
+                          </div>
+                          <div className="text-[11px] text-[#6B7280]">
+                            Age: {r.ageGroup || '—'}
+                          </div>
+                          {r.background && (
+                            <div className="text-[11px] text-[#4B5563] mt-0.5 max-w-[200px]">
+                              {r.background}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-4 py-3 font-semibold whitespace-nowrap">
+                          {r.selectedSessionDay}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="font-bold text-[#111318] tabular-nums">
+                            ₹{r.amountInr}
+                          </div>
+                          <div className="font-mono text-[10px] text-[#6B7280]">
+                            Order: {r.razorpayOrderId || '—'}
+                          </div>
+                          {r.razorpayPaymentId && (
+                            <div className="font-mono text-[10px] text-emerald-700 font-semibold">
+                              Pay: {r.razorpayPaymentId}
+                            </div>
+                          )}
+                          {r.failureReason && (
+                            <div className="text-[10px] text-rose-700 font-semibold mt-0.5 max-w-[190px]">
+                              {r.failureReason}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-4 py-3 whitespace-nowrap">
                           <span
                             className={`inline-flex rounded-full px-2.5 py-0.5 font-bold uppercase text-[10px] ${
                               r.paymentStatus === 'confirmed'
-                                ? 'bg-[#111318] text-white'
+                                ? 'bg-emerald-600 text-white'
                                 : r.paymentStatus === 'failed' || r.paymentStatus === 'refunded'
-                                  ? 'bg-[#EFF6FF] text-[#2563EB]'
-                                  : 'bg-[#F3F4F6] text-[#4B5563]'
+                                  ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                                  : 'bg-amber-50 text-amber-800 border border-amber-200'
                             }`}
                           >
                             {r.paymentStatus}
                           </span>
                         </td>
-                        <td className="px-4 py-3 flex flex-wrap gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => handleResendEmail(r.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] px-2.5 py-1.5 font-bold text-[#111318] hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer"
-                          >
-                            <Send className="h-3 w-3" aria-hidden="true" />
-                            Resend Mail
-                          </button>
-                          {r.paymentStatus === 'confirmed' && (
+                        <td className="px-4 py-3">
+                          <div className="flex flex-wrap gap-1.5">
                             <button
                               type="button"
-                              onClick={() => void handleRefund(r.id)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] px-2.5 py-1.5 font-bold text-[#2563EB] hover:bg-[#EFF6FF] cursor-pointer"
+                              onClick={() => handleResendEmail(r.id)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] px-2.5 py-1.5 font-bold text-[#111318] hover:border-[#2563EB] hover:text-[#2563EB] cursor-pointer whitespace-nowrap"
                             >
-                              <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                              Refund
+                              <Send className="h-3 w-3" aria-hidden="true" />
+                              Resend Mail
                             </button>
-                          )}
+                            {r.paymentStatus === 'confirmed' && (
+                              <button
+                                type="button"
+                                onClick={() => void handleRefund(r.id)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] px-2.5 py-1.5 font-bold text-[#2563EB] hover:bg-[#EFF6FF] cursor-pointer whitespace-nowrap"
+                              >
+                                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                                Refund
+                              </button>
+                            )}
+                          </div>
                         </td>
                       </tr>
                     ))
@@ -1201,9 +1298,9 @@ export function AdminDashboard() {
                 <p className="text-xs text-[#6B7280]">No certificates issued yet.</p>
               ) : (
                 <div className="space-y-2 max-h-60 overflow-y-auto">
-                  {certificates.map((cert) => (
+                  {certificates.map((cert, idx) => (
                     <div
-                      key={cert.id}
+                      key={cert.id || cert.credentialCode || idx}
                       className="flex items-center justify-between gap-2 rounded-xl bg-[#F8F8F9] px-3 py-2 text-xs"
                     >
                       <div>

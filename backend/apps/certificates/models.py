@@ -20,6 +20,7 @@ class Certificate(models.Model):
 
     def to_dict(self) -> dict:
         return {
+            'id': self.id,
             'credentialCode': self.credential_code,
             'holderName': self.holder_name,
             'courseTitle': self.course_title,

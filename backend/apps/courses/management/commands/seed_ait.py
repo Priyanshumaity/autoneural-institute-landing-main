@@ -15,7 +15,6 @@ from apps.payments.models import PaymentTransaction
 
 
 TRAINER_PORTRAITS = {
-    'sayak': '/assets/aistudio/Screenshot_2026-12-09_at_16.19.05_5a65f999.png',
     'subhasish': '/assets/aistudio/Screenshot_2026-12-09_at_16.20.01_60e88f59.png',
     'amit': '/assets/aistudio/Screenshot_2026-12-09_at_16.19.25_e0e22f6a.png',
     'devrat': '/assets/aistudio/Screenshot_2026-12-09_at_16.19.43_c6199c2f.png',
@@ -134,31 +133,6 @@ INITIAL_TRAINERS = [
             {'name': 'VIT Vellore', 'shortMark': 'VIT Vellore', 'relationship': 'Alumnus', 'roleDetail': 'Graduate'},
         ],
         'display_order': 4,
-    },
-    {
-        'id': 'trainer-sayak-moulic',
-        'name': 'Sayak Moulic',
-        'role_line': 'Student @ IIT Kharagpur · AI Automations & Web Builder',
-        'primary_org': 'IIT Kharagpur',
-        'headline': 'Currently Studying at IIT Kharagpur · Web Development, SEO & AI Automations Practitioner',
-        'featured': False,
-        'featured_label': 'IIT Kharagpur · AI Automations',
-        'years_experience': 'IIT Kharagpur',
-        'image_url': TRAINER_PORTRAITS['sayak'],
-        'linkedin_url': 'https://www.linkedin.com/in/sayak-moulic-seo-web-dev-ai-automations/',
-        'key_achievement': 'Currently studying at IIT Kharagpur with hands-on focus across AI automations, web development, and digital growth systems.',
-        'highlights': [
-            'Currently pursuing studies at IIT Kharagpur',
-            'Hands-on builder across AI automations, web development, and SEO workflows',
-            'Makes first-time AI agent building easy and actionable for students and freelancers',
-        ],
-        'bio_summary': 'Currently studying at IIT Kharagpur with an applied background in AI automations, web development, and SEO systems.',
-        'short_card_summary': 'IIT Kharagpur builder specializing in practical AI automations, web workflows & growth systems for beginners.',
-        'tags': ['AI Automations', 'Web & SEO', 'IIT KGP'],
-        'affiliations': [
-            {'name': 'IIT Kharagpur', 'shortMark': 'IIT KGP', 'relationship': 'Student', 'roleDetail': 'Currently Studying'},
-        ],
-        'display_order': 5,
     },
 ]
 
@@ -327,6 +301,8 @@ class Command(BaseCommand):
                 defaults=bonus,
             )
 
+        desired_trainer_ids = [t['id'] for t in INITIAL_TRAINERS]
+        FacultyProfile.objects.exclude(id__in=desired_trainer_ids).delete()
         for trainer in INITIAL_TRAINERS:
             FacultyProfile.objects.update_or_create(
                 id=trainer['id'],

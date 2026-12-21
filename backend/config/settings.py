@@ -9,9 +9,26 @@ PROJECT_ROOT = BASE_DIR.parent
 load_dotenv(PROJECT_ROOT / '.env')
 load_dotenv(BASE_DIR / '.env')
 
-# Ephemeral runtime fallback keeps dev/test usable without hardcoded production secrets
-_EPHEMERAL_FALLBACK_KEY = secrets.token_urlsafe(48)
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or _EPHEMERAL_FALLBACK_KEY
+def _load_or_create_runtime_secret(secret_path: Path) -> str:
+    try:
+        if secret_path.exists():
+            existing = secret_path.read_text(encoding='utf-8').strip()
+            if len(existing) >= 32:
+                return existing
+        generated = secrets.token_urlsafe(48)
+        secret_path.write_text(generated, encoding='utf-8')
+        try:
+            os.chmod(secret_path, 0o600)
+        except OSError:
+            pass
+        return generated
+    except OSError:
+        return secrets.token_urlsafe(48)
+
+
+# Persistent runtime fallback keeps tokens & sandbox signatures valid across dev restarts
+_RUNTIME_FALLBACK_KEY = _load_or_create_runtime_secret(BASE_DIR / '.runtime_secret_key')
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or _RUNTIME_FALLBACK_KEY
 
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
@@ -175,7 +192,7 @@ REST_FRAMEWORK = {
 RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '').strip()
 RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '').strip()
 RAZORPAY_WEBHOOK_SECRET = os.environ.get('RAZORPAY_WEBHOOK_SECRET', '').strip()
-RAZORPAY_SANDBOX_FALLBACK_SECRET = os.environ.get('RAZORPAY_SANDBOX_FALLBACK_SECRET') or _EPHEMERAL_FALLBACK_KEY
+RAZORPAY_SANDBOX_FALLBACK_SECRET = os.environ.get('RAZORPAY_SANDBOX_FALLBACK_SECRET') or _RUNTIME_FALLBACK_KEY
 
 ADMIN_PASSCODE = os.environ.get('ADMIN_PASSCODE', '').strip()
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'admin@autoneural.in').strip().lower()

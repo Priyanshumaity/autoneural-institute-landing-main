@@ -3,7 +3,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar, ChevronDown, Clock, Sparkles } from 'lucide-react';
-import { BRAND_LOGO_URL, FAQ_ITEMS, ISO_CERTIFIED_LOGO_URL } from '@/data/webinarData';
+import {
+  AUTONEURAL_COMPANY_LOGO_URL,
+  BRAND_LOGO_URL,
+  FAQ_ITEMS,
+  IAF_LOGO_URL,
+  ISO_CERTIFIED_LOGO_URL,
+} from '@/data/webinarData';
 
 export function ScheduleFaqFooter({ config }) {
   const [openFaq, setOpenFaq] = useState(FAQ_ITEMS[0]?.id || '');
@@ -146,37 +152,85 @@ export function ScheduleFaqFooter({ config }) {
         </div>
       </section>
 
-      <footer className="bg-gradient-to-r from-[#0F2A6B] via-[#09142E] to-[#050811] text-white py-12 pb-24 md:pb-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/15">
-            <div className="space-y-3 max-w-md">
-              <div className="flex items-center gap-3.5">
-                <div className="rounded-xl bg-white px-3.5 py-2 shadow-md">
-                  <img
-                    src={BRAND_LOGO_URL}
-                    alt="AutoNeural Institute of Technology"
-                    className="h-11 sm:h-12 w-auto"
-                  />
+      <section
+        aria-label="Certifications and Accreditations"
+        className="bg-[#F8FAFC] py-10 border-b border-[#E2E8F0]"
+      >
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#475569] mb-5">
+            Certifications &amp; Accreditations
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+            <div className="flex w-full sm:w-auto items-center justify-center gap-3.5 rounded-2xl border-2 border-[#CBD5E1] bg-white px-6 py-4 shadow-xs">
+              <img
+                src={ISO_CERTIFIED_LOGO_URL}
+                alt="ISO 9001:2015 Certified Company"
+                className="h-14 w-14 object-contain shrink-0"
+              />
+              <div>
+                <div className="font-display text-sm sm:text-base font-extrabold text-[#0B1120] leading-tight">
+                  ISO 9001:2015 Certified
                 </div>
-                <div className="rounded-full bg-white p-1 shadow-md">
-                  <img
-                    src={ISO_CERTIFIED_LOGO_URL}
-                    alt="ISO 9001:2015 Certified Company"
-                    className="h-11 w-11 sm:h-12 sm:w-12 object-contain"
-                  />
+                <div className="text-xs font-semibold text-[#475569]">
+                  Quality Management Standard
                 </div>
               </div>
+            </div>
+
+            <div className="flex w-full sm:w-auto items-center justify-center gap-3.5 rounded-2xl border-2 border-[#CBD5E1] bg-white px-6 py-4 shadow-xs">
+              <img
+                src={IAF_LOGO_URL}
+                alt="IAF International Accreditation Forum"
+                className="h-12 w-auto object-contain shrink-0"
+              />
+              <div>
+                <div className="font-display text-sm sm:text-base font-extrabold text-[#0B1120] leading-tight">
+                  IAF
+                </div>
+                <div className="text-xs font-semibold text-[#475569]">
+                  International Accreditation Forum
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-gradient-to-r from-[#0F2A6B] via-[#09142E] to-[#050811] text-white py-12 pb-24 md:pb-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-8 border-b border-white/15">
+            <div className="space-y-3.5 max-w-md">
+              <div className="inline-block rounded-xl bg-white px-3.5 py-2 shadow-md">
+                <img
+                  src={BRAND_LOGO_URL}
+                  alt="AutoNeural Institute of Technology"
+                  className="h-11 sm:h-12 w-auto"
+                />
+              </div>
               <p className="text-xs text-blue-100/80 leading-relaxed">
-                AutoNeural Institute of Technology (AutoNeural Solutions Pvt Ltd) · ISO 9001:2015
-                Certified. Outcomes depend on individual practice, tool access, and project scope;
-                employment or income is not guaranteed.
+                AutoNeural Institute of Technology · ISO 9001:2015 Certified. Outcomes depend on
+                individual practice, tool access, and project scope; employment or income is not
+                guaranteed.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
+              <div className="flex flex-col items-center gap-1.5">
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-blue-200 whitespace-nowrap">
+                  An AutoNeural Company
+                </span>
+                <div className="flex items-center justify-center rounded-xl bg-white px-5 py-2.5 shadow-md">
+                  <img
+                    src={AUTONEURAL_COMPANY_LOGO_URL}
+                    alt="AutoNeural"
+                    className="h-11 w-auto object-contain"
+                  />
+                </div>
+              </div>
+
               <Link
                 href="/#hero-register"
-                className="animate-cta-catchy inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-5 py-3 text-xs sm:text-sm font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
+                className="animate-cta-catchy inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-5 py-3.5 text-xs sm:text-sm font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all whitespace-nowrap shrink-0 sm:mt-4"
               >
                 <span className="relative z-10">
                   Reserve Seat · ₹{config.offerPriceInr}
@@ -187,7 +241,7 @@ export function ScheduleFaqFooter({ config }) {
           </div>
 
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-200/70">
-            <span>© 2026 AutoNeural Solutions Pvt Ltd. All rights reserved.</span>
+            <span>© 2026 AutoNeural Institute of Technology · An AutoNeural Company. All rights reserved.</span>
             <span>Razorpay Secured Checkout · Instant Email &amp; Workshop Invite</span>
           </div>
         </div>

@@ -15,7 +15,6 @@ const MENTOR_AVATARS = [
   { src: TRAINER_PORTRAITS.subhasish, alt: 'Subhasish Halder', initials: 'SH' },
   { src: TRAINER_PORTRAITS.priyabrata, alt: 'Priyabrata Saha', initials: 'PS' },
   { src: TRAINER_PORTRAITS.devrat, alt: 'Devrat Dubey', initials: 'DD' },
-  { src: TRAINER_PORTRAITS.sayak, alt: 'Sayak Moulic', initials: 'SM' },
 ];
 
 const MIXED_AVATARS = [

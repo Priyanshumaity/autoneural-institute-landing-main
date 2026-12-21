@@ -21,3 +21,5 @@ backend/media/*
 
 # Local runtime store
 .data/
+backend/.runtime_secret_key
+

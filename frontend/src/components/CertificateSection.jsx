@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   ShieldCheck,
 } from 'lucide-react';
-import { BRAND_LOGO_URL, ISO_CERTIFIED_LOGO_URL } from '@/data/webinarData';
+import { BRAND_LOGO_URL, IAF_LOGO_URL, ISO_CERTIFIED_LOGO_URL } from '@/data/webinarData';
 import { HumanAvatarCluster } from './HumanAvatarCluster';
 
 const CERTIFICATE_BENEFITS = [
@@ -65,19 +65,11 @@ export function CertificateSection({ config }) {
 
                 <div className="relative z-10 space-y-5 sm:space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={BRAND_LOGO_URL}
-                        alt="AutoNeural Institute of Technology"
-                        className="h-11 sm:h-14 w-auto"
-                      />
-                      <span className="h-9 w-px bg-[#CBD5E1]" aria-hidden="true" />
-                      <img
-                        src={ISO_CERTIFIED_LOGO_URL}
-                        alt="ISO 9001:2015 Certified Company"
-                        className="h-11 w-11 sm:h-13 sm:w-13 object-contain"
-                      />
-                    </div>
+                    <img
+                      src={BRAND_LOGO_URL}
+                      alt="AutoNeural Institute of Technology"
+                      className="h-11 sm:h-14 w-auto"
+                    />
                     <div className="text-right">
                       <div className="font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-emerald-700">
                         VERIFIED CREDENTIAL
@@ -149,6 +141,40 @@ export function CertificateSection({ config }) {
                         AutoNeural Solutions Pvt Ltd
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="flex items-center gap-3.5 rounded-2xl border-2 border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 shadow-xs">
+                <img
+                  src={ISO_CERTIFIED_LOGO_URL}
+                  alt="ISO 9001:2015 Certified Company"
+                  className="h-12 w-12 object-contain shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-extrabold text-[#0B1120] leading-tight">
+                    ISO 9001:2015
+                  </div>
+                  <div className="text-[11px] font-bold text-[#475569] leading-snug">
+                    Certified Quality Management
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 rounded-2xl border-2 border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 shadow-xs">
+                <img
+                  src={IAF_LOGO_URL}
+                  alt="IAF International Accreditation Forum"
+                  className="h-11 w-auto max-w-[68px] object-contain shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-extrabold text-[#0B1120] leading-tight">
+                    IAF
+                  </div>
+                  <div className="text-[11px] font-bold text-[#475569] leading-snug">
+                    International Accreditation Forum
                   </div>
                 </div>
               </div>

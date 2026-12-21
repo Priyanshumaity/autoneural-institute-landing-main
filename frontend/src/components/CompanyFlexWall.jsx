@@ -21,12 +21,6 @@ const ROW_TWO_COMPANIES = [
 
 const PREMIER_COLLEGES = [
   {
-    name: 'IIT Kharagpur',
-    shortTag: 'IIT KGP',
-    degreeLine: 'Builder & AI Automations Lead',
-    highlight: 'AI Automations, Web & Growth Systems',
-  },
-  {
     name: 'IIIT Bangalore',
     shortTag: 'IIIT-B',
     degreeLine: 'Graduate · 15+ Yrs Experience',
@@ -82,7 +76,7 @@ export function CompanyFlexWall() {
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-extrabold text-emerald-900 self-start lg:self-auto shadow-xs">
             <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-            10 Verified Organizations · 6 Premier Campuses
+            10 Verified Organizations · 5 Premier Campuses
           </div>
         </div>
       </div>
@@ -148,7 +142,7 @@ export function CompanyFlexWall() {
             </div>
             <p className="text-xs sm:text-sm font-medium text-blue-100/80 max-w-md">
               Strong engineering and management fundamentals backed by verified alumni and builders
-              across 6 premier campuses.
+              across 5 premier campuses.
             </p>
           </div>
 

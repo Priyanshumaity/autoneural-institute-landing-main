@@ -24,8 +24,8 @@ class AitDjangoBackendSecurityTests(TestCase):
         self.assertEqual(res.status_code, 200)
         data = res.json()
         self.assertEqual(data['webinarConfig']['offerPriceInr'], 9)
-        self.assertEqual(len(data['trainers']), 5)
-        self.assertEqual(len(data['bonuses']), 5)
+        self.assertEqual(len(data['trainers']), 4)
+        self.assertEqual(len(data['bonuses']), 3)
         self.assertGreaterEqual(len(data['courses']), 1)
 
     def test_admin_bootstrap_mfa_and_rbac_config_update(self):

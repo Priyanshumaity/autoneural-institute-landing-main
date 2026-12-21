@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   title: 'AutoNeural Institute of Technology — ₹9 AI Masterclass',
   description:
-    'Master Artificial Intelligence, AI Agents, and Practical Automation in a live weekend session led by industry leaders from Microsoft, McKinsey, JioMart, FYND, Deloitte, TCS & IIT Kharagpur.',
+    'Master Artificial Intelligence, AI Agents, and Practical Automation in a live weekend session led by industry leaders from Microsoft, McKinsey, JioMart, FYND, Deloitte & TCS.',
   openGraph: {
     type: 'website',
     siteName: 'AutoNeural Institute of Technology',

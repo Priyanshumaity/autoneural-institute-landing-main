@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { ArrowRight, Calendar, CheckCircle2, Clock, Zap } from 'lucide-react';
-import { ISO_CERTIFIED_LOGO_URL } from '@/data/webinarData';
 import { formatInrNumber } from '@/utils/webinarLogic';
 import { CountdownTimer } from './CountdownTimer';
 import { CourseToolBadge } from './CourseToolLogo';
@@ -141,17 +140,10 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
                   </span>
                   <ArrowRight className="relative z-10 h-5 w-5" aria-hidden="true" />
                 </Link>
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src={ISO_CERTIFIED_LOGO_URL}
-                    alt="ISO 9001:2015 Certified"
-                    className="h-9 w-9 object-contain shrink-0"
-                  />
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#047857] leading-tight">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
-                    <span>ISO 9001:2015 · Microsoft, Jio, McKinsey &amp; IIT KGP Mentors</span>
-                  </span>
-                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#047857] leading-tight">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                  <span>Microsoft, Jio, McKinsey &amp; Deloitte Mentors</span>
+                </span>
               </div>
             </div>
 
