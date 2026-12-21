@@ -8,16 +8,16 @@ import { CourseToolGlyph } from './CourseToolLogo';
 
 const BEFORE_POINTS = [
   'Manual Excel cleanup & broken formulas',
-  'Hours wasted making slides from scratch',
+  'Hours spent building slides & visuals manually',
   'Basic prompts giving weak, generic replies',
-  'No automation or AI portfolio yet',
+  'No automation, CRM or AI app stack yet',
 ];
 
 const AFTER_POINTS = [
-  'Fast data cleanup in Excel & Sheets',
-  'Canva decks, Runway videos & AI voices',
-  'Custom GPTs, Claude Projects & Gems',
-  'Live n8n automations + API workflows',
+  'Fast insights in Excel, Sheets & Notion',
+  'Canva, Firefly, Runway, Kling & ElevenLabs assets',
+  'Custom GPTs, Claude Projects & Gemini Gems',
+  'Live n8n, HubSpot, Lovable & Supabase stack',
 ];
 
 export function WeekendTransformationSection({ config }) {
@@ -35,11 +35,11 @@ export function WeekendTransformationSection({ config }) {
               Cut Busywork.{' '}
               <span className="text-[#2563EB]">Work 10x Faster</span> With{' '}
               <span className="highlight-marker-amber rounded-md px-1.5 text-[#0B1120]">
-                14 Real AI Tools
+                28 AI Tools
               </span>
             </h2>
             <p className="text-sm sm:text-base font-bold text-[#334155]">
-              Every tool below matches our live 4-module syllabus. Zero fluff.
+              Every major AI, design, video, data, automation &amp; web tool — zero fluff.
             </p>
 
             <div className="grid grid-cols-3 gap-3 pt-1 max-w-lg">
@@ -47,13 +47,13 @@ export function WeekendTransformationSection({ config }) {
                 <div className="font-display text-lg font-extrabold text-amber-900 tabular-nums">
                   {config.durationLabel}
                 </div>
-                <div className="text-[11px] font-bold text-amber-800">Live Cohort</div>
+                <div className="text-[11px] font-bold text-amber-800">Live Session</div>
               </div>
               <div className="rounded-2xl border-2 border-blue-300 bg-blue-50/75 p-3">
                 <div className="font-display text-lg font-extrabold text-[#1D4ED8] tabular-nums">
-                  14 Tools
+                  28 Tools
                 </div>
-                <div className="text-[11px] font-bold text-[#0B1120]">Syllabus-Matched</div>
+                <div className="text-[11px] font-bold text-[#0B1120]">Covered Stack</div>
               </div>
               <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/75 p-3">
                 <div className="font-display text-lg font-extrabold text-emerald-800">
@@ -70,7 +70,7 @@ export function WeekendTransformationSection({ config }) {
                 {!imgError ? (
                   <img
                     src={COURSE_OVERVIEW_HUMAN_IMAGE_URL}
-                    alt="Live AI workflow demo with ChatGPT, Canva, Excel and n8n"
+                    alt="Live AI workflow demo with ChatGPT, Canva, Runway, n8n and HubSpot"
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
                     className="h-full w-full object-cover animate-human-float"
@@ -93,7 +93,7 @@ export function WeekendTransformationSection({ config }) {
                       <Sparkles className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="text-xs font-extrabold">
-                      ChatGPT · Canva · Runway · n8n
+                      ChatGPT · Canva · Runway · n8n · Lovable
                     </span>
                   </div>
                   <span className="rounded-md bg-emerald-500 px-2 py-0.5 text-[10px] font-extrabold text-white shrink-0">
@@ -105,7 +105,7 @@ export function WeekendTransformationSection({ config }) {
           </div>
         </div>
 
-        {/* All 14 Official Syllabus AI Tools Grid */}
+        {/* All 28 Covered Tools Grid (Zero 8-week course mentions) */}
         <div
           id="tools-covered"
           className="scroll-mt-20 rounded-[26px] border-2 border-[#CBD5E1] bg-gradient-to-b from-[#F8FAFC] via-white to-[#EFF6FF]/60 p-5 sm:p-7 shadow-[0_18px_44px_-28px_rgba(37,99,235,0.28)]"
@@ -113,30 +113,30 @@ export function WeekendTransformationSection({ config }) {
           <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
             <div>
               <span className="inline-block rounded-md bg-gradient-to-r from-[#2563EB] to-[#4F46E5] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white">
-                Syllabus-Aligned Tool Stack
+                AI Tool Stack
               </span>
               <h3 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1120]">
-                All <span className="text-[#2563EB]">14 AI Tools</span> Covered Live
+                All <span className="text-[#2563EB]">28 AI Tools</span> Covered
               </h3>
             </div>
             <span className="rounded-lg bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-extrabold text-amber-900">
-              Modules 01 – 04 Official Stack
+              Assistants · Design · Video · Data · Automation · Web
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
             {AI_TOOL_SHOWCASE.map((item) => (
               <div
                 key={item.tool}
-                className={`group flex flex-col items-center text-center rounded-2xl border-2 p-3 shadow-[0_6px_16px_-14px_rgba(11,17,32,0.25)] hover:-translate-y-0.5 transition-all ${item.ringClass}`}
+                className={`group flex flex-col items-center text-center rounded-2xl border-2 p-2.5 sm:p-3 shadow-[0_6px_16px_-14px_rgba(11,17,32,0.25)] hover:-translate-y-0.5 transition-all ${item.ringClass}`}
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/10 group-hover:scale-105 transition-transform">
+                <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/10 group-hover:scale-105 transition-transform">
                   <CourseToolGlyph tool={item.tool} className="h-7 w-7" />
                 </div>
                 <h4 className="mt-2 font-display text-xs font-extrabold text-[#0B1120] leading-tight">
                   {item.name}
                 </h4>
-                <span className={`mt-1 text-[10px] font-bold leading-tight ${item.badgeTextClass}`}>
+                <span className={`mt-0.5 text-[10px] font-bold leading-tight ${item.badgeTextClass}`}>
                   {item.tag}
                 </span>
               </div>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight, Calendar, CheckCircle2, Clock, Zap } from 'lucide-react';
+import { ISO_CERTIFIED_LOGO_URL } from '@/data/webinarData';
 import { formatInrNumber } from '@/utils/webinarLogic';
 import { CountdownTimer } from './CountdownTimer';
 import { CourseToolBadge } from './CourseToolLogo';
@@ -63,7 +64,7 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
             <div className="lg:col-span-7 space-y-6 lg:pr-4">
               <div className="space-y-4">
                 <h1 className="font-display text-[34px] sm:text-[46px] lg:text-[52px] font-extrabold tracking-tight text-[#0B1120] leading-[1.06] max-w-xl">
-                  Master <span className="text-[#2563EB]">14 AI Tools</span> &amp; Automate Work in{' '}
+                  Master <span className="text-[#2563EB]">28 AI Tools</span> &amp; Automate Work in{' '}
                   <span className="highlight-marker-amber inline-block whitespace-nowrap rounded-md px-2 py-0.5 text-[#0B1120]">
                     {config.durationLabel} Live
                   </span>{' '}
@@ -72,11 +73,11 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
 
                 <p className="text-base sm:text-lg font-bold text-[#1E293B] leading-snug max-w-xl">
                   No coding. Save <span className="text-[#2563EB] font-extrabold">2+ hrs daily</span>{' '}
-                  with ChatGPT, Claude, Canva, Runway &amp; n8n.
+                  with ChatGPT, Claude, Canva, Runway, n8n &amp; HubSpot.
                 </p>
               </div>
 
-              {/* Single Clean Row of Core Syllabus Tool Chips */}
+              {/* Single Clean Row of Core Covered Tool Chips */}
               <div className="flex flex-wrap items-center gap-2">
                 {HERO_CORE_TOOLS.map((t) => (
                   <CourseToolBadge
@@ -90,7 +91,7 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
                   href="/#tools-covered"
                   className="inline-flex items-center rounded-lg border border-dashed border-[#2563EB]/60 bg-white/90 px-2.5 py-1.5 text-xs font-extrabold text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors"
                 >
-                  + 9 more tools
+                  + 23 more tools
                 </Link>
               </div>
 
@@ -129,7 +130,7 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
                 </div>
               </div>
 
-              {/* Catchy Shaking Primary CTA */}
+              {/* Catchy Shaking Primary CTA + Subtle ISO Trust Badge */}
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/#hero-register"
@@ -140,10 +141,17 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
                   </span>
                   <ArrowRight className="relative z-10 h-5 w-5" aria-hidden="true" />
                 </Link>
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#047857]">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
-                  Taught by Microsoft, Jio, McKinsey &amp; IIT KGP Engineers
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src={ISO_CERTIFIED_LOGO_URL}
+                    alt="ISO 9001:2015 Certified"
+                    className="h-9 w-9 object-contain shrink-0"
+                  />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#047857] leading-tight">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                    <span>ISO 9001:2015 · Microsoft, Jio, McKinsey &amp; IIT KGP Mentors</span>
+                  </span>
+                </div>
               </div>
             </div>
 

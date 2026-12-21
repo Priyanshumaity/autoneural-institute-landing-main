@@ -81,6 +81,18 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
         </svg>
       );
 
+    case 'notion':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#111827" />
+          <rect x="7" y="7" width="18" height="18" rx="3" fill="#FFFFFF" />
+          <path
+            d="M11.5 21V11.2L18.5 21H20.5V11H18.3V17.4L12.7 11H10.7V21H11.5Z"
+            fill="#111827"
+          />
+        </svg>
+      );
+
     case 'canva':
       return (
         <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -101,6 +113,54 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
         </svg>
       );
 
+    case 'firefly':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="firefly-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FF3C00" />
+              <stop offset="55%" stopColor="#EC4899" />
+              <stop offset="100%" stopColor="#7C3AED" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="8" fill="url(#firefly-bg)" />
+          <path d="M11 23V9.5H21V12.7H14.5V15.4H19.8V18.4H14.5V23H11Z" fill="#FFFFFF" />
+          <circle cx="21.5" cy="21" r="2.2" fill="#FDE047" />
+        </svg>
+      );
+
+    case 'ideogram':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#18181B" />
+          <rect x="8.5" y="9" width="3.8" height="14" rx="1.2" fill="#FFFFFF" />
+          <path
+            d="M15.2 9H18.2C21.6 9 23.8 11.7 23.8 16C23.8 20.3 21.6 23 18.2 23H15.2V9ZM18.3 12.2V19.8C19.8 19.6 20.4 18.2 20.4 16C20.4 13.8 19.8 12.4 18.3 12.2Z"
+            fill="#FACC15"
+          />
+        </svg>
+      );
+
+    case 'powerpoint':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#D24726" />
+          <circle cx="19" cy="16" r="7" fill="#FF8F6B" />
+          <path d="M19 9A7 7 0 0 1 26 16H19V9Z" fill="#FDE68A" />
+          <rect x="6" y="9.5" width="13" height="13" rx="2.5" fill="#B73518" stroke="#FFFFFF" strokeWidth="1.2" />
+          <path d="M10.2 20V12.2H13.3C14.8 12.2 15.7 13.1 15.7 14.5C15.7 16 14.8 16.9 13.3 16.9H11.9V20H10.2ZM11.9 15.4H13C13.7 15.4 14 15.1 14 14.5C14 14 13.7 13.7 13 13.7H11.9V15.4Z" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case 'googleslides':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#F4B400" />
+          <rect x="7" y="9.5" width="18" height="13" rx="2.2" fill="#FFFFFF" />
+          <rect x="10.2" y="12.7" width="11.6" height="6.6" rx="1.2" fill="#F4B400" />
+        </svg>
+      );
+
     case 'runway':
       return (
         <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -108,6 +168,27 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
           <path
             d="M9 23V9H17.5C20.2 9 22 10.7 22 13.1C22 15.3 20.5 16.8 18.2 17.1L22.5 23H18.4L14.5 17.3H12.5V23H9ZM12.5 14.5H17C18.2 14.5 18.8 13.9 18.8 13C18.8 12.1 18.2 11.6 17 11.6H12.5V14.5Z"
             fill="#FACC15"
+          />
+        </svg>
+      );
+
+    case 'kling':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="kling-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0EA5E9" />
+              <stop offset="55%" stopColor="#6366F1" />
+              <stop offset="100%" stopColor="#10B981" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="8" fill="url(#kling-bg)" />
+          <path
+            d="M10.5 9V23M10.5 16L20.5 9M14.5 13.2L21.5 23"
+            stroke="#FFFFFF"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       );
@@ -181,18 +262,102 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
         </svg>
       );
 
-    case 'api':
+    case 'hubspot':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#FF7A59" />
+          <circle cx="17.5" cy="17.2" r="4.6" stroke="#FFFFFF" strokeWidth="2.2" />
+          <line x1="17.5" y1="8.2" x2="17.5" y2="12.6" stroke="#FFFFFF" strokeWidth="2.1" />
+          <circle cx="17.5" cy="7.8" r="2" fill="#FFFFFF" />
+          <line x1="13.8" y1="14.5" x2="10.4" y2="11.8" stroke="#FFFFFF" strokeWidth="2.1" />
+          <circle cx="9.6" cy="11.2" r="2" fill="#FFFFFF" />
+          <line x1="13.8" y1="19.8" x2="10.6" y2="22.4" stroke="#FFFFFF" strokeWidth="2.1" />
+          <circle cx="9.8" cy="23" r="1.8" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case 'figma':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E1E1E" />
+          <path d="M12.5 7H16V13H12.5A3 3 0 0 1 12.5 7Z" fill="#F24E1E" />
+          <path d="M16 7H19.5A3 3 0 0 1 19.5 13H16V7Z" fill="#FF7262" />
+          <path d="M12.5 13H16V19H12.5A3 3 0 0 1 12.5 13Z" fill="#A259FF" />
+          <circle cx="19" cy="16" r="3" fill="#1ABCFE" />
+          <path d="M12.5 19H16V22A3 3 0 1 1 12.5 19Z" fill="#0ACF83" />
+        </svg>
+      );
+
+    case 'lovable':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0F172A" />
+          <defs>
+            <linearGradient id="lovable-heart" x1="8" y1="8" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FF5A5F" />
+              <stop offset="55%" stopColor="#EC4899" />
+              <stop offset="100%" stopColor="#6366F1" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M16 24.2L9.4 17.8C7.2 15.6 7.3 12 9.6 9.9C11.7 8 14.8 8.3 16 10.6C17.2 8.3 20.3 8 22.4 9.9C24.7 12 24.8 15.6 22.6 17.8L16 24.2Z"
+            fill="url(#lovable-heart)"
+          />
+        </svg>
+      );
+
+    case 'bolt':
       return (
         <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#1D4ED8" />
           <path
-            d="M11.5 10.5C9.8 10.5 9.5 11.5 9.5 12.8V14.3C9.5 15.3 8.8 15.8 8 16C8.8 16.2 9.5 16.7 9.5 17.7V19.2C9.5 20.5 9.8 21.5 11.5 21.5M20.5 10.5C22.2 10.5 22.5 11.5 22.5 12.8V14.3C22.5 15.3 23.2 15.8 24 16C23.2 16.2 22.5 16.7 22.5 17.7V19.2C22.5 20.5 22.2 21.5 20.5 21.5"
+            d="M18.2 6.8L9.8 17.6H15.4L13.8 25.2L22.2 14.4H16.6L18.2 6.8Z"
+            fill="#FDE047"
+            stroke="#FFFFFF"
+            strokeWidth="0.9"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case 'framer':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0B1120" />
+          <path d="M9.5 7H22.5V13.5H16L9.5 7Z" fill="#FFFFFF" />
+          <path d="M9.5 13.5H16L22.5 20H9.5V13.5Z" fill="#60A5FA" />
+          <path d="M9.5 20H16V26L9.5 20Z" fill="#2563EB" />
+        </svg>
+      );
+
+    case 'wordpress':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#21759B" />
+          <circle cx="16" cy="16" r="9.2" stroke="#FFFFFF" strokeWidth="1.9" />
+          <path
+            d="M9.8 13.4L13.3 22.8L16 15.2L18.7 22.8L22.2 13.4"
             stroke="#FFFFFF"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="16" cy="16" r="2.2" fill="#FACC15" />
+        </svg>
+      );
+
+    case 'supabase':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0F172A" />
+          <path d="M17.2 6.8L8.8 18.2H15.6L14.8 25.2L23.2 13.8H16.4L17.2 6.8Z" fill="#3ECF8E" />
+        </svg>
+      );
+
+    case 'vercel':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#000000" />
+          <path d="M16 8.5L24.5 23H7.5L16 8.5Z" fill="#FFFFFF" />
         </svg>
       );
 

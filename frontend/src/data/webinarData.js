@@ -1,6 +1,7 @@
-// Official AutoNeural Institute of Technology brand lockups (exact AN monogram + AUTONEURAL wordmark)
-export const BRAND_LOGO_URL = '/images/autoneural-logo-light.png';
-export const BRAND_LOGO_DARK_URL = '/images/autoneural-logo-dark.png';
+// Official AutoNeural Institute of Technology brand lockups & ISO 9001:2015 seal
+export const BRAND_LOGO_URL = '/images/autoneural-logo-light.png?v=2';
+export const BRAND_LOGO_DARK_URL = '/images/autoneural-logo-dark.png?v=2';
+export const ISO_CERTIFIED_LOGO_URL = '/images/iso-9001-certified.png?v=2';
 
 export const TRAINER_PORTRAITS = {
   sayak: '/assets/aistudio/Screenshot_2026-12-09_at_16.19.05_5a65f999.png',
@@ -42,106 +43,36 @@ export const COHORT_HUMAN_AVATARS = [
   },
 ];
 
-// Strictly aligned 1:1 with the official AIT syllabus (Modules 01-04)
+// Covered tools aligned directly with the AIT Recommended Tool Stack (no 8-week course details)
 export const AI_TOOL_SHOWCASE = [
-  {
-    tool: 'chatgpt',
-    name: 'ChatGPT & Custom GPTs',
-    tag: 'AI Assistant + Images',
-    ringClass: 'border-emerald-300 bg-emerald-50/75',
-    badgeTextClass: 'text-emerald-800',
-  },
-  {
-    tool: 'claude',
-    name: 'Claude Projects',
-    tag: 'Prompts & SOPs',
-    ringClass: 'border-orange-300 bg-orange-50/75',
-    badgeTextClass: 'text-orange-800',
-  },
-  {
-    tool: 'gemini',
-    name: 'Gemini & Gems',
-    tag: 'Docs & Research',
-    ringClass: 'border-blue-300 bg-blue-50/75',
-    badgeTextClass: 'text-blue-800',
-  },
-  {
-    tool: 'perplexity',
-    name: 'Perplexity',
-    tag: 'Cited Research',
-    ringClass: 'border-cyan-300 bg-cyan-50/75',
-    badgeTextClass: 'text-cyan-800',
-  },
-  {
-    tool: 'notebooklm',
-    name: 'NotebookLM',
-    tag: 'PDF & Notes AI',
-    ringClass: 'border-indigo-300 bg-indigo-50/75',
-    badgeTextClass: 'text-indigo-800',
-  },
-  {
-    tool: 'canva',
-    name: 'Canva',
-    tag: 'Decks & Brand Kits',
-    ringClass: 'border-purple-300 bg-purple-50/75',
-    badgeTextClass: 'text-purple-800',
-  },
-  {
-    tool: 'runway',
-    name: 'Runway',
-    tag: 'AI Video Studio',
-    ringClass: 'border-amber-300 bg-amber-50/75',
-    badgeTextClass: 'text-amber-900',
-  },
-  {
-    tool: 'elevenlabs',
-    name: 'ElevenLabs',
-    tag: 'AI Voiceovers',
-    ringClass: 'border-sky-300 bg-sky-50/75',
-    badgeTextClass: 'text-sky-800',
-  },
-  {
-    tool: 'capcut',
-    name: 'CapCut',
-    tag: 'Short Video Edits',
-    ringClass: 'border-slate-300 bg-slate-50',
-    badgeTextClass: 'text-slate-800',
-  },
-  {
-    tool: 'n8n',
-    name: 'n8n',
-    tag: 'AI Automations',
-    ringClass: 'border-rose-300 bg-rose-50/75',
-    badgeTextClass: 'text-rose-800',
-  },
-  {
-    tool: 'sheets',
-    name: 'Google Sheets',
-    tag: 'Live Data Sync',
-    ringClass: 'border-green-300 bg-green-50/75',
-    badgeTextClass: 'text-green-800',
-  },
-  {
-    tool: 'excel',
-    name: 'Excel',
-    tag: 'Data Analysis',
-    ringClass: 'border-emerald-300 bg-emerald-50/75',
-    badgeTextClass: 'text-emerald-800',
-  },
-  {
-    tool: 'api',
-    name: 'Webhooks & APIs',
-    tag: 'JSON & OAuth',
-    ringClass: 'border-blue-300 bg-blue-50/75',
-    badgeTextClass: 'text-blue-800',
-  },
-  {
-    tool: 'postman',
-    name: 'Postman',
-    tag: 'API Testing',
-    ringClass: 'border-orange-300 bg-orange-50/75',
-    badgeTextClass: 'text-orange-800',
-  },
+  { tool: 'chatgpt', name: 'ChatGPT', tag: 'Custom GPTs & Images', ringClass: 'border-emerald-300 bg-emerald-50/75', badgeTextClass: 'text-emerald-800' },
+  { tool: 'claude', name: 'Claude', tag: 'Projects & Skills', ringClass: 'border-orange-300 bg-orange-50/75', badgeTextClass: 'text-orange-800' },
+  { tool: 'gemini', name: 'Gemini', tag: 'Gems & Workspace', ringClass: 'border-blue-300 bg-blue-50/75', badgeTextClass: 'text-blue-800' },
+  { tool: 'perplexity', name: 'Perplexity', tag: 'Cited Research', ringClass: 'border-cyan-300 bg-cyan-50/75', badgeTextClass: 'text-cyan-800' },
+  { tool: 'notebooklm', name: 'NotebookLM', tag: 'PDF Summaries', ringClass: 'border-indigo-300 bg-indigo-50/75', badgeTextClass: 'text-indigo-800' },
+  { tool: 'notion', name: 'Notion', tag: 'Docs & Planners', ringClass: 'border-slate-300 bg-slate-50', badgeTextClass: 'text-slate-800' },
+  { tool: 'canva', name: 'Canva', tag: 'Brand & Decks', ringClass: 'border-purple-300 bg-purple-50/75', badgeTextClass: 'text-purple-800' },
+  { tool: 'firefly', name: 'Adobe Firefly', tag: 'AI Images', ringClass: 'border-pink-300 bg-pink-50/75', badgeTextClass: 'text-pink-800' },
+  { tool: 'ideogram', name: 'Ideogram', tag: 'Visual Design', ringClass: 'border-amber-300 bg-amber-50/75', badgeTextClass: 'text-amber-900' },
+  { tool: 'powerpoint', name: 'PowerPoint', tag: 'Presentations', ringClass: 'border-orange-300 bg-orange-50/75', badgeTextClass: 'text-orange-800' },
+  { tool: 'googleslides', name: 'Google Slides', tag: 'Slide Decks', ringClass: 'border-yellow-300 bg-yellow-50/80', badgeTextClass: 'text-amber-900' },
+  { tool: 'runway', name: 'Runway', tag: 'AI Video', ringClass: 'border-amber-300 bg-amber-50/75', badgeTextClass: 'text-amber-900' },
+  { tool: 'kling', name: 'Kling', tag: 'Video Clips', ringClass: 'border-sky-300 bg-sky-50/75', badgeTextClass: 'text-sky-800' },
+  { tool: 'elevenlabs', name: 'ElevenLabs', tag: 'AI Voiceovers', ringClass: 'border-blue-300 bg-blue-50/75', badgeTextClass: 'text-blue-800' },
+  { tool: 'capcut', name: 'CapCut', tag: 'Short Video Edits', ringClass: 'border-slate-300 bg-slate-50', badgeTextClass: 'text-slate-800' },
+  { tool: 'excel', name: 'Excel', tag: 'Data & Analysis', ringClass: 'border-green-300 bg-green-50/75', badgeTextClass: 'text-green-800' },
+  { tool: 'sheets', name: 'Google Sheets', tag: 'Live Trackers', ringClass: 'border-emerald-300 bg-emerald-50/75', badgeTextClass: 'text-emerald-800' },
+  { tool: 'n8n', name: 'n8n', tag: 'AI Workflows', ringClass: 'border-rose-300 bg-rose-50/75', badgeTextClass: 'text-rose-800' },
+  { tool: 'postman', name: 'Postman', tag: 'APIs & Webhooks', ringClass: 'border-orange-300 bg-orange-50/75', badgeTextClass: 'text-orange-800' },
+  { tool: 'hubspot', name: 'HubSpot CRM', tag: 'Lead Pipelines', ringClass: 'border-rose-300 bg-rose-50/75', badgeTextClass: 'text-rose-800' },
+  { tool: 'figma', name: 'Figma', tag: 'UX & Wireframes', ringClass: 'border-violet-300 bg-violet-50/75', badgeTextClass: 'text-violet-800' },
+  { tool: 'lovable', name: 'Lovable', tag: 'AI Web Apps', ringClass: 'border-pink-300 bg-pink-50/75', badgeTextClass: 'text-pink-800' },
+  { tool: 'bolt', name: 'Bolt', tag: 'App Prototypes', ringClass: 'border-blue-300 bg-blue-50/75', badgeTextClass: 'text-blue-800' },
+  { tool: 'framer', name: 'Framer', tag: 'Landing Pages', ringClass: 'border-sky-300 bg-sky-50/75', badgeTextClass: 'text-sky-800' },
+  { tool: 'wordpress', name: 'WordPress', tag: 'Business Sites', ringClass: 'border-cyan-300 bg-cyan-50/75', badgeTextClass: 'text-cyan-800' },
+  { tool: 'supabase', name: 'Supabase', tag: 'Forms & Database', ringClass: 'border-emerald-300 bg-emerald-50/75', badgeTextClass: 'text-emerald-800' },
+  { tool: 'github', name: 'GitHub', tag: 'Code & Repos', ringClass: 'border-slate-300 bg-slate-50', badgeTextClass: 'text-slate-800' },
+  { tool: 'vercel', name: 'Vercel', tag: 'Live Deployment', ringClass: 'border-slate-300 bg-slate-50', badgeTextClass: 'text-slate-800' },
 ];
 
 export const DEFAULT_WEBINAR_CONFIG = {
@@ -472,9 +403,9 @@ export const PORTAL_CHECKLIST_ITEMS = [
 export const FAQ_ITEMS = [
   {
     id: 'faq-1',
-    question: 'Which AI tools are covered live?',
+    question: 'Which AI tools are covered?',
     answer:
-      'ChatGPT (Custom GPTs & Images), Claude Projects, Gemini Gems, Perplexity, NotebookLM, Canva, Runway, ElevenLabs, CapCut, n8n, Google Sheets, Excel, Webhooks/APIs & Postman.',
+      'ChatGPT, Claude, Gemini, Perplexity, NotebookLM, Notion, Canva, Adobe Firefly, Ideogram, PowerPoint, Google Slides, Runway, Kling, ElevenLabs, CapCut, Excel, Google Sheets, n8n, Postman, HubSpot CRM, Figma, Lovable, Bolt, Framer, WordPress, Supabase, GitHub & Vercel.',
   },
   {
     id: 'faq-2',

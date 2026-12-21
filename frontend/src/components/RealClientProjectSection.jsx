@@ -36,7 +36,7 @@ const CLIENT_PROJECT_PILLARS = [
 ];
 
 const SELECTION_HIGHLIGHTS = [
-  'Complete your live weekend cohort & submit your practical AI Agent build inside the Student LMS Portal',
+  'Attend the live session & submit your practical AI workflow demo',
   'Top-performing learners are shortlisted by AutoNeural mentors for real client project sprints',
   'Work directly on scoped AI automations, agent pipelines, and production demos with leader feedback',
 ];

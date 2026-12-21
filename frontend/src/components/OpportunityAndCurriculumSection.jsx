@@ -9,7 +9,7 @@ const WHO_SHOULD_JOIN = [
     title: 'Students & Graduates',
     personaLabel: COHORT_HUMAN_AVATARS[0].name,
     avatarUrl: COHORT_HUMAN_AVATARS[0].imageUrl,
-    desc: 'Faster research, sharper decks & real AI projects.',
+    desc: 'Faster research, sharper slides & real AI tools.',
     icon: GraduationCap,
     cardAccent: 'border-blue-200 hover:border-[#2563EB]',
     iconBg: 'bg-blue-100 text-[#1D4ED8]',
@@ -18,7 +18,7 @@ const WHO_SHOULD_JOIN = [
     title: 'Working Professionals',
     personaLabel: COHORT_HUMAN_AVATARS[2].name,
     avatarUrl: COHORT_HUMAN_AVATARS[2].imageUrl,
-    desc: 'Automate Excel, reports & daily emails in minutes.',
+    desc: 'Speed up Excel, reports, Notion & daily emails.',
     icon: Code2,
     cardAccent: 'border-emerald-200 hover:border-emerald-600',
     iconBg: 'bg-emerald-100 text-emerald-800',
@@ -27,7 +27,7 @@ const WHO_SHOULD_JOIN = [
     title: 'Freelancers & Creators',
     personaLabel: COHORT_HUMAN_AVATARS[3].name,
     avatarUrl: COHORT_HUMAN_AVATARS[3].imageUrl,
-    desc: 'Deliver Canva decks, AI videos & n8n workflows.',
+    desc: 'Ship Canva decks, Runway videos & Lovable sites.',
     icon: Briefcase,
     cardAccent: 'border-amber-200 hover:border-amber-500',
     iconBg: 'bg-amber-100 text-amber-800',
@@ -36,62 +36,62 @@ const WHO_SHOULD_JOIN = [
     title: 'Founders & Teams',
     personaLabel: COHORT_HUMAN_AVATARS[1].name,
     avatarUrl: COHORT_HUMAN_AVATARS[1].imageUrl,
-    desc: 'Connect Forms, Sheets, Gmail & APIs on autopilot.',
+    desc: 'Connect Forms, Sheets, n8n & HubSpot CRM fast.',
     icon: Rocket,
     cardAccent: 'border-purple-200 hover:border-purple-600',
     iconBg: 'bg-purple-100 text-purple-800',
   },
 ];
 
-// Strictly aligned 1:1 with official 4-module syllabus
-const PRACTICAL_OUTCOMES = [
+// Tool-focused outcomes only (zero module/week/8-week course mentions)
+const TOOL_CATEGORIES = [
   {
     tool: 'chatgpt',
-    tag: 'MODULE 01–02',
-    title: 'Custom GPTs, Claude Projects & Gems',
-    desc: 'Build personal AI assistants for emails, SOPs & structured outputs.',
+    tag: 'AI ASSISTANTS',
+    title: 'ChatGPT, Claude, Gemini & Notion',
+    desc: 'Custom GPTs, Claude Projects, Gemini Gems, research & planners.',
     cardClass: 'border-emerald-300 bg-gradient-to-br from-emerald-50/80 to-white',
     tagClass: 'text-emerald-900 bg-emerald-100',
   },
   {
     tool: 'perplexity',
-    tag: 'MODULE 01',
-    title: 'Cited Research & PDF Synthesis Fast',
-    desc: 'Verify sources & summarize long PDFs with Perplexity & NotebookLM.',
+    tag: 'RESEARCH & PDFS',
+    title: 'Perplexity & NotebookLM',
+    desc: 'Cited answers, fact-checking & instant document summaries.',
     cardClass: 'border-cyan-300 bg-gradient-to-br from-cyan-50/80 to-white',
     tagClass: 'text-cyan-900 bg-cyan-100',
   },
   {
     tool: 'canva',
-    tag: 'MODULE 03',
-    title: 'Brand Kits & Executive Pitch Decks',
-    desc: 'Create clean 5–7 slide presentations & visuals with Canva & ChatGPT Images.',
+    tag: 'DESIGN & DECKS',
+    title: 'Canva, Firefly, Ideogram & Slides',
+    desc: 'AI images, brand kits, PowerPoint & Google Slides decks.',
     cardClass: 'border-purple-300 bg-gradient-to-br from-purple-50/80 to-white',
     tagClass: 'text-purple-900 bg-purple-100',
   },
   {
     tool: 'runway',
-    tag: 'MODULE 03',
-    title: 'AI Videos, Voiceovers & Short Edits',
-    desc: 'Produce studio clips using Runway, ElevenLabs narration & CapCut.',
+    tag: 'VIDEO & AUDIO',
+    title: 'Runway, Kling, ElevenLabs & CapCut',
+    desc: 'Short AI video clips, natural voiceovers & crisp captions.',
     cardClass: 'border-amber-300 bg-gradient-to-br from-amber-50/80 to-white',
     tagClass: 'text-amber-900 bg-amber-100',
   },
   {
-    tool: 'excel',
-    tag: 'MODULE 04',
-    title: 'Clean Data in Excel & Google Sheets',
-    desc: 'Turn messy sheets into clean tables, formulas & live trackers.',
-    cardClass: 'border-green-300 bg-gradient-to-br from-green-50/80 to-white',
-    tagClass: 'text-green-900 bg-green-100',
-  },
-  {
     tool: 'n8n',
-    tag: 'MODULE 04',
-    title: 'Automate With n8n, Webhooks & Postman',
-    desc: 'Wire Forms, Sheets, Gmail & REST APIs with live JSON mapping.',
+    tag: 'DATA, AUTOMATION & CRM',
+    title: 'Excel, Sheets, n8n, Postman & HubSpot',
+    desc: 'Clean sheets, API/webhook workflows & automated lead tracking.',
     cardClass: 'border-rose-300 bg-gradient-to-br from-rose-50/80 to-white',
     tagClass: 'text-rose-900 bg-rose-100',
+  },
+  {
+    tool: 'lovable',
+    tag: 'WEBSITES & APPS',
+    title: 'Figma, Lovable, Bolt, Supabase & Vercel',
+    desc: 'Wireframes, responsive sites, WordPress, GitHub & live deploy.',
+    cardClass: 'border-blue-300 bg-gradient-to-br from-blue-50/80 to-white',
+    tagClass: 'text-blue-900 bg-blue-100',
   },
 ];
 
@@ -106,10 +106,10 @@ export function OpportunityAndCurriculumSection() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
             <div>
               <span className="inline-block rounded-md bg-emerald-100 border border-emerald-300 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-900">
-                Hands-On Outcomes
+                Covered Tools Overview
               </span>
               <h2 className="mt-2 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0B1120]">
-                What You&apos;ll <span className="text-[#2563EB]">Build Live</span>
+                What You&apos;ll <span className="text-[#2563EB]">Master With AI</span>
               </h2>
             </div>
             <span className="rounded-lg bg-amber-100 border border-amber-300 px-3 py-1.5 text-xs font-extrabold text-amber-900 self-start md:self-auto">
@@ -118,7 +118,7 @@ export function OpportunityAndCurriculumSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {PRACTICAL_OUTCOMES.map((item) => (
+            {TOOL_CATEGORIES.map((item) => (
               <div
                 key={item.title}
                 className={`rounded-2xl border-2 p-5 shadow-[0_10px_24px_-18px_rgba(11,17,32,0.2)] hover:-translate-y-0.5 transition-all ${item.cardClass}`}

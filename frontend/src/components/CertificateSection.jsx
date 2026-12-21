@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   ShieldCheck,
 } from 'lucide-react';
-import { BRAND_LOGO_URL } from '@/data/webinarData';
+import { BRAND_LOGO_URL, ISO_CERTIFIED_LOGO_URL } from '@/data/webinarData';
 import { HumanAvatarCluster } from './HumanAvatarCluster';
 
 const CERTIFICATE_BENEFITS = [
@@ -65,11 +65,19 @@ export function CertificateSection({ config }) {
 
                 <div className="relative z-10 space-y-5 sm:space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
-                    <img
-                      src={BRAND_LOGO_URL}
-                      alt="AutoNeural Institute of Technology"
-                      className="h-8 sm:h-9 w-auto"
-                    />
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={BRAND_LOGO_URL}
+                        alt="AutoNeural Institute of Technology"
+                        className="h-11 sm:h-14 w-auto"
+                      />
+                      <span className="h-9 w-px bg-[#CBD5E1]" aria-hidden="true" />
+                      <img
+                        src={ISO_CERTIFIED_LOGO_URL}
+                        alt="ISO 9001:2015 Certified Company"
+                        className="h-11 w-11 sm:h-13 sm:w-13 object-contain"
+                      />
+                    </div>
                     <div className="text-right">
                       <div className="font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-emerald-700">
                         VERIFIED CREDENTIAL
@@ -98,7 +106,7 @@ export function CertificateSection({ config }) {
                     <p className="text-xs sm:text-sm font-medium text-[#334155] max-w-lg mx-auto leading-relaxed pt-1">
                       for completing the live{' '}
                       <strong className="font-extrabold text-[#0B1120]">
-                        AI Tools, Visuals, Data &amp; n8n Automation
+                        AI Tools, Design, Video, Data &amp; Automation
                       </strong>{' '}
                       workshop by AutoNeural Institute of Technology.
                     </p>

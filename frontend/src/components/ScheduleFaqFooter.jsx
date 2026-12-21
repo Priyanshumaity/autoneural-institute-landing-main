@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar, ChevronDown, Clock, Sparkles } from 'lucide-react';
-import { BRAND_LOGO_DARK_URL, FAQ_ITEMS } from '@/data/webinarData';
+import { BRAND_LOGO_URL, FAQ_ITEMS, ISO_CERTIFIED_LOGO_URL } from '@/data/webinarData';
 
 export function ScheduleFaqFooter({ config }) {
   const [openFaq, setOpenFaq] = useState(FAQ_ITEMS[0]?.id || '');
@@ -150,15 +150,26 @@ export function ScheduleFaqFooter({ config }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/15">
             <div className="space-y-3 max-w-md">
-              <img
-                src={BRAND_LOGO_DARK_URL}
-                alt="AutoNeural Institute of Technology"
-                className="h-9 w-auto"
-              />
+              <div className="flex items-center gap-3.5">
+                <div className="rounded-xl bg-white px-3.5 py-2 shadow-md">
+                  <img
+                    src={BRAND_LOGO_URL}
+                    alt="AutoNeural Institute of Technology"
+                    className="h-11 sm:h-12 w-auto"
+                  />
+                </div>
+                <div className="rounded-full bg-white p-1 shadow-md">
+                  <img
+                    src={ISO_CERTIFIED_LOGO_URL}
+                    alt="ISO 9001:2015 Certified Company"
+                    className="h-11 w-11 sm:h-12 sm:w-12 object-contain"
+                  />
+                </div>
+              </div>
               <p className="text-xs text-blue-100/80 leading-relaxed">
-                AutoNeural Institute of Technology (AutoNeural Solutions Pvt Ltd) · AI Tools,
-                Productivity &amp; Business Automation. Outcomes depend on individual practice, tool
-                access, and project scope; employment or income is not guaranteed.
+                AutoNeural Institute of Technology (AutoNeural Solutions Pvt Ltd) · ISO 9001:2015
+                Certified. Outcomes depend on individual practice, tool access, and project scope;
+                employment or income is not guaranteed.
               </p>
             </div>
 

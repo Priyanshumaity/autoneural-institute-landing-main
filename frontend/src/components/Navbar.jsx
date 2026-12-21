@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { BRAND_LOGO_URL } from '@/data/webinarData';
+import { BRAND_LOGO_URL, ISO_CERTIFIED_LOGO_URL } from '@/data/webinarData';
 
 export function Navbar({ config }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -19,18 +19,27 @@ export function Navbar({ config }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-2.5 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md"
-          aria-label="AutoNeural Institute of Technology Home"
-        >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 sm:gap-6 px-4 py-2 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <Link
+            href="/"
+            className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md"
+            aria-label="AutoNeural Institute of Technology Home"
+          >
+            <img
+              src={BRAND_LOGO_URL}
+              alt="AutoNeural Institute of Technology"
+              className="h-10 sm:h-11 w-auto"
+            />
+          </Link>
+          <span className="h-7 w-px bg-[#CBD5E1] shrink-0" aria-hidden="true" />
           <img
-            src={BRAND_LOGO_URL}
-            alt="AutoNeural Institute of Technology"
-            className="h-8 sm:h-9 w-auto"
+            src={ISO_CERTIFIED_LOGO_URL}
+            alt="ISO 9001:2015 Certified Company"
+            title="ISO 9001:2015 Certified Company"
+            className="h-8 w-8 sm:h-10 sm:w-10 object-contain shrink-0"
           />
-        </Link>
+        </div>
 
         <nav className="hidden lg:flex items-center gap-6 shrink-0" aria-label="Main navigation">
           {navLinks.map((item) => (
