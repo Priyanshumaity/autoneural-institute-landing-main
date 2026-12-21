@@ -45,10 +45,9 @@ export function BonusesSection({ bonuses, config }) {
             — <span className="text-emerald-400">100% FREE</span>
           </h2>
 
-          <p className="text-sm sm:text-base font-medium text-blue-100/85 leading-relaxed max-w-2xl mx-auto">
-            Book your ₹{config.offerPriceInr} weekend seat before midnight and keep every client
-            playbook, 25 workflow blueprints, service pricing calculator, and your official AIT
-            completion certificate at zero extra cost.
+          <p className="text-sm sm:text-base font-bold text-blue-100/90 max-w-xl mx-auto">
+            Register for ₹{config.offerPriceInr} today. Keep every playbook, n8n blueprint &amp;
+            certificate <span className="text-[#FDE68A]">FREE</span>.
           </p>
         </div>
 
@@ -173,10 +172,10 @@ export function BonusesSection({ bonuses, config }) {
               />
               <Link
                 href="/#hero-register"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#EA580C] px-7 py-4 text-base font-extrabold text-[#0B1120] hover:brightness-105 transition-all shadow-[0_14px_34px_-10px_rgba(245,158,11,0.75)]"
+                className="animate-cta-catchy inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#EA580C] px-7 py-4 text-base font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
               >
-                Unlock All ₹10,500 Bonuses + Seat · ₹{config.offerPriceInr}
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                <span className="relative z-10">Claim Seat + Bonuses · ₹{config.offerPriceInr}</span>
+                <ArrowRight className="relative z-10 h-5 w-5" aria-hidden="true" />
               </Link>
               <p className="text-xs font-semibold text-amber-200/85 text-center sm:text-right">
                 Instant Razorpay confirmation email &amp; Zoom invite

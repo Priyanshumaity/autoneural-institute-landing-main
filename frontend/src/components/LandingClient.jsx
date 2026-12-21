@@ -89,10 +89,10 @@ export function LandingClient({
           </div>
           <Link
             href="/#hero-register"
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-4 py-2.5 text-sm font-extrabold text-[#0B1120] hover:brightness-105 transition-all"
+            className="animate-cta-catchy flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-4 py-2.5 text-sm font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
           >
-            Reserve ₹{config.offerPriceInr} Seat
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span className="relative z-10">Reserve ₹{config.offerPriceInr} Seat</span>
+            <ArrowRight className="relative z-10 h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -76,9 +76,8 @@ export function CompanyFlexWall() {
                 Built &amp; Led
               </span>
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base font-medium text-[#334155]">
-              Real production engineering, consulting, and enterprise AI experience from 10 global
-              organizations — hover to pause any row.
+            <p className="mt-2.5 text-sm sm:text-base font-bold text-[#334155]">
+              10 global organizations. Hover any row to pause.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-extrabold text-emerald-900 self-start lg:self-auto shadow-xs">

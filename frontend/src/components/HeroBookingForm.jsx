@@ -494,14 +494,14 @@ export function HeroBookingForm({ config }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#EA580C] px-5 py-3.5 font-display text-sm sm:text-base font-extrabold text-[#0B1120] hover:brightness-105 transition-all shadow-[0_14px_30px_-8px_rgba(245,158,11,0.65)] disabled:opacity-60 cursor-pointer"
+                className="animate-cta-catchy w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#EA580C] px-5 py-3.5 font-display text-sm sm:text-base font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all disabled:opacity-60 cursor-pointer"
               >
-                <span>
+                <span className="relative z-10">
                   {submitting
-                    ? 'Preparing Razorpay Checkout...'
-                    : `Reserve ₹${config.offerPriceInr} Seat + ₹10,500 Bonuses`}
+                    ? 'Preparing Checkout...'
+                    : `Reserve Seat · ₹${config.offerPriceInr} Only`}
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowRight className="relative z-10 h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
 
               <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-[#475569]">

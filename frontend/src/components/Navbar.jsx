@@ -47,10 +47,10 @@ export function Navbar({ config }) {
         <div className="hidden md:flex items-center shrink-0">
           <Link
             href="/#hero-register"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-4 py-2 text-xs sm:text-[13px] font-extrabold text-[#0B1120] hover:brightness-105 transition-all shadow-[0_6px_18px_-6px_rgba(245,158,11,0.65)]"
+            className="animate-cta-catchy inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-4 py-2 text-xs sm:text-[13px] font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
           >
-            <span>Reserve Seat · ₹{config.offerPriceInr}</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="relative z-10">Reserve Seat · ₹{config.offerPriceInr}</span>
+            <ArrowRight className="relative z-10 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 

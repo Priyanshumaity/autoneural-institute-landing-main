@@ -42,102 +42,105 @@ export const COHORT_HUMAN_AVATARS = [
   },
 ];
 
+// Strictly aligned 1:1 with the official AIT syllabus (Modules 01-04)
 export const AI_TOOL_SHOWCASE = [
   {
     tool: 'chatgpt',
-    name: 'ChatGPT (GPT-4o)',
-    role: '24/7 AI Assistant',
-    useCase: 'Prompt engineering, deep client research, SOPs & structured briefs.',
-    ringClass: 'border-emerald-300 bg-gradient-to-br from-emerald-50 to-white',
-    badgeTextClass: 'text-emerald-700',
+    name: 'ChatGPT & Custom GPTs',
+    tag: 'AI Assistant + Images',
+    ringClass: 'border-emerald-300 bg-emerald-50/75',
+    badgeTextClass: 'text-emerald-800',
   },
   {
     tool: 'claude',
     name: 'Claude Projects',
-    role: 'Writing & Coding AI',
-    useCase: 'High-accuracy documents, strategy decks & rapid app prototyping.',
-    ringClass: 'border-orange-300 bg-gradient-to-br from-orange-50 to-white',
-    badgeTextClass: 'text-orange-700',
-  },
-  {
-    tool: 'excel',
-    name: 'Microsoft Excel AI',
-    role: 'Zero Formula Memorizing',
-    useCase: 'Generate XLOOKUPs, dashboards & clean large data sheets in seconds.',
-    ringClass: 'border-green-300 bg-gradient-to-br from-green-50 to-white',
-    badgeTextClass: 'text-green-700',
-  },
-  {
-    tool: 'powerpoint',
-    name: 'PowerPoint & Deck AI',
-    role: 'Slides Under 60 Sec',
-    useCase: 'Turn raw notes or Word docs into boardroom-ready slide decks fast.',
-    ringClass: 'border-amber-300 bg-gradient-to-br from-amber-50 to-white',
-    badgeTextClass: 'text-amber-700',
+    tag: 'Prompts & SOPs',
+    ringClass: 'border-orange-300 bg-orange-50/75',
+    badgeTextClass: 'text-orange-800',
   },
   {
     tool: 'gemini',
-    name: 'Google Gemini',
-    role: 'Workspace Copilot',
-    useCase: 'Connect Docs, Gmail, Sheets & live research workflows effortlessly.',
-    ringClass: 'border-blue-300 bg-gradient-to-br from-blue-50 to-white',
-    badgeTextClass: 'text-blue-700',
+    name: 'Gemini & Gems',
+    tag: 'Docs & Research',
+    ringClass: 'border-blue-300 bg-blue-50/75',
+    badgeTextClass: 'text-blue-800',
   },
   {
     tool: 'perplexity',
-    name: 'Perplexity AI',
-    role: 'Cited Research Engine',
-    useCase: 'Complete market research & competitor reports in under 30 minutes.',
-    ringClass: 'border-cyan-300 bg-gradient-to-br from-cyan-50 to-white',
-    badgeTextClass: 'text-cyan-700',
-  },
-  {
-    tool: 'n8n',
-    name: 'n8n Automation',
-    role: 'Autonomous Workflows',
-    useCase: 'Build AI lead routers, WhatsApp alerts & 24/7 CRM pipelines.',
-    ringClass: 'border-rose-300 bg-gradient-to-br from-rose-50 to-white',
-    badgeTextClass: 'text-rose-700',
-  },
-  {
-    tool: 'vscode',
-    name: 'VS Code + AI Coding',
-    role: 'Code With Zero Experience',
-    useCase: 'Build functional web apps, scripts & calculators without prior syntax.',
-    ringClass: 'border-sky-300 bg-gradient-to-br from-sky-50 to-white',
-    badgeTextClass: 'text-sky-700',
-  },
-  {
-    tool: 'canva',
-    name: 'Canva AI Studio',
-    role: 'Brand & Visual Design',
-    useCase: 'Ship client-grade graphics, pitch visuals & ad creatives quickly.',
-    ringClass: 'border-indigo-300 bg-gradient-to-br from-indigo-50 to-white',
-    badgeTextClass: 'text-indigo-700',
-  },
-  {
-    tool: 'make',
-    name: 'Make & Webhooks',
-    role: 'No-Code API Glue',
-    useCase: 'Automate invoices, Notion, Slack, email & lead forms visually.',
-    ringClass: 'border-fuchsia-300 bg-gradient-to-br from-fuchsia-50 to-white',
-    badgeTextClass: 'text-fuchsia-700',
+    name: 'Perplexity',
+    tag: 'Cited Research',
+    ringClass: 'border-cyan-300 bg-cyan-50/75',
+    badgeTextClass: 'text-cyan-800',
   },
   {
     tool: 'notebooklm',
     name: 'NotebookLM',
-    role: 'Audio & PDF Intelligence',
-    useCase: 'Turn dense reports & PDFs into instant summaries and Q&A briefs.',
-    ringClass: 'border-teal-300 bg-gradient-to-br from-teal-50 to-white',
-    badgeTextClass: 'text-teal-700',
+    tag: 'PDF & Notes AI',
+    ringClass: 'border-indigo-300 bg-indigo-50/75',
+    badgeTextClass: 'text-indigo-800',
   },
   {
-    tool: 'linkedin',
-    name: 'LinkedIn Growth AI',
-    role: 'Career & 2nd Income',
-    useCase: 'Optimize profiles, interview prep & outbound client lead systems.',
-    ringClass: 'border-blue-300 bg-gradient-to-br from-blue-50 to-white',
-    badgeTextClass: 'text-blue-700',
+    tool: 'canva',
+    name: 'Canva',
+    tag: 'Decks & Brand Kits',
+    ringClass: 'border-purple-300 bg-purple-50/75',
+    badgeTextClass: 'text-purple-800',
+  },
+  {
+    tool: 'runway',
+    name: 'Runway',
+    tag: 'AI Video Studio',
+    ringClass: 'border-amber-300 bg-amber-50/75',
+    badgeTextClass: 'text-amber-900',
+  },
+  {
+    tool: 'elevenlabs',
+    name: 'ElevenLabs',
+    tag: 'AI Voiceovers',
+    ringClass: 'border-sky-300 bg-sky-50/75',
+    badgeTextClass: 'text-sky-800',
+  },
+  {
+    tool: 'capcut',
+    name: 'CapCut',
+    tag: 'Short Video Edits',
+    ringClass: 'border-slate-300 bg-slate-50',
+    badgeTextClass: 'text-slate-800',
+  },
+  {
+    tool: 'n8n',
+    name: 'n8n',
+    tag: 'AI Automations',
+    ringClass: 'border-rose-300 bg-rose-50/75',
+    badgeTextClass: 'text-rose-800',
+  },
+  {
+    tool: 'sheets',
+    name: 'Google Sheets',
+    tag: 'Live Data Sync',
+    ringClass: 'border-green-300 bg-green-50/75',
+    badgeTextClass: 'text-green-800',
+  },
+  {
+    tool: 'excel',
+    name: 'Excel',
+    tag: 'Data Analysis',
+    ringClass: 'border-emerald-300 bg-emerald-50/75',
+    badgeTextClass: 'text-emerald-800',
+  },
+  {
+    tool: 'api',
+    name: 'Webhooks & APIs',
+    tag: 'JSON & OAuth',
+    ringClass: 'border-blue-300 bg-blue-50/75',
+    badgeTextClass: 'text-blue-800',
+  },
+  {
+    tool: 'postman',
+    name: 'Postman',
+    tag: 'API Testing',
+    ringClass: 'border-orange-300 bg-orange-50/75',
+    badgeTextClass: 'text-orange-800',
   },
 ];
 
@@ -178,16 +181,16 @@ export const INITIAL_TRAINERS = [
     imageUrl: TRAINER_PORTRAITS.subhasish,
     linkedinUrl: 'https://www.linkedin.com/in/subhasish-halder-b72355219/',
     keyAchievement:
-      '15+ years of cross-industry technology and Generative AI leadership — formerly associated with McKinsey & Company, architecting production LLM workflows, enterprise RAG systems, and AI transformation programs.',
+      '15+ years leading Generative AI, LLM workflows, enterprise RAG & transformation — Ex-McKinsey & Company.',
     highlights: [
-      '15+ years of hands-on experience leading enterprise Generative AI, analytics & business transformation',
-      'Formerly associated with McKinsey & Company, bridging executive strategy with practical AI execution',
-      'IIIT Bangalore graduate specializing in LLM architectures, RAG pipelines & workflow automation',
+      '15+ years leading enterprise Generative AI & transformation',
+      'Formerly associated with McKinsey & Company',
+      'IIIT Bangalore graduate · LLMs, RAG & workflow automation',
     ],
     bioSummary:
-      'A seasoned Generative AI & Enterprise AI leader with 15+ years of cross-industry experience and a McKinsey & Company background, translating complex AI models into measurable business workflows.',
+      'Generative AI & Enterprise AI leader with 15+ years experience and a McKinsey & Company background.',
     shortCardSummary:
-      'Generative AI & Enterprise AI Leader with 15+ years experience (Ex-McKinsey, IIIT Bangalore), turning LLMs into real workplace outcomes.',
+      'Gen AI Leader · 15+ Yrs (Ex-McKinsey, IIIT Bangalore)',
     tags: ['15+ Yrs Exp', 'Gen AI Leader', 'Enterprise AI'],
     affiliations: [
       { name: 'McKinsey & Company', shortMark: 'McKinsey', relationship: 'Former', roleDetail: 'Former Associate · Strategy & AI' },
@@ -208,17 +211,17 @@ export const INITIAL_TRAINERS = [
     imageUrl: TRAINER_PORTRAITS.amit,
     linkedinUrl: 'https://www.linkedin.com/in/amitkiit1994/',
     keyAchievement:
-      'Started JioMart OS alone — today the entire JioMart quick-commerce fleet runs on it, supporting 3,500+ stores across India.',
+      'Started JioMart OS solo — now powering 3,500+ JioMart quick-commerce stores across India.',
     highlights: [
-      'Started JioMart OS solo — now powering 3,500+ JioMart quick-commerce stores nationwide',
-      'Engineering Manager at FYND & Founder / Co-founder of Ratl.ai',
-      'Former Software Engineer at Microsoft, Jio, SAS, and Infosys',
-      'Bachelor’s & Master’s degree graduate from KIIT University',
+      'Started JioMart OS solo (3,500+ stores nationwide)',
+      'Engineering Manager at FYND & Founder of Ratl.ai',
+      'Ex-Microsoft, Jio, SAS & Infosys',
+      'B.Tech & Master’s, KIIT University',
     ],
     bioSummary:
-      'Engineering Manager at FYND, Founder / Co-founder of Ratl.ai, and former Software Engineer at Microsoft, Jio, SAS, and Infosys. Sole architect who started JioMart OS powering 3,500+ stores.',
+      'Engineering Manager at FYND, Founder of Ratl.ai, Ex-Microsoft & Jio. Sole architect of JioMart OS.',
     shortCardSummary:
-      'Started JioMart OS solo (3,500+ stores). Ex-Microsoft, Jio, SAS & Infosys; Engineering Manager at FYND & Founder of Ratl.ai.',
+      'Built JioMart OS (3,500+ stores). Ex-Microsoft, Jio, SAS & Infosys.',
     tags: ['AI Systems', 'Microsoft / Jio', 'JioMart OS'],
     affiliations: [
       { name: 'Microsoft', shortMark: 'Microsoft', relationship: 'Former', roleDetail: 'Software Engineer' },
@@ -244,16 +247,16 @@ export const INITIAL_TRAINERS = [
     imageUrl: TRAINER_PORTRAITS.priyabrata,
     linkedinUrl: 'https://www.linkedin.com/in/priyabratasaha99/',
     keyAchievement:
-      'System Design Specialist III with deep enterprise architecture and distributed system delivery background across Deloitte USI and TCS.',
+      'System Design Specialist III architecting scalable cloud & enterprise systems — Ex-Deloitte USI & TCS.',
     highlights: [
-      'System Design Specialist III architecting scalable enterprise and cloud-native platforms',
-      'Former enterprise technology professional at Deloitte USI and TCS',
-      'MBA from IMI New Delhi + Engineering from WBUT Kolkata',
+      'System Design Specialist III · Cloud platforms',
+      'Ex-Deloitte USI & TCS',
+      'MBA – IMI New Delhi · Engineer – WBUT',
     ],
     bioSummary:
-      'Combines System Design Specialist III expertise with enterprise delivery from Deloitte USI & TCS, MBA (IMI New Delhi) & Engineering (WBUT).',
+      'System Design Specialist III with Deloitte USI & TCS enterprise experience.',
     shortCardSummary:
-      'System Design Specialist III, Ex-Deloitte USI & TCS, MBA IMI New Delhi — architecting scalable enterprise systems.',
+      'System Design Specialist III · Ex-Deloitte USI & TCS · MBA IMI Delhi.',
     tags: ['System Design', 'Enterprise', 'IMI Delhi'],
     affiliations: [
       { name: 'Deloitte USI', shortMark: 'Deloitte USI', relationship: 'Former', roleDetail: 'Enterprise Technology' },
@@ -275,16 +278,16 @@ export const INITIAL_TRAINERS = [
     imageUrl: TRAINER_PORTRAITS.devrat,
     linkedinUrl: 'https://www.linkedin.com/in/devbrat-dubey-b055a021b/',
     keyAchievement:
-      '5 years of hands-on software engineering experience building analytics platforms and AI integrations at Solytics Partners.',
+      '5 years shipping analytics platforms, APIs & production AI integrations at Solytics Partners.',
     highlights: [
-      'Currently Senior Software Engineer at Solytics Partners',
-      '5 years of professional full-stack engineering and production delivery',
-      'Graduated from VIT Vellore',
+      'Senior Software Engineer at Solytics Partners',
+      '5 years production full-stack & APIs',
+      'VIT Vellore Graduate',
     ],
     bioSummary:
-      'VIT Vellore graduate with 5 years of production software engineering at Solytics Partners, guiding learners step by step through AI APIs and agents.',
+      'VIT Vellore graduate with 5 years shipping production AI APIs at Solytics Partners.',
     shortCardSummary:
-      'Senior Software Engineer at Solytics Partners & VIT Vellore graduate with 5 years shipping production APIs & AI workflows.',
+      'Sr. Software Engineer @ Solytics Partners · VIT Vellore · 5 Yrs Exp.',
     tags: ['Software Eng', 'AI APIs', 'VIT Vellore'],
     affiliations: [
       { name: 'Solytics Partners', shortMark: 'Solytics', relationship: 'Current', roleDetail: 'Senior Software Engineer' },
@@ -304,16 +307,16 @@ export const INITIAL_TRAINERS = [
     imageUrl: TRAINER_PORTRAITS.sayak,
     linkedinUrl: 'https://www.linkedin.com/in/sayak-moulic-seo-web-dev-ai-automations/',
     keyAchievement:
-      'Currently studying at IIT Kharagpur with hands-on focus across AI automations, web development, and digital growth systems.',
+      'IIT Kharagpur builder specializing in practical AI automations, web development & SEO workflows.',
     highlights: [
-      'Currently pursuing studies at IIT Kharagpur',
-      'Hands-on builder across AI automations, web development, and SEO workflows',
-      'Makes first-time AI agent building easy and actionable for students and freelancers',
+      'Currently studying at IIT Kharagpur',
+      'Builder in AI automations, web & SEO',
+      'Beginner-friendly n8n & AI agent demos',
     ],
     bioSummary:
-      'Currently studying at IIT Kharagpur with an applied background in AI automations, web development, and SEO systems.',
+      'IIT Kharagpur builder making AI automations simple for students and freelancers.',
     shortCardSummary:
-      'IIT Kharagpur builder specializing in practical AI automations, web workflows & growth systems for beginners.',
+      'IIT Kharagpur · AI Automations, Web & Growth Systems.',
     tags: ['AI Automations', 'Web & SEO', 'IIT KGP'],
     affiliations: [
       { name: 'IIT Kharagpur', shortMark: 'IIT KGP', relationship: 'Student', roleDetail: 'Currently Studying' },
@@ -325,111 +328,121 @@ export const INITIAL_TRAINERS = [
 export const INITIAL_BONUSES = [
   {
     id: 'bonus-client-playbook',
-    code: 'BONUS 01 · WORTH ₹5,000',
-    title: 'AI Client Acquisition & Freelance Playbook',
-    subtitle: 'Find, pitch, and close businesses that pay for AI workflows',
-    description:
-      'Step-by-step outreach scripts, cold discovery frameworks, and live pitch decks so you know exactly how to monetize AI tools & automations.',
+    code: 'BONUS 01 · ₹5,000',
+    title: 'AI Client & Prompt Playbook',
+    subtitle: 'Find, pitch & close paid AI work',
+    description: 'Ready outreach scripts + 50+ tested ChatGPT & Claude prompts.',
     deliverables: [
-      'Done-for-you outreach & discovery call templates for businesses',
-      '50+ tested ChatGPT & Claude prompts for high-value client work',
+      'Done-for-you pitch templates',
+      '50+ ChatGPT & Claude prompts',
     ],
-    formatLabel: 'Playbook + Outreach Kit',
-    includedLabel: 'FREE Before Midnight',
-    footnote: 'Unlocked immediately upon ₹9 registration before tonight’s cohort cutoff.',
+    formatLabel: 'Playbook Kit',
+    includedLabel: 'FREE Today',
+    footnote: 'Unlocks instantly on ₹9 signup.',
     displayOrder: 1,
   },
   {
     id: 'bonus-opportunity-scanner',
-    code: 'BONUS 02 · WORTH ₹3,000',
-    title: 'AI Opportunity Scanner + 25 Automation Blueprints',
-    subtitle: 'Spot high-ROI workflows inside Excel, CRM & daily operations',
-    description:
-      'Audit any company workflow in minutes and deploy 25 battle-tested n8n, Excel AI, and PowerPoint automation blueprints without coding.',
+    code: 'BONUS 02 · ₹3,000',
+    title: '25 n8n & Workflow Blueprints',
+    subtitle: 'Copy-paste automation templates',
+    description: 'Deploy ready n8n, Google Sheets, Excel & Webhook workflows fast.',
     deliverables: [
-      '25 ready-to-import n8n, Excel & CRM workflow blueprints',
-      '5-point AI workflow audit checklist for teams & startups',
+      '25 n8n, Excel & Sheets blueprints',
+      '5-point AI workflow audit sheet',
     ],
-    formatLabel: 'Workflow Blueprints',
-    includedLabel: 'FREE Before Midnight',
+    formatLabel: 'Blueprints',
+    includedLabel: 'FREE Today',
     footnote: '',
     displayOrder: 2,
   },
   {
     id: 'bonus-pricing-calculator',
-    code: 'BONUS 03 · WORTH ₹2,500',
-    title: 'AI Service Offer & Pricing Calculator + Verified Certificate',
-    subtitle: 'Price AI deliverables confidently + earn your AIT credential',
-    description:
-      'Never underprice an AI build again. Calculate ROI-backed project fees, submit your build for mentor feedback, and unlock your official AIT certificate.',
+    code: 'BONUS 03 · ₹2,500',
+    title: 'Pricing Calculator + AIT Certificate',
+    subtitle: 'Price AI work + get verified',
+    description: 'ROI project calculator + official AIT completion certificate.',
     deliverables: [
-      'Interactive ROI & service pricing calculator for AI projects',
-      'Official AutoNeural Institute of Technology Completion Certificate',
+      'AI service pricing calculator',
+      'Verified AIT Completion Certificate',
     ],
-    formatLabel: 'Calculator + Certificate',
-    includedLabel: 'FREE Before Midnight',
-    footnote: 'Certificate issued by AutoNeural Institute of Technology after live session completion.',
+    formatLabel: 'Tool + Cert',
+    includedLabel: 'FREE Today',
+    footnote: 'Issued after live session attendance.',
     displayOrder: 3,
   },
 ];
 
+// Official 4-module syllabus matching Django backend seed_ait.py
 export const LEARNING_MODULES = [
   {
     number: '01',
-    title: 'AI Tools & Daily Productivity (ChatGPT, Claude, Excel & PPT)',
+    title: 'AI Foundations & Personal Productivity',
     summary:
-      'Automate spreadsheets without memorizing Excel formulas, create presentations in 60 seconds, and synthesize research with Perplexity & NotebookLM.',
+      'Modern AI, LLMs, tokens, hallucinations & verification across ChatGPT, Claude, Gemini, Perplexity & NotebookLM.',
     outcomes: [
-      'Generate complex Excel formulas & clean dashboards using natural language',
-      'Turn raw docs & briefs into executive PowerPoint decks in under a minute',
-      'Draft structured emails, proposals, reports & verified research briefs',
+      'Map high-value tasks for study or work',
+      'Draft emails, proposals, reports & meeting notes fast',
+      'Build repeatable weekly planners & SOPs',
     ],
-    toolsCovered: ['ChatGPT', 'Claude', 'Excel AI', 'PowerPoint AI', 'Perplexity'],
+    toolsCovered: ['ChatGPT', 'Claude', 'Gemini', 'Perplexity', 'NotebookLM'],
   },
   {
     number: '02',
-    title: 'Prompt Engineering & 24/7 Custom Assistants',
+    title: 'Prompt Engineering & Custom Assistants',
     summary:
-      'Build structured prompt systems, Custom GPTs, Claude Projects & zero-code web prototypes in VS Code.',
+      'Structured prompt templates, JSON/table extraction & specialized role assistants.',
     outcomes: [
-      'Design reliable prompt templates with role, context & constraints',
-      'Build functional interactive calculators & web apps with zero prior coding',
-      'Configure Custom GPTs and Claude Projects with guardrails',
+      'Master role, objective, context & constraints',
+      'Extract messy enquiries into structured Sheets',
+      'Configure Custom GPTs, Claude Projects & Gemini Gems',
     ],
-    toolsCovered: ['Custom GPTs', 'Claude Projects', 'Gemini', 'VS Code AI'],
+    toolsCovered: ['Custom GPTs', 'Claude Projects', 'Gemini Gems', 'Sheets'],
   },
   {
     number: '03',
-    title: 'n8n Workflow Automation & Client Delivery Systems',
+    title: 'AI Visual, Presentation & Video Production',
     summary:
-      'Connect forms, spreadsheets, WhatsApp/Gmail alerts, and AI replies inside live n8n & Make workflows.',
+      'Brand-consistent images, pitch decks, voiceovers & short-form video pipelines.',
     outcomes: [
-      'Build triggers, conditions, branches & CRM qualification inside n8n',
-      'Connect webhooks & APIs visually without server engineering',
-      'Price AI automation projects confidently for freelance & business clients',
+      'Generate on-brand visuals & mini brand kits',
+      'Build 5–7 slide executive decks in Canva',
+      'Produce AI videos & narration with Runway, ElevenLabs & CapCut',
     ],
-    toolsCovered: ['n8n', 'Make', 'Google Sheets', 'Canva', 'LinkedIn AI'],
+    toolsCovered: ['Canva', 'ChatGPT Images', 'Runway', 'ElevenLabs', 'CapCut'],
+  },
+  {
+    number: '04',
+    title: 'Data Analysis, n8n Automation & APIs',
+    summary:
+      'Clean datasets and wire forms, Sheets, Gmail, webhooks & REST APIs inside live n8n workflows.',
+    outcomes: [
+      'Build triggers, branches, retries & error logs in n8n',
+      'Use HTTP methods, JSON mapping, webhooks & OAuth',
+      'Test live APIs using Postman & Google Sheets',
+    ],
+    toolsCovered: ['n8n', 'Google Sheets', 'Excel', 'Webhooks & APIs', 'Postman'],
   },
 ];
 
 export const PORTAL_LEARN_CARDS = [
   {
     id: 'learn-1',
-    title: 'AI Tools Mastery (ChatGPT, Claude, Excel & PPT)',
-    subtitle: 'Turn 2 hours of spreadsheets, slides, and research into 10-minute automated workflows.',
-    tag: 'Daily Productivity',
+    title: 'AI Productivity & Prompt Systems',
+    subtitle: 'ChatGPT, Claude, Gemini, Perplexity, NotebookLM & Custom Assistants.',
+    tag: 'Modules 01–02',
   },
   {
     id: 'learn-2',
-    title: '24/7 AI Assistant & Zero-Code n8n Workflows',
-    subtitle: 'Watch mentors connect forms, sheets, webhooks, and AI replies live without prior coding.',
-    tag: 'Hands-On Build',
+    title: 'Visuals, Decks & AI Video Studio',
+    subtitle: 'Canva, ChatGPT Images, Runway, ElevenLabs & CapCut.',
+    tag: 'Module 03',
   },
   {
     id: 'learn-3',
-    title: 'Real Client Projects & ₹10,500 Bonus Stack',
-    subtitle: 'Qualify on merit for real AutoNeural client engagements and keep all 3 fast-action bonuses.',
-    tag: 'AutoNeural Track',
+    title: 'Data, n8n Automation & APIs',
+    subtitle: 'n8n, Google Sheets, Excel, Webhooks, APIs & Postman.',
+    tag: 'Module 04',
   },
 ];
 
@@ -437,60 +450,51 @@ export const PORTAL_CHECKLIST_ITEMS = [
   {
     id: 'chk-laptop',
     title: 'Keep a laptop ready with Chrome / Edge',
-    detail: 'Joining from a laptop lets you follow Excel AI, PowerPoint AI, and n8n demos effortlessly.',
+    detail: 'Follow Excel, Canva, Postman & n8n live demos smoothly.',
   },
   {
     id: 'chk-accounts',
-    title: 'Open free ChatGPT, Claude & Google Gemini accounts',
-    detail: 'Having assistant tabs ready before the 3-hour session saves 15 minutes during guided practice.',
+    title: 'Open free ChatGPT, Claude & Gemini accounts',
+    detail: 'Saves 15 minutes during hands-on prompting.',
   },
   {
     id: 'chk-calendar',
     title: 'Block 3 hours on your weekend calendar',
-    detail: 'Join your chosen Saturday or Sunday slot on time to catch all live tool demos and bonuses.',
+    detail: 'Join your chosen Saturday or Sunday slot on time.',
   },
   {
     id: 'chk-email',
-    title: 'Save your Login Email & chosen Password',
-    detail: 'Your live meeting link, practical templates, and ₹10,500 bonus stack arrive right after booking.',
+    title: 'Save your Login Email & Password',
+    detail: 'Your Zoom link and ₹10,500 bonuses unlock immediately.',
   },
 ];
 
 export const FAQ_ITEMS = [
   {
     id: 'faq-1',
-    question: 'What is covered in the ₹9 Live AI Tools & Automation Workshop?',
+    question: 'Which AI tools are covered live?',
     answer:
-      'In 3 live hours you master Microsoft Excel AI without memorizing formulas, create full PowerPoint decks in 60 seconds, automate research with Perplexity & NotebookLM, build apps with zero coding, deploy a 24/7 AI assistant in n8n, unlock ₹10,500 in bonuses, and qualify for your AIT certificate.',
+      'ChatGPT (Custom GPTs & Images), Claude Projects, Gemini Gems, Perplexity, NotebookLM, Canva, Runway, ElevenLabs, CapCut, n8n, Google Sheets, Excel, Webhooks/APIs & Postman.',
   },
   {
     id: 'faq-2',
-    question: 'Do I need any technical or coding background to join?',
-    answer:
-      'Zero coding knowledge is required. Everything is taught from first principles — ideal for working professionals, students, managers, freelancers, and business owners.',
+    question: 'Do I need any coding background?',
+    answer: 'Zero coding needed. Everything is taught live from scratch for beginners.',
   },
   {
     id: 'faq-3',
-    question: 'When and how do I get the ₹10,500 bonuses and joining link?',
-    answer:
-      'Right after Razorpay confirmation of your ₹9 seat, your booking receipt, Zoom workshop invite, and access to the ₹10,500 bonus playbooks & templates are unlocked automatically.',
+    question: 'When do I get my Zoom link & ₹10,500 bonuses?',
+    answer: 'Instantly by email after your ₹9 Razorpay seat confirmation.',
   },
   {
     id: 'faq-4',
-    question: 'How does the chance to work on real client projects at AutoNeural work?',
+    question: 'How do real AutoNeural client projects work?',
     answer:
-      'Participants who complete the live workshop and submit their practical AI workflow exercise are shortlisted on merit for real AutoNeural client sprints mentored by our engineering leaders.',
+      'Top performers who submit their practical AI workflow exercise get shortlisted on merit for mentored client sprints.',
   },
   {
     id: 'faq-5',
-    question: 'Will this help me save hours at work or earn a 2nd income?',
-    answer:
-      'Yes — we focus 100% on practical time-saving automation (spreadsheets, slides, research, reports, CRM pipelines) and show you how freelancers package these AI workflows for clients. Results depend on your individual practice and scope.',
-  },
-  {
-    id: 'faq-6',
-    question: 'Can I switch between Saturday and Sunday if my weekend schedule changes?',
-    answer:
-      'Yes. Each ₹9 pass covers your chosen 1-day live slot (Saturday OR Sunday), and you can update your cohort day anytime.',
+    question: 'Can I switch between Saturday and Sunday?',
+    answer: 'Yes. Pick 1 day for ₹9 and switch anytime if your plans change.',
   },
 ];

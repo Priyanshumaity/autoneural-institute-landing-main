@@ -15,17 +15,17 @@ import { HumanAvatarCluster } from './HumanAvatarCluster';
 const CERTIFICATE_BENEFITS = [
   {
     title: 'LinkedIn & Resume Ready',
-    desc: 'Showcase verified practical AI Agent & workflow engineering skills directly under Licenses & Certifications.',
+    desc: 'Add directly under Licenses & Certifications.',
     icon: Briefcase,
   },
   {
-    title: 'Unique Verifiable Credential ID',
-    desc: 'Issued by AutoNeural Institute of Technology (AutoNeural Solutions Pvt Ltd) with a unique certificate code.',
+    title: 'Unique Verifiable ID',
+    desc: 'Issued by AutoNeural Institute of Technology.',
     icon: ShieldCheck,
   },
   {
-    title: 'Instant Digital Certificate Delivery',
-    desc: 'Sent directly after attending your live weekend session so you can add it to LinkedIn immediately.',
+    title: 'Instant Digital Delivery',
+    desc: 'Sent right after your live weekend session.',
     icon: BadgeCheck,
   },
 ];
@@ -98,9 +98,9 @@ export function CertificateSection({ config }) {
                     <p className="text-xs sm:text-sm font-medium text-[#334155] max-w-lg mx-auto leading-relaxed pt-1">
                       for completing the live{' '}
                       <strong className="font-extrabold text-[#0B1120]">
-                        AI Tools, ChatGPT &amp; Business Automation
+                        AI Tools, Visuals, Data &amp; n8n Automation
                       </strong>{' '}
-                      workshop &amp; applied workflows conducted by AutoNeural Institute of Technology.
+                      workshop by AutoNeural Institute of Technology.
                     </p>
                   </div>
 
@@ -159,10 +159,8 @@ export function CertificateSection({ config }) {
                 </span>{' '}
                 Certificate
               </h2>
-              <p className="mt-3 text-sm sm:text-base font-medium text-[#334155] leading-relaxed">
-                Complete your live session and portfolio exercises to unlock your AutoNeural
-                Institute of Technology completion certificate — backed by industry mentors from
-                Microsoft, Jio, McKinsey, FYND, and IIT Kharagpur.
+              <p className="mt-2.5 text-sm sm:text-base font-bold text-[#334155]">
+                Included FREE with your ₹{config.offerPriceInr} weekend seat.
               </p>
             </div>
 
@@ -205,10 +203,10 @@ export function CertificateSection({ config }) {
             <div className="pt-1 flex flex-wrap items-center gap-4">
               <Link
                 href="/#hero-register"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-6 py-3.5 text-sm font-extrabold text-white hover:brightness-105 transition-all shadow-[0_12px_26px_-10px_rgba(37,99,235,0.65)]"
+                className="animate-cta-catchy inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-6 py-3.5 text-sm font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
               >
-                Get Certified This Weekend · ₹{config.offerPriceInr}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="relative z-10">Reserve Seat &amp; Certificate · ₹{config.offerPriceInr}</span>
+                <ArrowRight className="relative z-10 h-4 w-4" aria-hidden="true" />
               </Link>
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />

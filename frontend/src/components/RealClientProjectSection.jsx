@@ -71,22 +71,22 @@ export function RealClientProjectSection({ config }) {
               at AutoNeural with Top Leaders.
             </h2>
 
-            <p className="text-sm sm:text-base font-semibold text-blue-100/90 leading-relaxed">
-              We don&apos;t stop at slides. Standout learners from the weekend workshop get
-              shortlisted to collaborate on real AutoNeural client AI projects — guided directly by
-              our engineering leaders and industry mentors.
+            <p className="text-sm sm:text-base font-bold text-blue-100/95 leading-snug">
+              Top learners get shortlisted for{' '}
+              <span className="text-[#FDE68A]">live AutoNeural client sprints</span> — guided
+              directly by our engineering mentors.
             </p>
 
             <div className="rounded-2xl border-2 border-[#38BDF8]/35 bg-black/40 backdrop-blur-md p-5 space-y-3">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#38BDF8]">
                 <Code2 className="h-4 w-4" aria-hidden="true" />
-                How You Qualify Inside This Cohort
+                How You Qualify
               </div>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {SELECTION_HIGHLIGHTS.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-white/95 leading-relaxed"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm font-bold text-white/95 leading-snug"
                   >
                     <CheckCircle2
                       className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
@@ -98,11 +98,11 @@ export function RealClientProjectSection({ config }) {
               </ul>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-200/85">
-                Guided by Industry Leaders Associated With
+                Leaders Associated With
               </p>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 {['Microsoft', 'Jio', 'McKinsey & Company', 'FYND', 'Deloitte'].map((org) => (
                   <div
                     key={org}
@@ -119,21 +119,21 @@ export function RealClientProjectSection({ config }) {
                 variant="mentors"
                 size="md"
                 dark
-                label="Build Directly With AutoNeural Engineering Leads"
-                sublabel="Real sprint reviews, code feedback & workflow guidance"
+                label="AutoNeural Engineering Leads"
+                sublabel="Real sprint reviews & workflow feedback"
               />
             </div>
 
             <div className="pt-1 flex flex-wrap items-center gap-4">
               <Link
                 href="/#hero-register"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-6 py-3.5 text-sm font-extrabold text-[#0B1120] hover:brightness-105 transition-all shadow-[0_14px_34px_-10px_rgba(245,158,11,0.65)]"
+                className="animate-cta-catchy inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-6 py-3.5 text-sm font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
               >
-                Start With Your ₹{config.offerPriceInr} Seat
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="relative z-10">Reserve Seat · ₹{config.offerPriceInr}</span>
+                <ArrowRight className="relative z-10 h-4 w-4" aria-hidden="true" />
               </Link>
               <span className="text-xs font-bold text-cyan-200">
-                Selection based on live cohort project submission
+                Merit-based selection
               </span>
             </div>
           </div>

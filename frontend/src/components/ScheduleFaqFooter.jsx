@@ -22,9 +22,8 @@ export function ScheduleFaqFooter({ config }) {
                 ₹{config.offerPriceInr}
               </span>
             </h2>
-            <p className="mt-2 text-sm sm:text-base font-medium text-[#334155]">
-              Each ₹{config.offerPriceInr} seat grants live access to one full weekend workshop plus
-              instant email &amp; WhatsApp confirmation and all ₹10,500 fast-action bonuses.
+            <p className="mt-2 text-sm sm:text-base font-bold text-[#334155]">
+              1 live weekend slot + all ₹10,500 bonuses included.
             </p>
           </div>
 
@@ -42,7 +41,7 @@ export function ScheduleFaqFooter({ config }) {
                 dateLabel: config.sundayDate,
                 recommended: true,
                 cardStyle: 'border-2 border-[#F59E0B] bg-gradient-to-b from-[#FFFBEB]/60 to-white shadow-[0_18px_40px_-24px_rgba(245,158,11,0.45)]',
-                btnStyle: 'bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] text-[#0B1120] hover:brightness-105',
+                btnStyle: 'animate-cta-catchy bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] text-[#0B1120] border border-amber-300 hover:brightness-105',
               },
             ].map((slot) => (
               <div
@@ -85,8 +84,10 @@ export function ScheduleFaqFooter({ config }) {
                   href={`/checkout?day=${slot.day}`}
                   className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-extrabold transition-all ${slot.btnStyle}`}
                 >
-                  Book {slot.day} Slot for ₹{config.offerPriceInr}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span className="relative z-10">
+                    Reserve {slot.day} · ₹{config.offerPriceInr}
+                  </span>
+                  <ArrowRight className="relative z-10 h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             ))}
@@ -164,10 +165,12 @@ export function ScheduleFaqFooter({ config }) {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/#hero-register"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FBBF24] to-[#F59E0B] px-5 py-3 text-xs sm:text-sm font-extrabold text-[#0B1120] hover:brightness-105 transition-all shadow-md"
+                className="animate-cta-catchy inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-5 py-3 text-xs sm:text-sm font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
               >
-                Reserve Your ₹{config.offerPriceInr} Seat + ₹10,500 Bonuses
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span className="relative z-10">
+                  Reserve Seat · ₹{config.offerPriceInr}
+                </span>
+                <ArrowRight className="relative z-10 h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

@@ -48,57 +48,6 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
         </svg>
       );
 
-    case 'excel':
-      return (
-        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#107C41" />
-          <rect x="13" y="7" width="12.5" height="18" rx="2" fill="#21A366" />
-          <rect x="15" y="10" width="8.5" height="2.4" rx="0.8" fill="#A7F3D0" opacity="0.9" />
-          <rect x="15" y="14.6" width="8.5" height="2.4" rx="0.8" fill="#A7F3D0" opacity="0.7" />
-          <rect x="15" y="19.2" width="8.5" height="2.4" rx="0.8" fill="#A7F3D0" opacity="0.7" />
-          <rect x="5.5" y="9" width="13.5" height="14" rx="2.5" fill="#185C37" stroke="#FFFFFF" strokeWidth="1.2" />
-          <path d="M9.6 12.6L14.8 19.4M14.8 12.6L9.6 19.4" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" />
-        </svg>
-      );
-
-    case 'powerpoint':
-      return (
-        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#C43E1C" />
-          <circle cx="18.5" cy="16" r="8" fill="#F97316" />
-          <path d="M18.5 8A8 8 0 0 1 26.5 16H18.5V8Z" fill="#FED7AA" />
-          <rect x="5.5" y="9" width="13.5" height="14" rx="2.5" fill="#B73518" stroke="#FFFFFF" strokeWidth="1.2" />
-          <path
-            d="M9.5 19.4V12.6H12.7C14.1 12.6 15 13.4 15 14.7C15 16 14.1 16.8 12.7 16.8H11.2V19.4H9.5Z"
-            fill="#FFFFFF"
-          />
-        </svg>
-      );
-
-    case 'vscode':
-      return (
-        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#007ACC" />
-          <path
-            d="M21.8 6.5L13.1 14.6L8.4 11L6.6 12.2L10.7 16L6.6 19.8L8.4 21L13.1 17.4L21.8 25.5L25.4 23.7V8.3L21.8 6.5ZM21.8 19.8L16.2 16L21.8 12.2V19.8Z"
-            fill="#FFFFFF"
-          />
-        </svg>
-      );
-
-    case 'linkedin':
-      return (
-        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#0A66C2" />
-          <circle cx="10.2" cy="10.2" r="1.9" fill="#FFFFFF" />
-          <rect x="8.5" y="13.6" width="3.4" height="10.2" rx="0.8" fill="#FFFFFF" />
-          <path
-            d="M14.3 13.6H17.5V15C18.2 14 19.5 13.3 21.1 13.3C23.6 13.3 24.8 14.9 24.8 17.8V23.8H21.4V18.4C21.4 16.9 20.8 16.1 19.6 16.1C18.4 16.1 17.7 17 17.7 18.4V23.8H14.3V13.6Z"
-            fill="#FFFFFF"
-          />
-        </svg>
-      );
-
     case 'perplexity':
       return (
         <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -172,14 +121,18 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
         </svg>
       );
 
-    case 'sheets':
+    case 'capcut':
       return (
         <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#0F9D58" />
-          <rect x="8" y="8" width="16" height="16" rx="2" stroke="#FFFFFF" strokeWidth="1.8" />
-          <line x1="8" y1="13.5" x2="24" y2="13.5" stroke="#FFFFFF" strokeWidth="1.6" />
-          <line x1="8" y1="18.8" x2="24" y2="18.8" stroke="#FFFFFF" strokeWidth="1.6" />
-          <line x1="14.5" y1="8" x2="14.5" y2="24" stroke="#FFFFFF" strokeWidth="1.6" />
+          <rect width="32" height="32" rx="8" fill="#0B1120" />
+          <path
+            d="M7 11L25 21M7 21L25 11"
+            stroke="#FFFFFF"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <rect x="19" y="8" width="5" height="3.2" rx="1" fill="#22D3EE" />
+          <rect x="19" y="20.8" width="5" height="3.2" rx="1" fill="#FBBF24" />
         </svg>
       );
 
@@ -194,19 +147,37 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
         </svg>
       );
 
-    case 'make':
+    case 'sheets':
       return (
         <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="make-grad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#9333EA" />
-              <stop offset="100%" stopColor="#EC4899" />
-            </linearGradient>
-          </defs>
-          <rect width="32" height="32" rx="8" fill="url(#make-grad)" />
-          <rect x="7" y="13" width="3.8" height="10" rx="1.2" transform="rotate(-18 7 13)" fill="#FFFFFF" />
-          <rect x="13.8" y="9.5" width="3.8" height="13.5" rx="1.2" transform="rotate(-8 13.8 9.5)" fill="#FDE68A" />
-          <rect x="20.8" y="8" width="4" height="16" rx="1.2" fill="#FFFFFF" />
+          <rect width="32" height="32" rx="8" fill="#0F9D58" />
+          <rect x="8" y="8" width="16" height="16" rx="2" stroke="#FFFFFF" strokeWidth="1.8" />
+          <line x1="8" y1="13.5" x2="24" y2="13.5" stroke="#FFFFFF" strokeWidth="1.6" />
+          <line x1="8" y1="18.8" x2="24" y2="18.8" stroke="#FFFFFF" strokeWidth="1.6" />
+          <line x1="14.5" y1="8" x2="14.5" y2="24" stroke="#FFFFFF" strokeWidth="1.6" />
+        </svg>
+      );
+
+    case 'excel':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#107C41" />
+          <rect x="13" y="7" width="12.5" height="18" rx="2" fill="#21A366" />
+          <rect x="15" y="10" width="8.5" height="2.4" rx="0.8" fill="#A7F3D0" opacity="0.9" />
+          <rect x="15" y="14.6" width="8.5" height="2.4" rx="0.8" fill="#A7F3D0" opacity="0.7" />
+          <rect x="15" y="19.2" width="8.5" height="2.4" rx="0.8" fill="#A7F3D0" opacity="0.7" />
+          <rect x="5.5" y="9" width="13.5" height="14" rx="2.5" fill="#185C37" stroke="#FFFFFF" strokeWidth="1.2" />
+          <path d="M9.6 12.6L14.8 19.4M14.8 12.6L9.6 19.4" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'postman':
+      return (
+        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#FF6C37" />
+          <circle cx="16" cy="16" r="8.2" fill="#FFFFFF" />
+          <path d="M12.2 19.5L19.6 12.1M19.6 12.1L15.2 12.2M19.6 12.1L19.5 16.5" stroke="#FF6C37" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="11.8" cy="19.9" r="1.8" fill="#FF6C37" />
         </svg>
       );
 
@@ -222,24 +193,6 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
             strokeLinejoin="round"
           />
           <circle cx="16" cy="16" r="2.2" fill="#FACC15" />
-        </svg>
-      );
-
-    case 'lovable':
-      return (
-        <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="lov-grad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#EC4899" />
-              <stop offset="50%" stopColor="#F97316" />
-              <stop offset="100%" stopColor="#2563EB" />
-            </linearGradient>
-          </defs>
-          <rect width="32" height="32" rx="8" fill="url(#lov-grad)" />
-          <path
-            d="M16 23.2C16 23.2 8.2 18.2 8.2 12.8C8.2 10.4 10 8.6 12.3 8.6C13.9 8.6 15.2 9.5 16 10.7C16.8 9.5 18.1 8.6 19.7 8.6C22 8.6 23.8 10.4 23.8 12.8C23.8 18.2 16 23.2 16 23.2Z"
-            fill="#FFFFFF"
-          />
         </svg>
       );
 
@@ -262,32 +215,12 @@ export function CourseToolGlyph({ tool, className = 'h-6 w-6 shrink-0' }) {
 export function CourseToolBadge({ tool, label, accentClass = 'border-[#E2E8F0] bg-white' }) {
   return (
     <div
-      className={`inline-flex items-center gap-2.5 rounded-xl border px-3 py-2 shadow-[0_6px_16px_-10px_rgba(11,17,32,0.22)] hover:-translate-y-0.5 transition-all ${accentClass}`}
+      className={`inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 shadow-[0_6px_14px_-10px_rgba(11,17,32,0.22)] hover:-translate-y-0.5 transition-all ${accentClass}`}
     >
-      <CourseToolGlyph tool={tool} className="h-6 w-6 shrink-0" />
-      <span className="font-display text-xs sm:text-sm font-extrabold text-[#0B1120] whitespace-nowrap">
+      <CourseToolGlyph tool={tool} className="h-5 w-5 shrink-0" />
+      <span className="font-display text-xs font-extrabold text-[#0B1120] whitespace-nowrap">
         {label}
       </span>
-    </div>
-  );
-}
-
-export function HighlightedToolTile({ tool, name, role, ringClass = 'border-[#CBD5E1] bg-white', badgeTextClass = 'text-[#2563EB]' }) {
-  return (
-    <div
-      className={`group flex items-center gap-3.5 rounded-2xl border p-3.5 sm:p-4 shadow-[0_12px_28px_-18px_rgba(11,17,32,0.25)] hover:-translate-y-0.5 transition-all ${ringClass}`}
-    >
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/8 group-hover:scale-105 transition-transform">
-        <CourseToolGlyph tool={tool} className="h-8 w-8" />
-      </div>
-      <div className="min-w-0">
-        <div className={`text-[10px] font-extrabold uppercase tracking-wider ${badgeTextClass}`}>
-          {role}
-        </div>
-        <div className="font-display text-sm sm:text-base font-extrabold text-[#0B1120] truncate">
-          {name}
-        </div>
-      </div>
     </div>
   );
 }
