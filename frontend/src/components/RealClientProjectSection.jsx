@@ -126,7 +126,7 @@ export function RealClientProjectSection({ config }) {
 
             <div className="pt-1 flex flex-wrap items-center gap-4">
               <Link
-                href="/#hero-register"
+                href="/checkout"
                 className="animate-cta-catchy inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-6 py-3.5 text-sm font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
               >
                 <span className="relative z-10">Reserve Seat · ₹{config.offerPriceInr}</span>

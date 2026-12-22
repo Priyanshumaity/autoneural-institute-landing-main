@@ -171,7 +171,7 @@ export function BonusesSection({ bonuses, config }) {
                 sublabel="Instant email delivery after ₹9 seat booking"
               />
               <Link
-                href="/#hero-register"
+                href="/checkout"
                 className="animate-cta-catchy inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#EA580C] px-7 py-4 text-base font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
               >
                 <span className="relative z-10">Claim Seat + Bonuses · ₹{config.offerPriceInr}</span>

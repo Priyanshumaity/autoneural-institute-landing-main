@@ -315,7 +315,7 @@ export function MeetYourMentorsCarousel({ trainers, config }) {
                             {trainer.featuredLabel}
                           </span>
                           <Link
-                            href="/#hero-register"
+                            href="/checkout"
                             className="inline-flex items-center gap-1 text-xs font-extrabold text-[#2563EB] hover:text-[#1D4ED8]"
                           >
                             Join Live · ₹{config.offerPriceInr}
