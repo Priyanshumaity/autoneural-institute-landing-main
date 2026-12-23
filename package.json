@@ -6,6 +6,9 @@
   "workspaces": [
     "frontend"
   ],
+  "engines": {
+    "node": ">=20 <23"
+  },
   "scripts": {
     "dev": "bash scripts/start-dev.sh",
     "build": "next build frontend",
@@ -14,14 +17,14 @@
     "test": "bash scripts/ensure-python-deps.sh && node --test frontend/src/utils/webinarLogic.test.js && backend/.venv/bin/python backend/manage.py test tests -v 2"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "4.3.3",
-    "lucide-react": "^0.546.0",
-    "next": "^16.5.2",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1"
+    "@tailwindcss/postcss": "4.1.18",
+    "lucide-react": "0.546.0",
+    "next": "15.5.31",
+    "react": "19.0.1",
+    "react-dom": "19.0.1"
   },
   "devDependencies": {
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "4.1.18"
   },
   "overrides": {
     "magic-string": "0.30.21"
