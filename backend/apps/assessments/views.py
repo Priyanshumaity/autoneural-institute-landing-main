@@ -10,12 +10,14 @@ from apps.lms.models import CourseEnrollment
 from apps.students.views import _resolve_student_registration
 from common.audit import log_audit_event
 from common.permissions import IsFacultyOrAdminRole, IsStudentOwner
+from common.throttling import AdminActionThrottle, PortalActionThrottle
 from common.validators import is_safe_http_url
 
 
 @method_decorator(csrf_exempt, name='dispatch')
 class StudentSubmissionView(APIView):
     permission_classes = [IsStudentOwner]
+    throttle_classes = [PortalActionThrottle]
 
     def post(self, request):
         reg = _resolve_student_registration(request)
@@ -51,6 +53,7 @@ class StudentSubmissionView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class FacultyGradeSubmissionView(APIView):
     permission_classes = [IsFacultyOrAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def post(self, request):
         sub_id = request.data.get('submissionId')

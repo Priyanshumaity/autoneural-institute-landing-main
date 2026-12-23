@@ -32,6 +32,7 @@ NEXT_PID=$!
 
 # Bootstrap Django dependencies, migrate, seed, and start Django API on 127.0.0.1:8001
 (
+  : > /tmp/ait-django.log
   bash "$ROOT_DIR/scripts/ensure-python-deps.sh" >>/tmp/ait-django.log 2>&1
   PYTHON_BIN="$ROOT_DIR/backend/.venv/bin/python"
   "$PYTHON_BIN" "$ROOT_DIR/backend/manage.py" migrate --noinput >>/tmp/ait-django.log 2>&1

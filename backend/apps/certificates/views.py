@@ -8,10 +8,13 @@ from apps.admissions.models import AdmissionRegistration
 from apps.certificates.models import Certificate
 from common.audit import log_audit_event
 from common.permissions import IsAdminRole
+from common.throttling import AdminActionThrottle, CertVerifyThrottle
 
 
 @method_decorator(csrf_exempt, name='dispatch')
 class CertificateVerifyPublicView(APIView):
+    throttle_classes = [CertVerifyThrottle]
+
     def get(self, request, credential_code: str):
         cert = Certificate.objects.select_related('registration').filter(
             credential_code__iexact=credential_code.strip()
@@ -24,6 +27,7 @@ class CertificateVerifyPublicView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminCertificateRevokeView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def post(self, request):
         code = (request.data.get('credentialCode') or '').strip()

@@ -22,5 +22,12 @@ export async function apiFetch(path, { method = 'GET', body, token, isFormData =
   });
 
   const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, status: res.status, data };
+  const headerRetry = res.headers.get('Retry-After');
+  const retryAfter = headerRetry ? Number(headerRetry) : (data.retryAfter ?? null);
+  return {
+    ok: res.ok,
+    status: res.status,
+    data,
+    retryAfter: Number.isFinite(retryAfter) ? retryAfter : null,
+  };
 }

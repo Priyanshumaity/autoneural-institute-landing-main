@@ -3,6 +3,8 @@ const DJANGO_INTERNAL_URL = (process.env.DJANGO_INTERNAL_URL || 'http://127.0.0.
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
+  productionBrowserSourceMaps: false,
+  poweredByHeader: false,
   allowedDevOrigins: [
     '**.run.app',
     '**.google.com',
@@ -30,8 +32,20 @@ const nextConfig = {
         source: '/:path*',
         headers: [
           {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
             key: 'Referrer-Policy',
-            value: 'origin-when-cross-origin',
+            value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+          {
+            key: 'Cross-Origin-Resource-Policy',
+            value: 'same-site',
           },
         ],
       },

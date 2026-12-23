@@ -1,5 +1,6 @@
 import { JetBrains_Mono, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import { AppSessionProvider } from '@/context/AppSessionContext';
+import FrontendGuard from '@/components/FrontendGuard';
 import './globals.css';
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -54,7 +55,10 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className="bg-white text-[#0B1120] antialiased selection:bg-[#2563EB]/15 selection:text-[#0B1120]"
       >
-        <AppSessionProvider>{children}</AppSessionProvider>
+        <AppSessionProvider>
+          <FrontendGuard />
+          {children}
+        </AppSessionProvider>
       </body>
     </html>
   );

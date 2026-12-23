@@ -10,11 +10,14 @@ from apps.courses.models import BonusResource, Course, LearningModule, WebinarCo
 from apps.faculty.models import FacultyProfile
 from common.audit import log_audit_event
 from common.permissions import IsAdminRole
+from common.throttling import AdminActionThrottle, PublicReadThrottle
 from common.validators import OFFER_STATUSES, is_safe_http_url
 
 
 @method_decorator(csrf_exempt, name='dispatch')
 class PublicBootstrapView(APIView):
+    throttle_classes = [PublicReadThrottle]
+
     def get(self, request):
         config = WebinarConfig.objects.filter(singleton_key='active').first()
         trainers = [t.to_frontend_dict() for t in FacultyProfile.objects.all().order_by('display_order')]
@@ -34,6 +37,7 @@ class PublicBootstrapView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminConfigUpdateView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def put(self, request):
         patch = request.data
@@ -132,6 +136,7 @@ class AdminConfigUpdateView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminCourseListCreateView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def get(self, request):
         return Response({'courses': [c.to_dict() for c in Course.objects.all().order_by('-created_at')]})

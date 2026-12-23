@@ -3,7 +3,7 @@ import hmac
 import secrets
 import razorpay
 from django.conf import settings
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from apps.admissions.models import AdmissionRegistration
@@ -83,6 +83,9 @@ def confirm_registration_after_payment(
     request=None,
 ) -> dict:
     config = WebinarConfig.objects.filter(singleton_key='active').first()
+    locked_reg = AdmissionRegistration.objects.select_for_update().filter(pk=registration.pk).first()
+    if locked_reg:
+        registration = locked_reg
     already_confirmed = registration.payment_status == AdmissionRegistration.STATUS_CONFIRMED
     now_iso = timezone.now().isoformat()
 
@@ -126,31 +129,39 @@ def confirm_registration_after_payment(
     # Activate LMS enrollment automatically ONLY after verified payment
     course = Course.objects.filter(is_active=True).first()
     if course:
-        enrollment, _ = CourseEnrollment.objects.get_or_create(
-            registration=registration,
-            defaults={
-                'user': registration.user,
-                'course': course,
-                'status': CourseEnrollment.STATUS_ACTIVE,
-                'activated_at': timezone.now(),
-            },
-        )
-        if enrollment.status != CourseEnrollment.STATUS_ACTIVE:
+        try:
+            with transaction.atomic():
+                enrollment, _ = CourseEnrollment.objects.get_or_create(
+                    registration=registration,
+                    defaults={
+                        'user': registration.user,
+                        'course': course,
+                        'status': CourseEnrollment.STATUS_ACTIVE,
+                        'activated_at': timezone.now(),
+                    },
+                )
+        except IntegrityError:
+            enrollment = CourseEnrollment.objects.filter(registration=registration).first()
+        if enrollment and enrollment.status != CourseEnrollment.STATUS_ACTIVE:
             enrollment.status = CourseEnrollment.STATUS_ACTIVE
             enrollment.activated_at = timezone.now()
             enrollment.user = registration.user
             enrollment.save(update_fields=['status', 'activated_at', 'user'])
 
-    # Reserve certificate record (unissued until attendance, or unlocked on demand)
-    if not hasattr(registration, 'certificate'):
-        Certificate.objects.get_or_create(
-            registration=registration,
-            defaults={
-                'credential_code': f'AN-CERT-{registration.registration_code.replace("AN-", "")}',
-                'holder_name': registration.full_name,
-                'course_title': config.title if config else 'AI Productivity, Development & Business Automation',
-            },
-        )
+    # Reserve certificate record safely (idempotent under concurrent verify + webhook)
+    if not Certificate.objects.filter(registration=registration).exists():
+        try:
+            with transaction.atomic():
+                Certificate.objects.get_or_create(
+                    registration=registration,
+                    defaults={
+                        'credential_code': f'AN-CERT-{registration.registration_code.replace("AN-", "")}',
+                        'holder_name': registration.full_name,
+                        'course_title': config.title if config else 'AI Productivity, Development & Business Automation',
+                    },
+                )
+        except IntegrityError:
+            pass
 
     confirmation_email = dispatch_confirmation_email(registration, 'payment_confirmed')
 

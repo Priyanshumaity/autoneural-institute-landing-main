@@ -15,7 +15,13 @@ from apps.notifications.models import EmailDispatchLog, SupportTicket
 from apps.notifications.services import dispatch_confirmation_email
 from common.authentication import issue_signed_token
 from common.permissions import IsStudentOwner
-from common.throttling import check_and_increment_rate_limit, get_client_ip, reset_rate_limit
+from common.throttling import (
+    PortalActionThrottle,
+    check_rate_limit_with_retry,
+    get_client_ip,
+    rate_limited_response,
+    reset_rate_limit,
+)
 from common.validators import AGE_GROUPS, PARTICIPANT_STATUSES, SESSION_DAYS, normalize_indian_mobile
 
 
@@ -73,11 +79,11 @@ class PortalLoginView(APIView):
         clean_email = (request.data.get('email') or '').strip().lower()
         clean_secret = (request.data.get('password') or request.data.get('accessKey') or '').strip()
 
-        allowed, _ = check_and_increment_rate_limit('portal_login', f'{ip}:{clean_email}', limit=12, window_seconds=300)
+        allowed, _, retry_after = check_rate_limit_with_retry('portal_login', f'{ip}:{clean_email}', limit=12, window_seconds=300)
         if not allowed:
-            return Response(
-                {'error': 'Too many failed attempts. Please wait 5 minutes and try again.'},
-                status=status.HTTP_429_TOO_MANY_REQUESTS,
+            return rate_limited_response(
+                'Too many failed attempts. Please wait a few minutes and try again.',
+                retry_after,
             )
 
         if not clean_email or not clean_secret:
@@ -124,6 +130,7 @@ class PortalLoginView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class PortalMeView(APIView):
     permission_classes = [IsStudentOwner]
+    throttle_classes = [PortalActionThrottle]
 
     def get(self, request):
         reg = _resolve_student_registration(request)
@@ -139,6 +146,7 @@ class PortalMeView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class PortalProfileView(APIView):
     permission_classes = [IsStudentOwner]
+    throttle_classes = [PortalActionThrottle]
 
     def patch(self, request):
         reg = _resolve_student_registration(request)
@@ -169,6 +177,7 @@ class PortalProfileView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class PortalChecklistView(APIView):
     permission_classes = [IsStudentOwner]
+    throttle_classes = [PortalActionThrottle]
 
     def post(self, request):
         reg = _resolve_student_registration(request)
@@ -198,6 +207,7 @@ class PortalChecklistView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class PortalRescheduleView(APIView):
     permission_classes = [IsStudentOwner]
+    throttle_classes = [PortalActionThrottle]
 
     def patch(self, request):
         reg = _resolve_student_registration(request)

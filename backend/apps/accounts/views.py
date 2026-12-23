@@ -3,6 +3,7 @@ import pyotp
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.hashers import check_password, make_password
+from django.db import transaction
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from rest_framework import status
@@ -13,7 +14,14 @@ from apps.accounts.models import AdminControlState
 from common.audit import log_audit_event
 from common.authentication import issue_signed_token
 from common.permissions import IsAdminRole
-from common.throttling import check_and_increment_rate_limit, get_client_ip, reset_rate_limit
+from common.throttling import (
+    AdminActionThrottle,
+    PublicReadThrottle,
+    check_rate_limit_with_retry,
+    get_client_ip,
+    rate_limited_response,
+    reset_rate_limit,
+)
 
 User = get_user_model()
 
@@ -57,20 +65,17 @@ def _ensure_admin_user() -> User:
 
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminAuthStatusView(APIView):
+    throttle_classes = [PublicReadThrottle]
+
     def get(self, request):
         return Response(_get_admin_auth_status_payload())
 
 
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminBootstrapView(APIView):
-    def post(self, request):
-        status_info = _get_admin_auth_status_payload()
-        if not status_info['needsBootstrap']:
-            return Response(
-                {'error': 'Admin passcode is already configured.'},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+    throttle_classes = [AdminActionThrottle]
 
+    def post(self, request):
         passcode = (request.data.get('passcode') or '').strip()
         if len(passcode) < 6 or len(passcode) > 72:
             return Response(
@@ -78,11 +83,22 @@ class AdminBootstrapView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        state, _ = AdminControlState.objects.get_or_create(singleton_key='master')
-        state.passcode_hash = make_password(passcode)
-        state.save(update_fields=['passcode_hash', 'updated_at'])
+        with transaction.atomic():
+            if settings.ADMIN_PASSCODE:
+                return Response(
+                    {'error': 'Admin passcode is already configured.'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            state, _ = AdminControlState.objects.select_for_update().get_or_create(singleton_key='master')
+            if state.passcode_hash:
+                return Response(
+                    {'error': 'Admin passcode is already configured.'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            state.passcode_hash = make_password(passcode)
+            state.save(update_fields=['passcode_hash', 'updated_at'])
+            admin_user = _ensure_admin_user()
 
-        admin_user = _ensure_admin_user()
         token = issue_signed_token(role='ADMIN', user_id=admin_user.id, email=admin_user.email)
         log_audit_event(
             action='ADMIN_BOOTSTRAP_CLAIMED',
@@ -99,11 +115,11 @@ class AdminBootstrapView(APIView):
 class AdminLoginView(APIView):
     def post(self, request):
         ip = get_client_ip(request)
-        allowed, _ = check_and_increment_rate_limit('admin_login', ip, limit=10, window_seconds=300)
+        allowed, _, retry_after = check_rate_limit_with_retry('admin_login', ip, limit=10, window_seconds=300)
         if not allowed:
-            return Response(
-                {'error': 'Too many failed login attempts. Please try again in 5 minutes.'},
-                status=status.HTTP_429_TOO_MANY_REQUESTS,
+            return rate_limited_response(
+                'Too many failed login attempts. Please try again in a few minutes.',
+                retry_after,
             )
 
         status_info = _get_admin_auth_status_payload()
@@ -155,6 +171,7 @@ class AdminLoginView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminMfaSetupView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def post(self, request):
         state, _ = AdminControlState.objects.get_or_create(singleton_key='master')
@@ -173,6 +190,7 @@ class AdminMfaSetupView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminMfaToggleView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def post(self, request):
         state, _ = AdminControlState.objects.get_or_create(singleton_key='master')
@@ -214,11 +232,11 @@ class UnifiedAuthLoginView(APIView):
         ip = get_client_ip(request)
         email = (request.data.get('email') or '').strip().lower()
         password = (request.data.get('password') or '').strip()
-        allowed, _ = check_and_increment_rate_limit('unified_login', f'{ip}:{email}', limit=10, window_seconds=300)
+        allowed, _, retry_after = check_rate_limit_with_retry('unified_login', f'{ip}:{email}', limit=10, window_seconds=300)
         if not allowed:
-            return Response(
-                {'error': 'Too many login attempts. Please wait 5 minutes.'},
-                status=status.HTTP_429_TOO_MANY_REQUESTS,
+            return rate_limited_response(
+                'Too many login attempts. Please wait a few minutes.',
+                retry_after,
             )
 
         if not email or not password:
@@ -260,6 +278,8 @@ class UnifiedAuthLoginView(APIView):
 
 
 class AuthMeView(APIView):
+    throttle_classes = [PublicReadThrottle]
+
     def get(self, request):
         user = request.user
         if not user or not getattr(user, 'is_authenticated', False):

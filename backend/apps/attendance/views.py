@@ -17,6 +17,7 @@ from apps.notifications.models import EmailDispatchLog, SupportTicket
 from apps.payments.models import PaymentTransaction
 from common.audit import log_audit_event
 from common.permissions import IsAdminRole, IsFacultyOrAdminRole
+from common.throttling import AdminActionThrottle
 
 
 def _compute_analytics_summary() -> dict:
@@ -52,6 +53,7 @@ def _compute_analytics_summary() -> dict:
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminOverviewView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def get(self, request):
         config = WebinarConfig.objects.filter(singleton_key='active').first()
@@ -108,6 +110,7 @@ class AdminOverviewView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminReportsAnalyticsView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def get(self, request):
         return Response({'analytics': _compute_analytics_summary()})
@@ -116,6 +119,7 @@ class AdminReportsAnalyticsView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class FacultyDashboardView(APIView):
     permission_classes = [IsFacultyOrAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def get(self, request):
         confirmed_students = [
@@ -145,6 +149,7 @@ class FacultyDashboardView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class FacultyAttendanceMarkView(APIView):
     permission_classes = [IsFacultyOrAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def post(self, request):
         reg_id = (request.data.get('registrationId') or '').strip()

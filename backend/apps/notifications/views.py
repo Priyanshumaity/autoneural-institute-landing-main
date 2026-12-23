@@ -12,11 +12,13 @@ from apps.notifications.services import dispatch_confirmation_email
 from apps.students.views import _resolve_student_registration
 from common.audit import log_audit_event
 from common.permissions import IsAdminRole, IsStudentOwner
+from common.throttling import AdminActionThrottle, PortalActionThrottle
 
 
 @method_decorator(csrf_exempt, name='dispatch')
 class PortalSupportView(APIView):
     permission_classes = [IsStudentOwner]
+    throttle_classes = [PortalActionThrottle]
 
     def post(self, request):
         reg = _resolve_student_registration(request)
@@ -48,6 +50,7 @@ class PortalSupportView(APIView):
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminResendEmailView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def post(self, request):
         reg_id = (request.data.get('registrationId') or '').strip()

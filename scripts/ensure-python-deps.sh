@@ -7,7 +7,7 @@ VENV_PY="$VENV_DIR/bin/python"
 REQ_FILE="$ROOT_DIR/backend/requirements.txt"
 LOCK_DIR="/tmp/ait-venv.lock"
 
-if [ -x "$VENV_PY" ] && "$VENV_PY" -c "import django, rest_framework, pyotp, corsheaders, razorpay" >/dev/null 2>&1; then
+if [ -x "$VENV_PY" ] && "$VENV_PY" -c "import django, rest_framework, pyotp, corsheaders, razorpay, psycopg2" >/dev/null 2>&1; then
   exit 0
 fi
 
@@ -29,7 +29,7 @@ cleanup_lock() {
 trap cleanup_lock EXIT INT TERM
 
 # Re-check after acquiring lock
-if [ -x "$VENV_PY" ] && "$VENV_PY" -c "import django, rest_framework, pyotp, corsheaders, razorpay" >/dev/null 2>&1; then
+if [ -x "$VENV_PY" ] && "$VENV_PY" -c "import django, rest_framework, pyotp, corsheaders, razorpay, psycopg2" >/dev/null 2>&1; then
   exit 0
 fi
 

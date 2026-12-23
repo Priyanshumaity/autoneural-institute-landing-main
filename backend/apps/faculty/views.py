@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 from apps.faculty.models import FacultyProfile
 from common.audit import log_audit_event
 from common.permissions import IsAdminRole
+from common.throttling import AdminActionThrottle
 from common.validators import is_valid_email
 
 User = get_user_model()
@@ -16,6 +17,7 @@ User = get_user_model()
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminFacultyManageView(APIView):
     permission_classes = [IsAdminRole]
+    throttle_classes = [AdminActionThrottle]
 
     def get(self, request):
         mentors = [f.to_frontend_dict() for f in FacultyProfile.objects.all().order_by('display_order')]

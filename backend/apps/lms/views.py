@@ -13,12 +13,14 @@ from apps.courses.models import Course
 from apps.lms.models import LearningMaterial
 from common.audit import log_audit_event
 from common.permissions import IsFacultyOrAdminRole
+from common.throttling import PortalActionThrottle
 from common.validators import resolve_confined_media_path, validate_uploaded_file
 
 
 @method_decorator(csrf_exempt, name='dispatch')
 class LearningMaterialListUploadView(APIView):
     parser_classes = [MultiPartParser, FormParser]
+    throttle_classes = [PortalActionThrottle]
 
     def get_permissions(self):
         if self.request.method == 'POST':
@@ -73,6 +75,7 @@ class LearningMaterialListUploadView(APIView):
 
 class LearningMaterialDownloadView(APIView):
     permission_classes = [IsAuthenticated]
+    throttle_classes = [PortalActionThrottle]
 
     def get(self, request, material_id: int):
         mat = LearningMaterial.objects.filter(pk=material_id).first()

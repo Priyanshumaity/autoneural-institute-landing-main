@@ -1,5 +1,7 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import re_path
+from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -40,11 +42,49 @@ from apps.students.views import (
     PortalProfileView,
     PortalRescheduleView,
 )
+from common.db import check_database_health, ensure_db_configured
+from common.throttling import PublicReadThrottle
+
+# Ensure SQLite WAL/busy_timeout/foreign_keys pragmas & connection_created receiver are active
+ensure_db_configured()
 
 
 class HealthCheckView(APIView):
+    throttle_classes = [PublicReadThrottle]
+
     def get(self, request):
-        return Response({'status': 'ok', 'backend': 'django-drf'})
+        user = getattr(request, 'user', None)
+        is_admin = bool(
+            user
+            and getattr(user, 'is_authenticated', False)
+            and getattr(user, 'role', None) == 'ADMIN'
+        )
+        want_detail = is_admin and str(request.query_params.get('detail', '')).lower() in ('1', 'true', 'yes')
+        try:
+            db_health = check_database_health(include_tables=want_detail)
+            healthy = db_health.get('status') == 'healthy'
+            payload = {
+                'status': 'ok' if healthy else 'degraded',
+                'backend': 'django-drf',
+                'database': db_health,
+            }
+            if is_admin:
+                payload['fallbackActive'] = bool(getattr(settings, 'DATABASE_FALLBACK_REASON', None))
+            return Response(
+                payload,
+                status=status.HTTP_200_OK if healthy else status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        except Exception:
+            return Response(
+                {
+                    'status': 'error',
+                    'backend': 'django-drf',
+                    'database': {
+                        'status': 'unavailable',
+                    },
+                },
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
 
 
 urlpatterns = [

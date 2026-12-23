@@ -337,3 +337,78 @@ class AitDjangoBackendSecurityTests(TestCase):
         cert_check = self.client.get(f'/api/certificates/verify/{cert_code}')
         self.assertEqual(cert_check.status_code, 200)
         self.assertTrue(cert_check.json()['valid'])
+
+    def test_health_check_public_and_admin_detail(self):
+        pub = self.client.get('/api/health')
+        self.assertEqual(pub.status_code, 200)
+        pub_data = pub.json()
+        self.assertEqual(pub_data['status'], 'ok')
+        self.assertEqual(pub_data['database']['status'], 'healthy')
+        self.assertEqual(pub_data['database']['integrity'], 'ok')
+        self.assertEqual(pub_data['database']['fkIssues'], 0)
+        self.assertEqual(pub_data['database']['missingTables'], [])
+        self.assertNotIn('tableCounts', pub_data['database'])
+        self.assertNotIn('fallbackActive', pub_data['database'])
+
+        # Anonymous ?detail=1 must NOT expose internal table counts
+        pub_detail = self.client.get('/api/health?detail=1')
+        self.assertEqual(pub_detail.status_code, 200)
+        self.assertNotIn('tableCounts', pub_detail.json()['database'])
+
+        # Authenticated admin ?detail=1 receives tableCounts
+        admin_token = self.client.post(
+            '/api/admin/bootstrap', {'passcode': 'HealthAdmin99'}, format='json'
+        ).json()['adminToken']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {admin_token}')
+        adm = self.client.get('/api/health?detail=1')
+        self.assertEqual(adm.status_code, 200)
+        self.assertIn('tableCounts', adm.json()['database'])
+        self.assertGreaterEqual(adm.json()['database']['tablesChecked'], 15)
+
+    def test_payment_idempotency_and_rate_limiting(self):
+        payload = {
+            'fullName': 'Burst Tester',
+            'email': 'burst@example.com',
+            'mobile': '9777766666',
+            'portalPassword': 'BurstPassword9',
+            'ageGroup': '21-25',
+            'currentStatus': 'IT / Software',
+            'selectedSessionDay': 'Saturday',
+            'consentAccepted': True,
+        }
+        # First two identical rapid requests reuse the exact same pending order
+        first = self.client.post('/api/payments/create-order', payload, format='json')
+        self.assertEqual(first.status_code, 200)
+        second = self.client.post('/api/payments/create-order', payload, format='json')
+        self.assertEqual(second.status_code, 200)
+        self.assertEqual(first.json()['orderId'], second.json()['orderId'])
+        self.assertEqual(first.json()['registrationId'], second.json()['registrationId'])
+
+        # Exceeding per-IP+email burst limit (5/60s) returns 429 with Retry-After
+        saw_429 = False
+        for _ in range(6):
+            res = self.client.post('/api/payments/create-order', payload, format='json')
+            if res.status_code == 429:
+                saw_429 = True
+                self.assertIn('Retry-After', res.headers)
+                self.assertTrue(res.json().get('error'))
+                break
+        self.assertTrue(saw_429)
+
+    def test_security_headers_and_login_rate_limit(self):
+        res = self.client.get('/api/public/bootstrap')
+        self.assertEqual(res.headers.get('X-Content-Type-Options'), 'nosniff')
+        self.assertIsNone(res.headers.get('X-Frame-Options'))
+
+        admin_res = self.client.get('/api/admin/overview')
+        self.assertIn('no-store', admin_res.headers.get('Cache-Control', ''))
+
+        saw_429 = False
+        for _ in range(12):
+            login_res = self.client.post('/api/admin/login', {'passcode': 'WrongPass1'}, format='json')
+            if login_res.status_code == 429:
+                saw_429 = True
+                self.assertIn('Retry-After', login_res.headers)
+                break
+        self.assertTrue(saw_429)
+

@@ -25,31 +25,27 @@ const HERO_CORE_TOOLS = [
 const HERO_HIGHLIGHTS = [
   {
     id: 'side-income',
-    line1: 'Build a',
-    line2: 'Side Income',
+    label: 'Build a Side Income',
     Icon: Layers,
-    rimClass: 'from-[#60A5FA]/70 via-[#F59E0B]/55 to-[#1E3A8A]/50',
+    iconBgClass: 'bg-amber-500/12 border-amber-400/25',
   },
   {
     id: 'no-tech-skills',
-    line1: 'No Prior',
-    line2: 'Tech Skills',
+    label: 'No Prior Tech Skills',
     Icon: Laptop,
-    rimClass: 'from-[#3B82F6]/65 via-[#FBBF24]/60 to-[#1E3A8A]/50',
+    iconBgClass: 'bg-sky-500/12 border-sky-400/25',
   },
   {
     id: 'save-hours',
-    line1: 'Save',
-    line2: 'Hours Daily',
+    label: 'Save Hours Daily',
     Icon: Zap,
-    rimClass: 'from-[#60A5FA]/70 via-[#F59E0B]/55 to-[#1E3A8A]/50',
+    iconBgClass: 'bg-amber-500/12 border-amber-400/25',
   },
   {
     id: 'grow-salary',
-    line1: 'Grow Your',
-    line2: 'Salary',
+    label: 'Grow Your Salary',
     Icon: TrendingUp,
-    rimClass: 'from-[#3B82F6]/65 via-[#FBBF24]/60 to-[#1E3A8A]/50',
+    iconBgClass: 'bg-emerald-500/12 border-emerald-400/25',
   },
 ];
 
@@ -159,25 +155,25 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
               </p>
             </div>
 
-            {/* 4 Highlight Feature Cards */}
+            {/* 4 Compact Highlight Tiles */}
             <div
               data-testid="hero-highlight-cards"
-              className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 w-full max-w-3xl"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 w-full max-w-[860px]"
             >
-              {HERO_HIGHLIGHTS.map(({ id, line1, line2, Icon, rimClass }) => (
+              {HERO_HIGHLIGHTS.map(({ id, label, Icon, iconBgClass }) => (
                 <div
                   key={id}
-                  className={`rounded-[18px] p-[1px] bg-gradient-to-br ${rimClass} shadow-[0_14px_28px_-16px_rgba(11,17,32,0.7)]`}
+                  className="group relative rounded-xl p-[1px] bg-gradient-to-b from-white/25 via-[#3B82F6]/30 to-[#F59E0B]/25 shadow-[0_8px_20px_-12px_rgba(11,17,32,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#FBBF24]/65 hover:via-[#60A5FA]/45 hover:to-[#F59E0B]/50"
                 >
-                  <div className="h-full rounded-[17px] bg-gradient-to-b from-[#101C36] via-[#0B1426] to-[#080F1E] px-3 py-3 sm:py-3.5 flex flex-col items-center justify-center gap-2 text-center">
-                    <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-[#162033] border border-white/10">
-                      <Icon className="h-5 w-5 sm:h-[22px] sm:w-[22px] text-[#F59E0B]" aria-hidden="true" />
+                  <div className="h-full rounded-[11px] bg-gradient-to-br from-[#0F1B33] via-[#0B1222] to-[#080D1A] px-2.5 py-2 sm:px-3 sm:py-2.5 flex items-center justify-center sm:justify-start gap-2 sm:gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+                    <div
+                      className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border ${iconBgClass} transition-transform duration-200 group-hover:scale-105`}
+                    >
+                      <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#FBBF24]" aria-hidden="true" />
                     </div>
-                    <p className="text-[13px] sm:text-sm font-extrabold text-white leading-snug">
-                      {line1}
-                      <br />
-                      {line2}
-                    </p>
+                    <span className="text-[11.5px] sm:text-[13px] font-bold tracking-[-0.01em] text-slate-100 leading-tight text-left sm:whitespace-nowrap">
+                      {label}
+                    </span>
                   </div>
                 </div>
               ))}

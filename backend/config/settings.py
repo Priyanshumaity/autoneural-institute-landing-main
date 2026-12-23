@@ -69,6 +69,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'common.middleware.SecurityHeadersMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -93,26 +94,66 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
-# Database configuration: retain SQLite locally with optional PostgreSQL DATABASE_URL support
+# Database configuration: use PostgreSQL DATABASE_URL when reachable, otherwise fall back to local SQLite
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
+DATABASE_FALLBACK_REASON = None
+DATABASES = None
+
 if DATABASE_URL.startswith('postgres://') or DATABASE_URL.startswith('postgresql://'):
-    from urllib.parse import urlparse
+    from urllib.parse import parse_qs, unquote, urlparse
+    import sys
+
     parsed = urlparse(DATABASE_URL)
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': parsed.path.lstrip('/'),
-            'USER': parsed.username or '',
-            'PASSWORD': parsed.password or '',
-            'HOST': parsed.hostname or 'localhost',
-            'PORT': str(parsed.port or 5432),
-        }
+    query_params = parse_qs(parsed.query)
+    db_options = {
+        key: values[-1]
+        for key, values in query_params.items()
+        if values and key in {'sslmode', 'sslrootcert', 'sslcert', 'sslkey', 'connect_timeout', 'channel_binding'}
     }
-else:
+    db_options.setdefault('connect_timeout', 5)
+    pg_config = {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': unquote(parsed.path.lstrip('/')),
+        'USER': unquote(parsed.username or ''),
+        'PASSWORD': unquote(parsed.password or ''),
+        'HOST': parsed.hostname or 'localhost',
+        'PORT': str(parsed.port or 5432),
+        'CONN_MAX_AGE': 60,
+        'OPTIONS': db_options,
+    }
+    allow_fallback = os.environ.get('ALLOW_SQLITE_FALLBACK', 'True').lower() in ('1', 'true', 'yes')
+    if allow_fallback:
+        try:
+            import psycopg2
+            test_conn = psycopg2.connect(
+                dbname=pg_config['NAME'],
+                user=pg_config['USER'],
+                password=pg_config['PASSWORD'],
+                host=pg_config['HOST'],
+                port=pg_config['PORT'],
+                connect_timeout=int(db_options.get('connect_timeout', 5)),
+                **({k: v for k, v in db_options.items() if k != 'connect_timeout'}),
+            )
+            test_conn.close()
+            DATABASES = {'default': pg_config}
+        except Exception as exc:
+            DATABASE_FALLBACK_REASON = f"{type(exc).__name__} connecting to {pg_config['HOST']}:{pg_config['PORT']}"
+            print(
+                f"[AIT] WARNING: PostgreSQL unavailable ({DATABASE_FALLBACK_REASON}); "
+                "falling back to local SQLite db.sqlite3. Check DATABASE_URL credentials.",
+                file=sys.stderr,
+            )
+    else:
+        DATABASES = {'default': pg_config}
+
+if DATABASES is None:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': os.environ.get('DJANGO_SQLITE_PATH', str(BASE_DIR / 'db.sqlite3')),
+            'OPTIONS': {
+                'timeout': 30,
+            },
         }
     }
 
@@ -182,9 +223,17 @@ REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
     ],
+    'EXCEPTION_HANDLER': 'common.exceptions.custom_exception_handler',
     'DEFAULT_THROTTLE_RATES': {
         'login': '10/minute',
         'public_write': '30/minute',
+        'public_read': '120/minute',
+        'payment_order': '12/minute',
+        'payment_action': '25/minute',
+        'webhook': '60/minute',
+        'cert_verify': '30/minute',
+        'portal_action': '40/minute',
+        'admin_action': '90/minute',
     },
 }
 
