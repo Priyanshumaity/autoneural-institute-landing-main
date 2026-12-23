@@ -42,6 +42,6 @@ for _ in $(seq 1 40); do
   sleep 0.25
 done
 
-"$NEXT_BIN" start "$ROOT_DIR/frontend" -H 0.0.0.0 -p 3000 &
+"$NEXT_BIN" start "$ROOT_DIR/frontend" -H 0.0.0.0 -p "${PORT:-3000}" &
 NEXT_PID=$!
 wait "$NEXT_PID"

@@ -9,8 +9,6 @@ const nextConfig = {
     '**.run.app',
     '**.google.com',
     '**.googleusercontent.com',
-    'ais-dev-aqs3arjakziklnsh7qrmg6-911735599654.asia-northeast1.run.app',
-    'ais-pre-aqs3arjakziklnsh7qrmg6-911735599654.asia-northeast1.run.app',
     'localhost',
     '127.0.0.1',
   ],
