@@ -34,16 +34,20 @@ export function FacultyDashboard() {
 
   const loadFacultyOverview = useCallback(
     async (token) => {
-      const res = await fetch('/api/faculty/overview', {
-        headers: { Authorization: `Bearer ${token}` },
-        cache: 'no-store',
-      });
-      if (!res.ok) {
-        setFacultyToken(null);
-        return;
+      try {
+        const res = await fetch('/api/faculty/overview', {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
+        });
+        if (!res.ok) {
+          setFacultyToken(null);
+          return;
+        }
+        const json = await res.json().catch(() => null);
+        if (json) setOverview(json);
+      } catch {
+        setError('Network error while loading faculty dashboard. Please click Refresh.');
       }
-      const json = await res.json();
-      setOverview(json);
     },
     [setFacultyToken]
   );
@@ -64,7 +68,7 @@ export function FacultyDashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setAuthError(json.error || 'Invalid credentials.');
         return;
@@ -75,6 +79,8 @@ export function FacultyDashboard() {
       }
       setPassword('');
       setFacultyToken(json.token);
+    } catch {
+      setAuthError('Network error while signing in to Faculty Portal.');
     } finally {
       setAuthLoading(false);
     }
@@ -84,25 +90,29 @@ export function FacultyDashboard() {
     if (!facultyToken) return;
     setNotice(null);
     setError(null);
-    const res = await fetch('/api/faculty/attendance', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${facultyToken}`,
-      },
-      body: JSON.stringify({
-        registrationId,
-        status: statusVal,
-        completionPercent: statusVal === 'present' ? 100 : 0,
-      }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setError(json.error || 'Failed to mark attendance.');
-      return;
+    try {
+      const res = await fetch('/api/faculty/attendance', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${facultyToken}`,
+        },
+        body: JSON.stringify({
+          registrationId,
+          status: statusVal,
+          completionPercent: statusVal === 'present' ? 100 : 0,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error || 'Failed to mark attendance.');
+        return;
+      }
+      setNotice('Attendance recorded and synced to student LMS progress.');
+      void loadFacultyOverview(facultyToken);
+    } catch {
+      setError('Network error while recording attendance.');
     }
-    setNotice('Attendance recorded and synced to student LMS progress.');
-    void loadFacultyOverview(facultyToken);
   }
 
   async function handleGradeSubmission(submissionId) {
@@ -110,25 +120,29 @@ export function FacultyDashboard() {
     const entry = gradeInputs[submissionId] || { score: 90, feedback: 'Great practical build!' };
     setNotice(null);
     setError(null);
-    const res = await fetch('/api/faculty/grade', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${facultyToken}`,
-      },
-      body: JSON.stringify({
-        submissionId,
-        score: Number(entry.score),
-        facultyFeedback: entry.feedback,
-      }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setError(json.error || 'Failed to grade submission.');
-      return;
+    try {
+      const res = await fetch('/api/faculty/grade', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${facultyToken}`,
+        },
+        body: JSON.stringify({
+          submissionId,
+          score: Number(entry.score),
+          facultyFeedback: entry.feedback,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error || 'Failed to grade submission.');
+        return;
+      }
+      setNotice('Submission graded and feedback published to student.');
+      void loadFacultyOverview(facultyToken);
+    } catch {
+      setError('Network error while publishing grade.');
     }
-    setNotice('Submission graded and feedback published to student.');
-    void loadFacultyOverview(facultyToken);
   }
 
   async function handleUploadMaterial(e) {
@@ -139,20 +153,24 @@ export function FacultyDashboard() {
     const form = new FormData();
     form.append('title', matTitle || matFile.name);
     form.append('file', matFile);
-    const res = await fetch('/api/lms/materials', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${facultyToken}` },
-      body: form,
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setError(json.error || 'File upload failed.');
-      return;
+    try {
+      const res = await fetch('/api/lms/materials', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${facultyToken}` },
+        body: form,
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error || 'File upload failed.');
+        return;
+      }
+      setMatTitle('');
+      setMatFile(null);
+      setNotice(`Uploaded learning material: ${json.material.fileName}`);
+      void loadFacultyOverview(facultyToken);
+    } catch {
+      setError('Network error while uploading learning material.');
     }
-    setMatTitle('');
-    setMatFile(null);
-    setNotice(`Uploaded learning material: ${json.material.fileName}`);
-    void loadFacultyOverview(facultyToken);
   }
 
   if (!facultyToken) {
@@ -185,8 +203,9 @@ export function FacultyDashboard() {
               </div>
             )}
             <div>
-              <label className="block text-xs font-bold text-[#111318] mb-1.5">Faculty Email</label>
+              <label htmlFor="faculty-email" className="block text-xs font-bold text-[#111318] mb-1.5">Faculty Email</label>
               <input
+                id="faculty-email"
                 type="email"
                 required
                 value={email}
@@ -196,8 +215,9 @@ export function FacultyDashboard() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#111318] mb-1.5">Password</label>
+              <label htmlFor="faculty-password" className="block text-xs font-bold text-[#111318] mb-1.5">Password</label>
               <input
+                id="faculty-password"
                 type="password"
                 required
                 value={password}
@@ -325,20 +345,28 @@ export function FacultyDashboard() {
               <Upload className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
               Upload Course Material ({overview?.materials?.length || 0})
             </div>
-            <input
-              type="text"
-              value={matTitle}
-              onChange={(e) => setMatTitle(e.target.value)}
-              placeholder="Document title (PDF, Image, CSV, JSON)"
-              className="w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2 text-sm"
-            />
-            <input
-              type="file"
-              required
-              accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.json,.csv"
-              onChange={(e) => setMatFile(e.target.files?.[0] || null)}
-              className="w-full text-xs"
-            />
+            <div>
+              <label htmlFor="faculty-mat-title" className="sr-only">Document title</label>
+              <input
+                id="faculty-mat-title"
+                type="text"
+                value={matTitle}
+                onChange={(e) => setMatTitle(e.target.value)}
+                placeholder="Document title (PDF, Image, CSV, JSON)"
+                className="w-full rounded-xl border border-[#D1D5DB] px-3.5 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label htmlFor="faculty-mat-file" className="sr-only">Choose file</label>
+              <input
+                id="faculty-mat-file"
+                type="file"
+                required
+                accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.json,.csv"
+                onChange={(e) => setMatFile(e.target.files?.[0] || null)}
+                className="w-full text-xs"
+              />
+            </div>
             <button
               type="submit"
               className="w-full rounded-xl bg-[#2563EB] px-4 py-3 text-xs font-bold text-white hover:bg-[#1D4ED8] cursor-pointer"
@@ -378,6 +406,7 @@ export function FacultyDashboard() {
                     <div className="flex flex-wrap gap-2">
                       <input
                         type="number"
+                        aria-label={`Score for ${sub.studentName}`}
                         min={0}
                         max={100}
                         value={current.score}
@@ -391,6 +420,7 @@ export function FacultyDashboard() {
                       />
                       <input
                         type="text"
+                        aria-label={`Mentor feedback for ${sub.studentName}`}
                         value={current.feedback}
                         onChange={(e) =>
                           setGradeInputs({

@@ -162,7 +162,13 @@ class FacultyAttendanceMarkView(APIView):
             return Response({'error': 'Invalid attendance status.'}, status=status.HTTP_400_BAD_REQUEST)
 
         session_label = (request.data.get('sessionLabel') or f'{reg.selected_session_day} Live Masterclass').strip()[:120]
-        completion = max(0, min(100, int(request.data.get('completionPercent', 100 if status_val == 'present' else 0))))
+        raw_completion = request.data.get('completionPercent', 100 if status_val == 'present' else 0)
+        if isinstance(raw_completion, bool):
+            return Response({'error': 'completionPercent must be a valid integer.'}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            completion = max(0, min(100, int(raw_completion)))
+        except (TypeError, ValueError):
+            return Response({'error': 'completionPercent must be a valid integer.'}, status=status.HTTP_400_BAD_REQUEST)
 
         record, _ = AttendanceRecord.objects.update_or_create(
             registration=reg,

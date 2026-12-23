@@ -1,6 +1,5 @@
 // Official AutoNeural Institute of Technology brand lockups, parent company logo & accreditation seals
 export const BRAND_LOGO_URL = '/images/autoneural-logo-light.png?v=2';
-export const BRAND_LOGO_DARK_URL = '/images/autoneural-logo-dark.png?v=2';
 export const ISO_CERTIFIED_LOGO_URL = '/images/iso-9001-certified.png?v=2';
 export const IAF_LOGO_URL = '/images/iaf-logo.png?v=1';
 export const AUTONEURAL_COMPANY_LOGO_URL = '/images/autoneural-company-logo.png?v=1';
@@ -12,7 +11,6 @@ export const TRAINER_PORTRAITS = {
   priyabrata: '/assets/aistudio/Screenshot_2026-12-09_at_16.34.02_f39f2e83.png',
 };
 
-export const HERO_EDITORIAL_IMAGE_URL = '/images/hero_ai_studio_editorial.jpg';
 export const LMS_PREVIEW_IMAGE_URL = '/images/lms_workshop_preview.jpg';
 export const COURSE_OVERVIEW_HUMAN_IMAGE_URL = '/images/course_overview_human.jpg';
 export const CLIENT_SPRINT_IMAGE_URL = '/images/client_sprint_human_team.jpg';

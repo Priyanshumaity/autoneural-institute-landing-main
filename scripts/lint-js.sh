@@ -9,7 +9,9 @@ TS_FILES="$(find . \( -name '*.ts' -o -name '*.tsx' \) \
   -not -path './frontend/node_modules/*' \
   -not -path './backend/.venv/*' \
   -not -path './frontend/.next/*' \
-  -not -path './.next/*')"
+  -not -path './frontend/.next-dev/*' \
+  -not -path './.next/*' \
+  -not -path './.next-dev/*')"
 
 if [ -n "$TS_FILES" ]; then
   echo "ERROR: Forbidden TypeScript files remain:" >&2

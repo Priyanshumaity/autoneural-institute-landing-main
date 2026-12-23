@@ -10,7 +10,6 @@ from apps.assessments.models import Assignment
 from apps.courses.models import BonusResource, Course, LearningModule, WebinarConfig
 from apps.faculty.models import FacultyProfile
 from apps.lms.models import CourseEnrollment
-from apps.notifications.models import EmailDispatchLog, SupportTicket
 from apps.payments.models import PaymentTransaction
 
 
@@ -268,18 +267,15 @@ class Command(BaseCommand):
             singleton_key='active',
             defaults=default_config,
         )
-        if not created:
-            now_iso = timezone.now().isoformat()
-            if not config.countdown_deadline_iso or config.countdown_deadline_iso < now_iso:
-                for field, value in default_config.items():
-                    setattr(config, field, value)
-                config.save()
+        if not created and not config.countdown_deadline_iso:
+            config.countdown_deadline_iso = default_config['countdown_deadline_iso']
+            config.save(update_fields=['countdown_deadline_iso'])
 
         course, _ = Course.objects.get_or_create(
             slug='ai-productivity-automation-masterclass',
             defaults={
                 'title': config.title,
-                'description': 'Live weekend cohort covering 14 practical AI tools: ChatGPT, Claude, Gemini, Perplexity, NotebookLM, Canva, Runway, ElevenLabs, CapCut, n8n, Google Sheets, Excel, Webhooks & Postman.',
+                'description': 'Live weekend cohort covering 28 practical AI tools across ChatGPT, Claude, Gemini, Perplexity, NotebookLM, Canva, Runway, ElevenLabs, CapCut, n8n, Google Sheets, Excel, Webhooks & Postman.',
                 'price_inr': config.offer_price_inr,
                 'duration_label': config.duration_label,
                 'is_active': True,

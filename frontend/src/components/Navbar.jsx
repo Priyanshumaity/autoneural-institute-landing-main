@@ -80,7 +80,7 @@ export function Navbar({ config }) {
             ))}
           </div>
           <Link
-            href="/#hero-register"
+            href="/checkout"
             onClick={() => setMobileOpen(false)}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-3 text-center text-sm font-extrabold text-white"
           >

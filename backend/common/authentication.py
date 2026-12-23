@@ -48,7 +48,10 @@ def verify_signed_token(token: str) -> Optional[dict]:
             return None
         padded = b64 + '=' * (-len(b64) % 4)
         payload = json.loads(base64.urlsafe_b64decode(padded.encode('ascii')).decode('utf-8'))
-        if int(payload.get('exp', 0)) < int(time.time()):
+        raw_exp = payload.get('exp', 0)
+        if isinstance(raw_exp, bool) or not isinstance(raw_exp, (int, float)) or int(raw_exp) < int(time.time()):
+            return None
+        if payload.get('role') not in ('ADMIN', 'FACULTY', 'STUDENT'):
             return None
         return payload
     except Exception:
@@ -88,6 +91,8 @@ class SignedTokenAuthentication(BaseAuthentication):
             user = User.objects.filter(pk=uid, is_active=True).first()
             if not user:
                 raise AuthenticationFailed('User account is inactive or missing.')
+            if user.role != payload.get('role'):
+                raise AuthenticationFailed('Account role has changed. Please sign in again.')
 
         principal = TokenPrincipal(payload=payload, user=user)
         return (principal, payload)

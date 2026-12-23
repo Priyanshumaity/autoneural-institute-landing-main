@@ -8,9 +8,13 @@ from django.core.management import call_command
 from django.test import TestCase
 from rest_framework.test import APIClient
 
+from apps.accounts.models import User
 from apps.admissions.models import AdmissionRegistration
 from apps.lms.models import CourseEnrollment
+from apps.notifications.models import EmailDispatchLog
+from apps.payments.models import PaymentTransaction
 from apps.payments.services import get_razorpay_webhook_secret, sign_razorpay_order_payment
+from common.authentication import issue_signed_token
 
 
 class AitDjangoBackendSecurityTests(TestCase):
@@ -411,4 +415,312 @@ class AitDjangoBackendSecurityTests(TestCase):
                 self.assertIn('Retry-After', login_res.headers)
                 break
         self.assertTrue(saw_429)
+
+    def test_unpaid_create_order_cannot_overwrite_existing_student_password(self):
+        first = self.client.post(
+            '/api/payments/create-order',
+            {
+                'fullName': 'Original Student',
+                'email': 'victim@example.com',
+                'mobile': '9811122233',
+                'portalPassword': 'OriginalPassword1',
+                'ageGroup': '21-25',
+                'currentStatus': 'Student',
+                'selectedSessionDay': 'Sunday',
+                'consentAccepted': True,
+            },
+            format='json',
+        )
+        self.assertEqual(first.status_code, 200)
+
+        # Different session day bypasses 20s pending-order reuse and hits User.get_or_create
+        spoof = self.client.post(
+            '/api/payments/create-order',
+            {
+                'fullName': 'Attacker Name',
+                'email': 'victim@example.com',
+                'mobile': '9999988888',
+                'portalPassword': 'AttackerPassword9',
+                'ageGroup': '26-30',
+                'currentStatus': 'Freelancer',
+                'selectedSessionDay': 'Saturday',
+                'consentAccepted': True,
+            },
+            format='json',
+        )
+        self.assertEqual(spoof.status_code, 200)
+
+        user = User.objects.get(email='victim@example.com')
+        self.assertTrue(user.check_password('OriginalPassword1'))
+        self.assertFalse(user.check_password('AttackerPassword9'))
+        self.assertEqual(user.full_name, 'Original Student')
+
+    def test_refunded_registration_is_immutable_and_emails_not_duplicated(self):
+        create = self.client.post(
+            '/api/payments/create-order',
+            {
+                'fullName': 'Refund Guard',
+                'email': 'refundguard@example.com',
+                'mobile': '9822233344',
+                'portalPassword': 'GuardPassword1',
+                'ageGroup': '21-25',
+                'currentStatus': 'Student',
+                'selectedSessionDay': 'Sunday',
+                'consentAccepted': True,
+            },
+            format='json',
+        ).json()
+        sig = sign_razorpay_order_payment(create['orderId'], 'pay_guard_1')
+
+        # Confirm twice -> should send confirmation email only ONCE
+        v1 = self.client.post(
+            '/api/payments/verify',
+            {
+                'registrationId': create['registrationId'],
+                'razorpayOrderId': create['orderId'],
+                'razorpayPaymentId': 'pay_guard_1',
+                'razorpaySignature': sig,
+            },
+            format='json',
+        )
+        self.assertEqual(v1.status_code, 200)
+        v2 = self.client.post(
+            '/api/payments/verify',
+            {
+                'registrationId': create['registrationId'],
+                'razorpayOrderId': create['orderId'],
+                'razorpayPaymentId': 'pay_guard_1',
+                'razorpaySignature': sig,
+            },
+            format='json',
+        )
+        self.assertEqual(v2.status_code, 200)
+        self.assertEqual(
+            EmailDispatchLog.objects.filter(registration_id=create['registrationId'], trigger='payment_confirmed').count(),
+            1,
+        )
+
+        # Refund via admin
+        admin_token = self.client.post(
+            '/api/admin/bootstrap', {'passcode': 'RefundAdmin99'}, format='json'
+        ).json()['adminToken']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {admin_token}')
+        ref = self.client.post(
+            '/api/admin/payments/refund',
+            {'registrationId': create['registrationId'], 'reason': 'Audit test'},
+            format='json',
+        )
+        self.assertEqual(ref.status_code, 200)
+        self.client.credentials()
+
+        # Refunded registration cannot be re-confirmed, retried, or downgraded to failed
+        reconfirm = self.client.post(
+            '/api/payments/verify',
+            {
+                'registrationId': create['registrationId'],
+                'razorpayOrderId': create['orderId'],
+                'razorpayPaymentId': 'pay_guard_1',
+                'razorpaySignature': sig,
+            },
+            format='json',
+        )
+        self.assertEqual(reconfirm.status_code, 400)
+        self.assertFalse(reconfirm.json().get('verified'))
+
+        retry = self.client.post(
+            '/api/payments/retry-order',
+            {'registrationId': create['registrationId']},
+            format='json',
+        )
+        self.assertEqual(retry.status_code, 400)
+
+        mark_fail = self.client.post(
+            '/api/payments/mark-failed',
+            {'registrationId': create['registrationId'], 'reason': 'Should ignore'},
+            format='json',
+        )
+        self.assertEqual(mark_fail.status_code, 200)
+
+        reg = AdmissionRegistration.objects.get(id=create['registrationId'])
+        self.assertEqual(reg.payment_status, AdmissionRegistration.STATUS_REFUNDED)
+
+        # Duplicate refund webhooks with same refund_id create only 1 refund transaction
+        secret = get_razorpay_webhook_secret()
+        for evt_id, evt_name in (('evt_rf_1', 'refund.created'), ('evt_rf_2', 'refund.processed')):
+            payload = {
+                'event': evt_name,
+                'created_at': 1766001000,
+                'payload': {
+                    'refund': {
+                        'entity': {
+                            'id': 'rfnd_dedup_777',
+                            'payment_id': 'pay_guard_1',
+                            'amount': 900,
+                        }
+                    }
+                },
+            }
+            raw = json.dumps(payload).encode('utf-8')
+            w_sig = hmac.new(secret.encode('utf-8'), raw, hashlib.sha256).hexdigest()
+            w_res = self.client.post(
+                '/api/payments/webhook',
+                data=raw,
+                content_type='application/json',
+                HTTP_X_RAZORPAY_SIGNATURE=w_sig,
+                HTTP_X_RAZORPAY_EVENT_ID=evt_id,
+            )
+            self.assertEqual(w_res.status_code, 200)
+
+        self.assertEqual(
+            PaymentTransaction.objects.filter(
+                registration=reg,
+                razorpay_refund_id='rfnd_dedup_777',
+                status=PaymentTransaction.STATUS_REFUNDED,
+            ).count(),
+            1,
+        )
+
+        # payment.captured webhook for refunded registration returns 200 ignored_refunded
+        cap_payload = {
+            'event': 'payment.captured',
+            'created_at': 1766001001,
+            'payload': {
+                'payment': {
+                    'entity': {
+                        'id': 'pay_guard_1',
+                        'order_id': create['orderId'],
+                        'amount': 900,
+                        'currency': 'INR',
+                    }
+                }
+            },
+        }
+        cap_raw = json.dumps(cap_payload).encode('utf-8')
+        cap_sig = hmac.new(secret.encode('utf-8'), cap_raw, hashlib.sha256).hexdigest()
+        cap_res = self.client.post(
+            '/api/payments/webhook',
+            data=cap_raw,
+            content_type='application/json',
+            HTTP_X_RAZORPAY_SIGNATURE=cap_sig,
+            HTTP_X_RAZORPAY_EVENT_ID='evt_cap_after_refund',
+        )
+        self.assertEqual(cap_res.status_code, 200)
+        self.assertEqual(cap_res.json().get('status'), 'ignored_refunded')
+        reg.refresh_from_db()
+        self.assertEqual(reg.payment_status, AdmissionRegistration.STATUS_REFUNDED)
+
+    def test_role_demotion_invalid_numbers_and_empty_upload_rejected(self):
+        # Create faculty user, issue FACULTY token, then demote to STUDENT -> token must be rejected
+        fac_user = User.objects.create_user(
+            email='demoted@autoneural.in',
+            password='FacPassword1',
+            full_name='Demoted Mentor',
+            role=User.ROLE_FACULTY,
+        )
+        stale_token = issue_signed_token(role='FACULTY', user_id=fac_user.id, email=fac_user.email)
+        fac_user.role = User.ROLE_STUDENT
+        fac_user.save(update_fields=['role'])
+
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {stale_token}')
+        demoted_res = self.client.get('/api/faculty/overview')
+        self.assertIn(demoted_res.status_code, (401, 403))
+
+        # Admin validation checks for non-numeric inputs and empty file upload
+        self.client.credentials()
+        admin_token = self.client.post(
+            '/api/admin/bootstrap', {'passcode': 'ValidatorAdmin99'}, format='json'
+        ).json()['adminToken']
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {admin_token}')
+
+        bad_course = self.client.post(
+            '/api/admin/courses',
+            {'title': 'Bad Price Course', 'slug': 'bad-price-course', 'priceInr': 'abc'},
+            format='json',
+        )
+        self.assertEqual(bad_course.status_code, 400)
+
+        bad_grade = self.client.post(
+            '/api/faculty/grade',
+            {'submissionId': 'not-a-number', 'score': 90},
+            format='json',
+        )
+        self.assertEqual(bad_grade.status_code, 400)
+
+        empty_pdf = SimpleUploadedFile('empty.pdf', b'', content_type='application/pdf')
+        empty_upload = self.client.post('/api/lms/materials', {'title': 'Empty', 'file': empty_pdf}, format='multipart')
+        self.assertEqual(empty_upload.status_code, 400)
+
+        # Register student and test non-numeric completionPercent returns 400
+        self.client.credentials()
+        order = self.client.post(
+            '/api/payments/create-order',
+            {
+                'fullName': 'Number Check',
+                'email': 'numcheck@example.com',
+                'mobile': '9833344455',
+                'portalPassword': 'NumPassword1',
+                'ageGroup': '21-25',
+                'currentStatus': 'Student',
+                'selectedSessionDay': 'Sunday',
+                'consentAccepted': True,
+            },
+            format='json',
+        ).json()
+        sig = sign_razorpay_order_payment(order['orderId'], 'pay_num_1')
+        s_token = self.client.post(
+            '/api/payments/verify',
+            {
+                'registrationId': order['registrationId'],
+                'razorpayOrderId': order['orderId'],
+                'razorpayPaymentId': 'pay_num_1',
+                'razorpaySignature': sig,
+            },
+            format='json',
+        ).json()['portalToken']
+
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {s_token}')
+        bad_assign = self.client.post(
+            '/api/assessments/submit',
+            {'assignmentId': 'invalid-id', 'notes': 'Testing numeric validation check.'},
+            format='json',
+        )
+        self.assertEqual(bad_assign.status_code, 400)
+
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {admin_token}')
+        bad_att = self.client.post(
+            '/api/faculty/attendance',
+            {'registrationId': order['registrationId'], 'status': 'present', 'completionPercent': 'xyz'},
+            format='json',
+        )
+        self.assertEqual(bad_att.status_code, 400)
+
+        # Invalid webhook amount returns 400 cleanly instead of 500
+        self.client.credentials()
+        secret = get_razorpay_webhook_secret()
+        bad_wh_payload = {
+            'event': 'payment.captured',
+            'created_at': 1766002000,
+            'payload': {
+                'payment': {
+                    'entity': {
+                        'id': 'pay_bad_amt',
+                        'order_id': order['orderId'],
+                        'amount': 'not-an-int',
+                        'currency': 'INR',
+                    }
+                }
+            },
+        }
+        bad_raw = json.dumps(bad_wh_payload).encode('utf-8')
+        bad_sig = hmac.new(secret.encode('utf-8'), bad_raw, hashlib.sha256).hexdigest()
+        bad_wh = self.client.post(
+            '/api/payments/webhook',
+            data=bad_raw,
+            content_type='application/json',
+            HTTP_X_RAZORPAY_SIGNATURE=bad_sig,
+            HTTP_X_RAZORPAY_EVENT_ID='evt_bad_amount',
+        )
+        self.assertEqual(bad_wh.status_code, 400)
+
+
 

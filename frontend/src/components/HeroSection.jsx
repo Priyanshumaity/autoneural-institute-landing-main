@@ -128,7 +128,7 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
 
             {/* Centered 2-Line Headline & Descriptive Copy */}
             <div className="flex flex-col items-center space-y-3">
-              <h1 className="font-display text-[28px] sm:text-[38px] md:text-[46px] lg:text-[50px] font-extrabold tracking-tight text-[#0B1120] leading-[1.12] max-w-5xl">
+              <h1 className="font-display text-[26px] sm:text-[31px] md:text-[36px] lg:text-[46px] xl:text-[50px] font-extrabold tracking-tight text-[#0B1120] leading-[1.12] max-w-5xl">
                 <span className="sm:whitespace-nowrap">
                   Master <span className="text-[#2563EB]">28 AI Tools</span> &amp; Automate Work
                 </span>
@@ -171,7 +171,7 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
                     >
                       <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#FBBF24]" aria-hidden="true" />
                     </div>
-                    <span className="text-[11.5px] sm:text-[13px] font-bold tracking-[-0.01em] text-slate-100 leading-tight text-left sm:whitespace-nowrap">
+                    <span className="text-[11.5px] sm:text-[12px] lg:text-[13px] font-bold tracking-[-0.01em] text-slate-100 leading-tight text-left lg:whitespace-nowrap">
                       {label}
                     </span>
                   </div>

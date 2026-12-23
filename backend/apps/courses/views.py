@@ -148,7 +148,13 @@ class AdminCourseListCreateView(APIView):
             return Response({'error': 'Title and slug (min 3 chars) are required.'}, status=status.HTTP_400_BAD_REQUEST)
         if Course.objects.filter(slug=slug).exists():
             return Response({'error': 'A course with that slug already exists.'}, status=status.HTTP_400_BAD_REQUEST)
-        price_inr = max(1, int(request.data.get('priceInr', 9)))
+        raw_price = request.data.get('priceInr', 9)
+        if isinstance(raw_price, bool):
+            return Response({'error': 'priceInr must be a valid integer.'}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            price_inr = max(1, int(raw_price))
+        except (TypeError, ValueError):
+            return Response({'error': 'priceInr must be a valid integer.'}, status=status.HTTP_400_BAD_REQUEST)
         course = Course.objects.create(
             slug=slug[:80],
             title=title[:180],

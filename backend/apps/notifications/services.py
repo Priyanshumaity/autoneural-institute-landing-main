@@ -1,4 +1,4 @@
-import os
+import logging
 import smtplib
 import uuid
 from email.message import EmailMessage
@@ -6,6 +6,8 @@ from django.conf import settings
 from django.utils import timezone
 from apps.courses.models import WebinarConfig
 from apps.notifications.models import EmailDispatchLog
+
+logger = logging.getLogger(__name__)
 
 
 def get_session_date_for_day(config: WebinarConfig, day: str) -> str:
@@ -28,9 +30,9 @@ def dispatch_confirmation_email(registration, trigger: str = 'payment_confirmed'
         f'Hi {registration.full_name},',
         f'Your seat for "{config.title}" is confirmed!',
         f'Booking Code: {registration.registration_code} · Amount Paid: ₹{registration.amount_inr} INR',
-        f'Reserved Cohort: {registration.selected_session_day} · {session_date_label} at {config.schedule_time} ({config.duration_label} on {config.meetingPlatform if hasattr(config, "meetingPlatform") else config.meeting_platform})',
+        f'Reserved Cohort: {registration.selected_session_day} · {session_date_label} at {config.schedule_time} ({config.duration_label} on {config.meeting_platform})',
         f'Student LMS Login ID: {registration.email} (Sign in at /student with your chosen password or Booking Code)',
-        'All 5 practical perks (₹10,000 value) and your session joining link are waiting inside your portal.',
+        'All 3 fast-action bonuses (₹10,500 value) and your session joining link are waiting inside your portal.',
     ]
 
     channel = 'transactional_log'
@@ -46,7 +48,8 @@ def dispatch_confirmation_email(registration, trigger: str = 'payment_confirmed'
                 server.login(settings.SMTP_USER, settings.SMTP_PASS)
                 server.send_message(msg)
             channel = 'smtp'
-        except Exception:
+        except Exception as exc:
+            logger.warning('SMTP dispatch fell back to transactional_log: %s', exc.__class__.__name__)
             channel = 'transactional_log'
 
     now_iso = timezone.now().isoformat()

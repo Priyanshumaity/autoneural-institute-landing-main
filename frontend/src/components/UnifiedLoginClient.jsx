@@ -26,9 +26,9 @@ export function UnifiedLoginClient() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(json.error || 'Invalid credentials.');
+        setError(json.error || `Sign-in failed (HTTP ${res.status}). Please try again.`);
         return;
       }
 

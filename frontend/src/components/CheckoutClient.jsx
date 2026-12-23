@@ -99,13 +99,28 @@ export function CheckoutClient({ initialConfig }) {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    let active = true;
     fetch('/api/public/bootstrap', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => (res.ok ? res.json().catch(() => null) : null))
       .then((data) => {
-        if (data?.webinarConfig) setConfig(data.webinarConfig);
+        if (active && data?.webinarConfig) setConfig(data.webinarConfig);
       })
       .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
+
+  useEffect(() => {
+    if (!pendingOrder) return undefined;
+    function onKeyDown(e) {
+      if (e.key === 'Escape' && !verifyingPayment) {
+        void handleCancelPaymentModal();
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   function handleApplyCoupon() {
     const trimmed = couponCode.trim();
@@ -149,7 +164,7 @@ export function CheckoutClient({ initialConfig }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = await resp.json();
+      const data = await resp.json().catch(() => ({}));
       if (!resp.ok) {
         if (data.fieldErrors) setErrors(data.fieldErrors);
         setFormError(data.error || 'Could not initiate payment order.');
@@ -177,7 +192,7 @@ export function CheckoutClient({ initialConfig }) {
           orderId: pendingOrder.orderId,
         }),
       });
-      const authData = await authRes.json();
+      const authData = await authRes.json().catch(() => ({}));
       if (!authRes.ok) {
         throw new Error(authData.error || 'Payment authorization failed.');
       }
@@ -192,7 +207,7 @@ export function CheckoutClient({ initialConfig }) {
           razorpaySignature: authData.razorpaySignature,
         }),
       });
-      const verified = await verifyRes.json();
+      const verified = await verifyRes.json().catch(() => ({}));
       if (!verifyRes.ok || !verified.verified) {
         throw new Error(verified.error || 'Signature verification failed.');
       }
@@ -240,13 +255,15 @@ export function CheckoutClient({ initialConfig }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ registrationId: failedOrderState.registrationId }),
       });
-      const data = await resp.json();
+      const data = await resp.json().catch(() => ({}));
       if (!resp.ok) {
         setFormError(data.error || 'Could not retry payment.');
         return;
       }
       setFailedOrderState(null);
       setPendingOrder(data);
+    } catch {
+      setFormError('Network error while retrying payment order. Please try again.');
     } finally {
       setSubmitting(false);
     }

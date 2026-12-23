@@ -21,7 +21,12 @@ export DJANGO_INTERNAL_URL="${DJANGO_INTERNAL_URL:-http://127.0.0.1:8001}"
 "$PYTHON_BIN" "$ROOT_DIR/backend/manage.py" migrate --noinput
 "$PYTHON_BIN" "$ROOT_DIR/backend/manage.py" seed_ait
 
-"$PYTHON_BIN" "$ROOT_DIR/backend/manage.py" runserver 127.0.0.1:8001 --noreload >/tmp/ait-django-prod.log 2>&1 &
+GUNICORN_BIN="$ROOT_DIR/backend/.venv/bin/gunicorn"
+if [ -x "$GUNICORN_BIN" ]; then
+  (cd "$ROOT_DIR/backend" && exec "$GUNICORN_BIN" config.wsgi:application --bind 127.0.0.1:8001 --workers 2 --timeout 60 --access-logfile - --error-logfile -) >/tmp/ait-django-prod.log 2>&1 &
+else
+  "$PYTHON_BIN" "$ROOT_DIR/backend/manage.py" runserver 127.0.0.1:8001 --noreload >/tmp/ait-django-prod.log 2>&1 &
+fi
 DJANGO_PID=$!
 
 NEXT_PID=""

@@ -114,6 +114,15 @@ export function StudentPortalClient() {
     }
   }, [portalToken, fetchPortalMe]);
 
+  useEffect(() => {
+    if (!previewModalOpen) return undefined;
+    function onKeyDown(e) {
+      if (e.key === 'Escape') setPreviewModalOpen(false);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewModalOpen]);
+
   async function handleLogin(e) {
     e.preventDefault();
     setLoginError(null);
@@ -165,7 +174,7 @@ export function StudentPortalClient() {
         },
         body: JSON.stringify({ selectedSessionDay: newDay }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (res.ok) {
         setData((prev) =>
           prev
@@ -179,7 +188,11 @@ export function StudentPortalClient() {
         setActionNotice(
           `Rescheduled to ${newDay}! Updated confirmation email sent to ${json.registration.email}.`
         );
+      } else {
+        setActionNotice(json.error || 'Could not reschedule your workshop slot.');
       }
+    } catch {
+      setActionNotice('Network error while rescheduling your workshop slot.');
     } finally {
       setActionBusy(false);
     }
@@ -187,27 +200,33 @@ export function StudentPortalClient() {
 
   async function handleToggleChecklist(itemId) {
     if (!portalToken || !data) return;
-    const res = await fetch('/api/portal/checklist', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${portalToken}`,
-      },
-      body: JSON.stringify({ itemId }),
-    });
-    if (res.ok) {
-      const json = await res.json();
-      setData((prev) =>
-        prev
-          ? {
-              ...prev,
-              registration: {
-                ...prev.registration,
-                checklistCompletedIds: json.checklistCompletedIds,
-              },
-            }
-          : prev
-      );
+    try {
+      const res = await fetch('/api/portal/checklist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${portalToken}`,
+        },
+        body: JSON.stringify({ itemId }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setData((prev) =>
+          prev
+            ? {
+                ...prev,
+                registration: {
+                  ...prev.registration,
+                  checklistCompletedIds: json.checklistCompletedIds,
+                },
+              }
+            : prev
+        );
+      } else {
+        setActionNotice(json.error || 'Could not update checklist item.');
+      }
+    } catch {
+      setActionNotice('Network error while updating checklist.');
     }
   }
 
@@ -229,11 +248,15 @@ export function StudentPortalClient() {
           currentStatus: profileProfession,
         }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (res.ok) {
         setData((prev) => (prev ? { ...prev, registration: json.registration } : prev));
         setActionNotice('Your student profile has been updated.');
+      } else {
+        setActionNotice(json.error || 'Could not save profile changes.');
       }
+    } catch {
+      setActionNotice('Network error while saving profile changes.');
     } finally {
       setActionBusy(false);
     }
@@ -256,14 +279,18 @@ export function StudentPortalClient() {
           message: supportMessage,
         }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (res.ok) {
         setSupportMessage('');
         setData((prev) =>
           prev ? { ...prev, tickets: [json.ticket, ...(prev.tickets || [])] } : prev
         );
         setActionNotice('Your question has been sent to the AutoNeural mentor desk.');
+      } else {
+        setActionNotice(json.error || 'Could not submit your support question.');
       }
+    } catch {
+      setActionNotice('Network error while sending support question.');
     } finally {
       setActionBusy(false);
     }
@@ -288,7 +315,7 @@ export function StudentPortalClient() {
           notes: submissionNotes.trim(),
         }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setActionNotice(json.error || 'Could not submit assignment.');
         return;
@@ -297,6 +324,8 @@ export function StudentPortalClient() {
       setSubmissionNotes('');
       setActionNotice('Your practical workflow build has been submitted for mentor review!');
       await fetchPortalMe(portalToken);
+    } catch {
+      setActionNotice('Network error while submitting your project.');
     } finally {
       setActionBusy(false);
     }
@@ -304,27 +333,39 @@ export function StudentPortalClient() {
 
   async function handleDownloadMaterial(material) {
     if (!portalToken) return;
-    const res = await fetch(`/api/lms/materials/${material.id}/download`, {
-      headers: { Authorization: `Bearer ${portalToken}` },
-    });
-    if (!res.ok) {
-      setActionNotice('Could not download learning material.');
-      return;
+    try {
+      const res = await fetch(`/api/lms/materials/${material.id}/download`, {
+        headers: { Authorization: `Bearer ${portalToken}` },
+      });
+      if (!res.ok) {
+        setActionNotice('Could not download learning material.');
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = material.fileName || 'resource';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setActionNotice('Network error while downloading learning material.');
     }
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = material.fileName || 'resource';
-    a.click();
-    URL.revokeObjectURL(url);
   }
 
   async function handleVerifyCertificate(code) {
     if (!code) return;
-    const res = await fetch(`/api/certificates/verify/${encodeURIComponent(code)}`);
-    const json = await res.json();
-    setCertVerification(json);
+    try {
+      const res = await fetch(`/api/certificates/verify/${encodeURIComponent(code)}`);
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json) {
+        setCertVerification({ valid: false });
+        return;
+      }
+      setCertVerification(json);
+    } catch {
+      setCertVerification({ valid: false });
+    }
   }
 
   function handleLogout() {
@@ -1087,10 +1128,10 @@ export function StudentPortalClient() {
             <div className="space-y-5">
               <div>
                 <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111318]">
-                  Bonus Learning Kit (₹10,000 Value — Unlocked Free)
+                  Bonus Learning Kit (₹10,500 Value — Unlocked Free)
                 </h1>
                 <p className="mt-1 text-sm text-[#4B5563]">
-                  All 5 practical resources included with your confirmed seat.
+                  All 3 fast-action bonus kits included with your confirmed seat.
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1356,7 +1397,7 @@ export function StudentPortalClient() {
               {webinarConfig.title}
             </h3>
             <p className="text-sm text-[#4B5563]">
-              Led by Amit Kumar Das (Ex-Microsoft, JioMart OS Creator) and our 5-mentor panel across{' '}
+              Led by Amit Kumar Das (Ex-Microsoft, JioMart OS Creator) and our 4-mentor panel across{' '}
               {webinarConfig.durationLabel} on {webinarConfig.meetingPlatform}.
             </p>
             <ul className="space-y-2 text-xs sm:text-sm text-[#111318] font-medium">

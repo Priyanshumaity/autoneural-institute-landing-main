@@ -25,8 +25,16 @@ class StudentSubmissionView(APIView):
             return Response({'error': 'Unauthorized.'}, status=status.HTTP_401_UNAUTHORIZED)
         self.check_object_permissions(request, reg)
 
-        assignment_id = request.data.get('assignmentId')
-        assignment = Assignment.objects.filter(pk=assignment_id).first()
+        raw_assignment_id = request.data.get('assignmentId')
+        assignment = None
+        if raw_assignment_id not in (None, ''):
+            if isinstance(raw_assignment_id, bool):
+                return Response({'error': 'Invalid assignment ID.'}, status=status.HTTP_400_BAD_REQUEST)
+            try:
+                assignment_pk = int(raw_assignment_id)
+            except (TypeError, ValueError):
+                return Response({'error': 'Invalid assignment ID.'}, status=status.HTTP_400_BAD_REQUEST)
+            assignment = Assignment.objects.filter(pk=assignment_pk).first()
         if not assignment:
             assignment = Assignment.objects.first()
         if not assignment:
@@ -56,8 +64,14 @@ class FacultyGradeSubmissionView(APIView):
     throttle_classes = [AdminActionThrottle]
 
     def post(self, request):
-        sub_id = request.data.get('submissionId')
-        sub = AssignmentSubmission.objects.filter(pk=sub_id).first()
+        raw_sub_id = request.data.get('submissionId')
+        if isinstance(raw_sub_id, bool):
+            return Response({'error': 'Invalid submission ID.'}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            sub_id = int(raw_sub_id)
+        except (TypeError, ValueError):
+            return Response({'error': 'Invalid submission ID.'}, status=status.HTTP_400_BAD_REQUEST)
+        sub = AssignmentSubmission.objects.select_related('assignment', 'registration').filter(pk=sub_id).first()
         if not sub:
             return Response({'error': 'Submission not found.'}, status=status.HTTP_404_NOT_FOUND)
 

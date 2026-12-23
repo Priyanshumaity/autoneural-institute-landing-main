@@ -79,13 +79,21 @@ export function AdminDashboard() {
   const [matFile, setMatFile] = useState(null);
 
   useEffect(() => {
+    let active = true;
     fetch('/api/admin/auth-status', { cache: 'no-store' })
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json().catch(() => null) : null))
       .then((data) => {
-        setAuthStatus(data);
-        if (data?.mfaRequired) setNeedsMfaPrompt(true);
+        if (!active) return;
+        const resolved = data || { configured: false, needsBootstrap: true, source: 'unconfigured' };
+        setAuthStatus(resolved);
+        if (resolved.mfaRequired) setNeedsMfaPrompt(true);
       })
-      .catch(() => setAuthStatus({ configured: false, needsBootstrap: true, source: 'unconfigured' }));
+      .catch(() => {
+        if (active) setAuthStatus({ configured: false, needsBootstrap: true, source: 'unconfigured' });
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const loadOverview = useCallback(
@@ -147,7 +155,7 @@ export function AdminDashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setAuthError(json.error || 'Could not claim admin passcode.');
         return;
@@ -156,6 +164,8 @@ export function AdminDashboard() {
       setConfirmPasscode('');
       setAdminToken(json.adminToken);
       setAuthStatus({ configured: true, needsBootstrap: false, source: 'claimed' });
+    } catch {
+      setAuthError('Network error while setting up Master Admin access.');
     } finally {
       setAuthLoading(false);
     }
@@ -171,7 +181,7 @@ export function AdminDashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode, otp: mfaOtp }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (json.mfaRequired) setNeedsMfaPrompt(true);
         setAuthError(json.error || 'Invalid passcode.');
@@ -180,6 +190,8 @@ export function AdminDashboard() {
       setPasscode('');
       setMfaOtp('');
       setAdminToken(json.adminToken);
+    } catch {
+      setAuthError('Network error while signing in.');
     } finally {
       setAuthLoading(false);
     }
@@ -200,7 +212,7 @@ export function AdminDashboard() {
         },
         body: JSON.stringify(config),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setSaveError(json.error || 'Failed to update workshop configuration.');
         return;
@@ -218,17 +230,26 @@ export function AdminDashboard() {
 
   async function handleResendEmail(registrationId) {
     if (!adminToken) return;
-    const res = await fetch('/api/admin/resend-email', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${adminToken}`,
-      },
-      body: JSON.stringify({ registrationId }),
-    });
-    if (res.ok) {
+    setSaveMessage(null);
+    setSaveError(null);
+    try {
+      const res = await fetch('/api/admin/resend-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ registrationId }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaveError(json.error || 'Could not re-dispatch confirmation email.');
+        return;
+      }
       setSaveMessage('Confirmation email re-dispatched and logged.');
       void loadOverview(adminToken);
+    } catch {
+      setSaveError('Network error while resending email.');
     }
   }
 
@@ -236,21 +257,25 @@ export function AdminDashboard() {
     if (!adminToken) return;
     setSaveMessage(null);
     setSaveError(null);
-    const res = await fetch('/api/admin/payments/refund', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${adminToken}`,
-      },
-      body: JSON.stringify({ registrationId, reason: 'Refunded by Master Admin' }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setSaveError(json.error || 'Could not process refund.');
-      return;
+    try {
+      const res = await fetch('/api/admin/payments/refund', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ registrationId, reason: 'Refunded by Master Admin' }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaveError(json.error || 'Could not process refund.');
+        return;
+      }
+      setSaveMessage(`Refund issued (${json.refundId}) & enrollment/certificate revoked.`);
+      void loadOverview(adminToken);
+    } catch {
+      setSaveError('Network error while processing refund.');
     }
-    setSaveMessage(`Refund issued (${json.refundId}) & enrollment/certificate revoked.`);
-    void loadOverview(adminToken);
   }
 
   async function handleCreateFaculty(e) {
@@ -258,28 +283,32 @@ export function AdminDashboard() {
     if (!adminToken) return;
     setSaveError(null);
     setSaveMessage(null);
-    const res = await fetch('/api/admin/faculty', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${adminToken}`,
-      },
-      body: JSON.stringify({
-        fullName: newFacultyName,
-        email: newFacultyEmail,
-        password: newFacultyPassword,
-      }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setSaveError(json.error || 'Could not create faculty account.');
-      return;
+    try {
+      const res = await fetch('/api/admin/faculty', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          fullName: newFacultyName,
+          email: newFacultyEmail,
+          password: newFacultyPassword,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaveError(json.error || 'Could not create faculty account.');
+        return;
+      }
+      setNewFacultyName('');
+      setNewFacultyEmail('');
+      setNewFacultyPassword('');
+      setSaveMessage(`Faculty account created for ${json.facultyAccount.email}.`);
+      void loadOverview(adminToken);
+    } catch {
+      setSaveError('Network error while creating faculty account.');
     }
-    setNewFacultyName('');
-    setNewFacultyEmail('');
-    setNewFacultyPassword('');
-    setSaveMessage(`Faculty account created for ${json.facultyAccount.email}.`);
-    void loadOverview(adminToken);
   }
 
   async function handleCreateCourse(e) {
@@ -287,27 +316,31 @@ export function AdminDashboard() {
     if (!adminToken) return;
     setSaveError(null);
     setSaveMessage(null);
-    const res = await fetch('/api/admin/courses', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${adminToken}`,
-      },
-      body: JSON.stringify({
-        title: newCourseTitle,
-        slug: newCourseSlug,
-        priceInr: Number(newCoursePrice) || 9,
-      }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setSaveError(json.error || 'Could not create course.');
-      return;
+    try {
+      const res = await fetch('/api/admin/courses', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          title: newCourseTitle,
+          slug: newCourseSlug,
+          priceInr: Number(newCoursePrice) || 9,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaveError(json.error || 'Could not create course.');
+        return;
+      }
+      setNewCourseTitle('');
+      setNewCourseSlug('');
+      setSaveMessage(`Course created: ${json.course.title}`);
+      void loadOverview(adminToken);
+    } catch {
+      setSaveError('Network error while creating course.');
     }
-    setNewCourseTitle('');
-    setNewCourseSlug('');
-    setSaveMessage(`Course created: ${json.course.title}`);
-    void loadOverview(adminToken);
   }
 
   async function handleUploadMaterial(e) {
@@ -318,72 +351,98 @@ export function AdminDashboard() {
     const form = new FormData();
     form.append('title', matTitle || matFile.name);
     form.append('file', matFile);
-    const res = await fetch('/api/lms/materials', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${adminToken}` },
-      body: form,
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setSaveError(json.error || 'Material upload failed.');
-      return;
+    try {
+      const res = await fetch('/api/lms/materials', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: form,
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaveError(json.error || 'Material upload failed.');
+        return;
+      }
+      setMatTitle('');
+      setMatFile(null);
+      setSaveMessage(`Uploaded LMS material: ${json.material.fileName}`);
+      void loadOverview(adminToken);
+    } catch {
+      setSaveError('Network error while uploading learning material.');
     }
-    setMatTitle('');
-    setMatFile(null);
-    setSaveMessage(`Uploaded LMS material: ${json.material.fileName}`);
-    void loadOverview(adminToken);
   }
 
   async function handleToggleCertRevoke(cert) {
     if (!adminToken) return;
-    const res = await fetch('/api/admin/certificates/revoke', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${adminToken}`,
-      },
-      body: JSON.stringify({
-        credentialCode: cert.credentialCode,
-        revoked: !cert.revoked,
-      }),
-    });
-    if (res.ok) {
+    setSaveError(null);
+    setSaveMessage(null);
+    try {
+      const res = await fetch('/api/admin/certificates/revoke', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          credentialCode: cert.credentialCode,
+          revoked: !cert.revoked,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaveError(json.error || 'Could not update certificate status.');
+        return;
+      }
       setSaveMessage(`Certificate ${cert.credentialCode} updated.`);
       void loadOverview(adminToken);
+    } catch {
+      setSaveError('Network error while updating certificate status.');
     }
   }
 
   async function handleInitMfa() {
     if (!adminToken) return;
-    const res = await fetch('/api/admin/mfa/setup', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${adminToken}` },
-    });
-    const json = await res.json();
-    if (res.ok) setMfaSetupInfo(json);
+    setSaveError(null);
+    try {
+      const res = await fetch('/api/admin/mfa/setup', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaveError(json.error || 'Could not initialize MFA setup.');
+        return;
+      }
+      setMfaSetupInfo(json);
+    } catch {
+      setSaveError('Network error while initializing MFA.');
+    }
   }
 
   async function handleToggleMfa(action) {
     if (!adminToken) return;
     setSaveError(null);
     setSaveMessage(null);
-    const res = await fetch('/api/admin/mfa/toggle', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${adminToken}`,
-      },
-      body: JSON.stringify({ action, otp: mfaVerifyCode }),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setSaveError(json.error || 'MFA verification failed.');
-      return;
+    try {
+      const res = await fetch('/api/admin/mfa/toggle', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ action, otp: mfaVerifyCode }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSaveError(json.error || 'MFA verification failed.');
+        return;
+      }
+      setMfaVerifyCode('');
+      setSaveMessage(`Admin TOTP MFA ${json.mfaEnabled ? 'enabled' : 'disabled'}.`);
+      setAuthStatus((prev) => (prev ? { ...prev, mfaEnabled: json.mfaEnabled } : prev));
+      void loadOverview(adminToken);
+    } catch {
+      setSaveError('Network error while updating MFA settings.');
     }
-    setMfaVerifyCode('');
-    setSaveMessage(`Admin TOTP MFA ${json.mfaEnabled ? 'enabled' : 'disabled'}.`);
-    setAuthStatus((prev) => (prev ? { ...prev, mfaEnabled: json.mfaEnabled } : prev));
-    void loadOverview(adminToken);
   }
 
   function formatSubmittedAt(iso) {

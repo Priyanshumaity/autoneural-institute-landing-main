@@ -49,8 +49,14 @@ def _build_student_portal_payload(reg: AdmissionRegistration) -> dict:
     modules = [m.to_frontend_dict() for m in LearningModule.objects.all().order_by('display_order')]
     materials = [m.to_dict() for m in LearningMaterial.objects.all()]
     assignments = [a.to_dict() for a in Assignment.objects.all()]
-    submissions = [s.to_dict() for s in AssignmentSubmission.objects.filter(registration=reg)]
-    attendance = [a.to_dict() for a in AttendanceRecord.objects.filter(registration=reg)]
+    submissions = [
+        s.to_dict()
+        for s in AssignmentSubmission.objects.select_related('assignment', 'registration').filter(registration=reg)
+    ]
+    attendance = [
+        a.to_dict()
+        for a in AttendanceRecord.objects.select_related('registration').filter(registration=reg)
+    ]
     cert = Certificate.objects.filter(registration=reg).first()
 
     return {

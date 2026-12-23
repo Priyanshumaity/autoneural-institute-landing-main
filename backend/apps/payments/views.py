@@ -119,7 +119,7 @@ class CreateOrderView(APIView):
                         'role': User.ROLE_STUDENT,
                     },
                 )
-                if created or user.role == User.ROLE_STUDENT:
+                if created:
                     user.full_name = clean_name[:120]
                     user.mobile = clean_mobile
                     user.set_password(raw_password)
@@ -257,7 +257,10 @@ class VerifyPaymentView(APIView):
             def _record_failure():
                 with transaction.atomic():
                     locked = AdmissionRegistration.objects.select_for_update().filter(pk=reg.pk).first()
-                    if locked and locked.payment_status != AdmissionRegistration.STATUS_CONFIRMED:
+                    if locked and locked.payment_status not in (
+                        AdmissionRegistration.STATUS_CONFIRMED,
+                        AdmissionRegistration.STATUS_REFUNDED,
+                    ):
                         locked.payment_status = AdmissionRegistration.STATUS_FAILED
                         locked.failure_reason = 'Cryptographic signature verification failed.'
                         locked.save(update_fields=['payment_status', 'failure_reason'])
@@ -290,6 +293,8 @@ class VerifyPaymentView(APIView):
                 request=request,
             )
         )
+        if not result.get('verified'):
+            return Response(result, status=status.HTTP_400_BAD_REQUEST)
         return Response(result)
 
 
@@ -307,6 +312,8 @@ class RetryOrderView(APIView):
                     return None, ('not_found', None)
                 if reg.payment_status == AdmissionRegistration.STATUS_CONFIRMED:
                     return None, ('already_confirmed', None)
+                if reg.payment_status == AdmissionRegistration.STATUS_REFUNDED:
+                    return None, ('refunded', None)
 
                 amount_paise = reg.amount_inr * 100
                 new_order_id, gateway_mode = create_gateway_order(
@@ -335,6 +342,8 @@ class RetryOrderView(APIView):
         if not reg:
             if extra[0] == 'not_found':
                 return Response({'error': 'Registration record not found.'}, status=status.HTTP_404_NOT_FOUND)
+            if extra[0] == 'refunded':
+                return Response({'error': 'Refunded registrations cannot be retried.'}, status=status.HTTP_400_BAD_REQUEST)
             return Response({'error': 'Registration is already confirmed.'}, status=status.HTTP_400_BAD_REQUEST)
 
         new_order_id, gateway_mode = extra
@@ -367,7 +376,10 @@ class MarkFailedView(APIView):
         def _mark():
             with transaction.atomic():
                 reg = AdmissionRegistration.objects.select_for_update().filter(id=reg_id).first()
-                if reg and reg.payment_status != AdmissionRegistration.STATUS_CONFIRMED:
+                if reg and reg.payment_status not in (
+                    AdmissionRegistration.STATUS_CONFIRMED,
+                    AdmissionRegistration.STATUS_REFUNDED,
+                ):
                     reg.payment_status = AdmissionRegistration.STATUS_FAILED
                     reg.failure_reason = reason
                     reg.save(update_fields=['payment_status', 'failure_reason'])
@@ -435,7 +447,10 @@ class RazorpayWebhookView(APIView):
 
                 expected_paise = reg.amount_inr * 100
                 if event_name in ('payment.captured', 'order.paid'):
-                    paid_amount = int(payment_entity.get('amount') or order_entity.get('amount_paid') or 0)
+                    try:
+                        paid_amount = int(payment_entity.get('amount') or order_entity.get('amount_paid') or 0)
+                    except (TypeError, ValueError):
+                        return ({'error': 'Invalid payment amount in webhook.'}, status.HTTP_400_BAD_REQUEST)
                     paid_currency = (payment_entity.get('currency') or order_entity.get('currency') or '').upper()
                     if paid_amount != expected_paise or paid_currency != reg.currency.upper():
                         log_audit_event(
@@ -448,7 +463,7 @@ class RazorpayWebhookView(APIView):
                         )
                         return ({'error': 'Amount or currency mismatch.'}, status.HTTP_400_BAD_REQUEST)
 
-                    confirm_registration_after_payment(
+                    confirm_res = confirm_registration_after_payment(
                         registration=reg,
                         payment_id=payment_id or reg.razorpay_payment_id,
                         order_id=order_id or reg.razorpay_order_id,
@@ -456,9 +471,14 @@ class RazorpayWebhookView(APIView):
                         actor_role='WEBHOOK',
                         request=request,
                     )
+                    if not confirm_res.get('verified'):
+                        return ({'status': 'ignored_refunded', 'event': event_name}, status.HTTP_200_OK)
 
                 elif event_name == 'payment.failed':
-                    if reg.payment_status != AdmissionRegistration.STATUS_CONFIRMED:
+                    if reg.payment_status not in (
+                        AdmissionRegistration.STATUS_CONFIRMED,
+                        AdmissionRegistration.STATUS_REFUNDED,
+                    ):
                         reg.payment_status = AdmissionRegistration.STATUS_FAILED
                         reg.failure_reason = payment_entity.get('error_description') or 'Payment failed in webhook.'
                         reg.save(update_fields=['payment_status', 'failure_reason'])
@@ -469,30 +489,43 @@ class RazorpayWebhookView(APIView):
                         )
 
                 elif event_name in ('refund.created', 'refund.processed'):
-                    refund_id = refund_entity.get('id', '')
+                    refund_id = str(refund_entity.get('id') or '').strip()
+                    try:
+                        refund_amount = int(refund_entity.get('amount') or expected_paise)
+                    except (TypeError, ValueError):
+                        return ({'error': 'Invalid refund amount in webhook.'}, status.HTTP_400_BAD_REQUEST)
                     reg.payment_status = AdmissionRegistration.STATUS_REFUNDED
                     reg.save(update_fields=['payment_status'])
                     CourseEnrollment.objects.filter(registration=reg).update(status=CourseEnrollment.STATUS_REVOKED)
-                    PaymentTransaction.objects.create(
-                        registration=reg,
-                        razorpay_order_id=reg.razorpay_order_id,
-                        razorpay_payment_id=payment_id or reg.razorpay_payment_id,
-                        razorpay_refund_id=refund_id,
-                        amount_paise=int(refund_entity.get('amount') or expected_paise),
-                        currency=reg.currency,
-                        status=PaymentTransaction.STATUS_REFUNDED,
-                        signature_verified=True,
-                        notes=f'Refund processed via webhook ({event_name})',
+                    already_recorded = bool(
+                        refund_id
+                        and PaymentTransaction.objects.filter(
+                            registration=reg,
+                            razorpay_refund_id=refund_id,
+                            status=PaymentTransaction.STATUS_REFUNDED,
+                        ).exists()
                     )
-                    log_audit_event(
-                        action='PAYMENT_REFUNDED',
-                        actor_email=reg.email,
-                        actor_role='WEBHOOK',
-                        target_type='AdmissionRegistration',
-                        target_id=reg.id,
-                        details={'refundId': refund_id},
-                        request=request,
-                    )
+                    if not already_recorded:
+                        PaymentTransaction.objects.create(
+                            registration=reg,
+                            razorpay_order_id=reg.razorpay_order_id,
+                            razorpay_payment_id=payment_id or reg.razorpay_payment_id,
+                            razorpay_refund_id=refund_id,
+                            amount_paise=refund_amount,
+                            currency=reg.currency,
+                            status=PaymentTransaction.STATUS_REFUNDED,
+                            signature_verified=True,
+                            notes=f'Refund processed via webhook ({event_name})',
+                        )
+                        log_audit_event(
+                            action='PAYMENT_REFUNDED',
+                            actor_email=reg.email,
+                            actor_role='WEBHOOK',
+                            target_type='AdmissionRegistration',
+                            target_id=reg.id,
+                            details={'refundId': refund_id},
+                            request=request,
+                        )
 
                 return ({'status': 'processed', 'event': event_name}, status.HTTP_200_OK)
 

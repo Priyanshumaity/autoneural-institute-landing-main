@@ -1,10 +1,14 @@
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
+
 const DJANGO_INTERNAL_URL = (process.env.DJANGO_INTERNAL_URL || 'http://127.0.0.1:8001').replace(/\/$/, '');
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  devIndicators: false,
-  productionBrowserSourceMaps: false,
-  poweredByHeader: false,
+/** @param {string} phase @returns {import('next').NextConfig} */
+export default function nextConfig(phase) {
+  return {
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+    devIndicators: false,
+    productionBrowserSourceMaps: false,
+    poweredByHeader: false,
   allowedDevOrigins: [
     '**.run.app',
     '**.google.com',
@@ -52,6 +56,5 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-};
-
-export default nextConfig;
+  };
+}

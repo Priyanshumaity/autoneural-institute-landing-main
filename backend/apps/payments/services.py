@@ -87,6 +87,11 @@ def confirm_registration_after_payment(
     if locked_reg:
         registration = locked_reg
     already_confirmed = registration.payment_status == AdmissionRegistration.STATUS_CONFIRMED
+    if registration.payment_status == AdmissionRegistration.STATUS_REFUNDED:
+        return {
+            'verified': False,
+            'error': 'This registration has been refunded and cannot be re-confirmed.',
+        }
     now_iso = timezone.now().isoformat()
 
     if not already_confirmed:
@@ -163,21 +168,26 @@ def confirm_registration_after_payment(
         except IntegrityError:
             pass
 
-    confirmation_email = dispatch_confirmation_email(registration, 'payment_confirmed')
+    if already_confirmed:
+        from apps.notifications.models import EmailDispatchLog
+        existing_log = EmailDispatchLog.objects.filter(registration=registration).order_by('-created_at').first()
+        confirmation_email = existing_log.to_frontend_dict() if existing_log else {}
+    else:
+        confirmation_email = dispatch_confirmation_email(registration, 'payment_confirmed')
 
-    log_audit_event(
-        action='PAYMENT_CONFIRMED',
-        actor_email=registration.email,
-        actor_role=actor_role,
-        target_type='AdmissionRegistration',
-        target_id=registration.id,
-        details={
-            'order_id': order_id,
-            'payment_id': payment_id,
-            'amount_inr': registration.amount_inr,
-        },
-        request=request,
-    )
+        log_audit_event(
+            action='PAYMENT_CONFIRMED',
+            actor_email=registration.email,
+            actor_role=actor_role,
+            target_type='AdmissionRegistration',
+            target_id=registration.id,
+            details={
+                'order_id': order_id,
+                'payment_id': payment_id,
+                'amount_inr': registration.amount_inr,
+            },
+            request=request,
+        )
 
     portal_token = issue_signed_token(
         role='STUDENT',

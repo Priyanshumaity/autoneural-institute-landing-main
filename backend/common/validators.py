@@ -91,9 +91,14 @@ def validate_registration_payload(data: dict) -> dict:
 def validate_uploaded_file(uploaded_file) -> tuple[bool, str]:
     if not uploaded_file:
         return (False, 'No file supplied.')
+    if uploaded_file.size <= 0:
+        return (False, 'Uploaded file is empty.')
     if uploaded_file.size > settings.MAX_UPLOAD_BYTES:
         return (False, 'File size exceeds 10 MB limit.')
-    ext = os.path.splitext(uploaded_file.name or '')[1].lower()
+    raw_name = uploaded_file.name or ''
+    if '\x00' in raw_name or '/' in raw_name or '\\' in raw_name:
+        return (False, 'Invalid file name.')
+    ext = os.path.splitext(raw_name)[1].lower()
     if ext not in settings.ALLOWED_MATERIAL_EXTENSIONS:
         return (False, f'Unsupported file extension "{ext}".')
     return (True, '')
