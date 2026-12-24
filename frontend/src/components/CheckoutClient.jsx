@@ -12,6 +12,7 @@ import {
   Eye,
   EyeOff,
   Lock,
+  LogIn,
   Mail,
   MessageCircle,
   RefreshCw,
@@ -278,13 +279,20 @@ export function CheckoutClient({ initialConfig }) {
   return (
     <div className="min-h-screen bg-white text-[#111827]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 lg:py-12">
-        <div className="mb-6">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Workshop Page
+          </Link>
+          <Link
+            href="/student"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D1D5DB] bg-white px-3 py-1.5 text-xs font-bold text-[#111827] hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors"
+          >
+            <LogIn className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+            Already paid? LMS Login
           </Link>
         </div>
 

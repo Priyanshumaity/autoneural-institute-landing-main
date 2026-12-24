@@ -5,8 +5,11 @@ import {
   ArrowRight,
   Calendar,
   Clock,
+  GraduationCap,
+  Briefcase,
   Laptop,
   Layers,
+  LogIn,
   TrendingUp,
   Zap,
 } from 'lucide-react';
@@ -26,26 +29,30 @@ const HERO_HIGHLIGHTS = [
   {
     id: 'side-income',
     label: 'Build a Side Income',
+    detail: 'Freelance & client workflows',
     Icon: Layers,
-    iconBgClass: 'bg-amber-500/12 border-amber-400/25',
+    iconClass: 'bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]',
   },
   {
     id: 'no-tech-skills',
     label: 'No Prior Tech Skills',
+    detail: 'Zero coding required',
     Icon: Laptop,
-    iconBgClass: 'bg-sky-500/12 border-sky-400/25',
+    iconClass: 'bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]',
   },
   {
     id: 'save-hours',
     label: 'Save Hours Daily',
+    detail: 'Automate repetitive tasks',
     Icon: Zap,
-    iconBgClass: 'bg-amber-500/12 border-amber-400/25',
+    iconClass: 'bg-[#FFFBEB] text-[#D97706] border-[#FDE68A]',
   },
   {
     id: 'grow-salary',
     label: 'Grow Your Salary',
+    detail: 'Stand out with AI fluency',
     Icon: TrendingUp,
-    iconBgClass: 'bg-emerald-500/12 border-emerald-400/25',
+    iconClass: 'bg-[#ECFDF5] text-[#059669] border-[#A7F3D0]',
   },
 ];
 
@@ -69,7 +76,7 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
         </div>
       </div>
 
-      {/* Detailed Architectural Blueprint Grid Backdrop */}
+      {/* Architectural Blueprint Grid Backdrop */}
       <div className="relative">
         <div
           className="pointer-events-none absolute inset-0 hero-blueprint-grid"
@@ -84,50 +91,17 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_70%_at_50%_42%,rgba(255,255,255,0.94)_0%,rgba(248,250,252,0.58)_65%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_72%_at_50%_40%,rgba(255,255,255,0.96)_0%,rgba(248,250,252,0.68)_65%,transparent_100%)]"
           aria-hidden="true"
         />
 
         <div
           data-testid="hero-fit-container"
-          className="relative z-10 mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8 lg:py-10"
+          className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-8 pb-6 sm:px-6 sm:pt-11 sm:pb-8 lg:px-8 lg:pt-12 lg:pb-9"
         >
-          <div className="mx-auto flex max-w-5xl flex-col items-center text-center space-y-4 sm:space-y-[18px]">
-            {/* Centered Mentor Credential Banner */}
-            <div
-              data-testid="hero-mentor-credentials"
-              className="w-full max-w-2xl rounded-2xl p-[1px] bg-gradient-to-r from-[#3B82F6]/75 via-[#F59E0B]/60 to-[#FB923C]/70 shadow-[0_14px_30px_-16px_rgba(11,17,32,0.65)]"
-            >
-              <div className="flex flex-col sm:flex-row items-center justify-center rounded-[15px] bg-gradient-to-r from-[#08152E] via-[#0B1120] to-[#1A1320] px-5 py-2.5 sm:px-7 sm:py-3 text-center sm:text-left gap-2.5 sm:gap-0">
-                <div className="flex-1 flex flex-col items-center sm:items-start sm:pr-6">
-                  <span className="text-[11px] sm:text-xs font-medium text-slate-200 leading-tight">
-                    Learn from
-                  </span>
-                  <span className="text-sm sm:text-[15px] font-extrabold text-[#FBBF24] leading-snug tracking-tight">
-                    Ex-McKinsey &amp; IIITB Alumni
-                  </span>
-                </div>
-                <div
-                  className="hidden sm:block h-8 w-px bg-white/25 shrink-0"
-                  aria-hidden="true"
-                />
-                <div
-                  className="sm:hidden h-px w-24 bg-white/20"
-                  aria-hidden="true"
-                />
-                <div className="flex-1 flex flex-col items-center sm:items-start sm:pl-6">
-                  <span className="text-[11px] sm:text-xs font-medium text-slate-200 leading-tight">
-                    Industry Experience from
-                  </span>
-                  <span className="text-sm sm:text-[15px] font-extrabold text-[#FB923C] leading-snug tracking-tight">
-                    Ex-Microsoft &amp; Jio
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Centered 2-Line Headline & Descriptive Copy */}
-            <div className="flex flex-col items-center space-y-3">
+          <div className="mx-auto flex max-w-5xl flex-col items-center text-center space-y-5">
+            {/* Primary 2-Line Headline & Value Proposition */}
+            <div className="flex flex-col items-center space-y-3.5">
               <h1 className="font-display text-[26px] sm:text-[31px] md:text-[36px] lg:text-[46px] xl:text-[50px] font-extrabold tracking-tight text-[#0B1120] leading-[1.12] max-w-5xl">
                 <span className="sm:whitespace-nowrap">
                   Master <span className="text-[#2563EB]">28 AI Tools</span> &amp; Automate Work
@@ -144,7 +118,7 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
 
               <p
                 data-testid="hero-outcome-copy"
-                className="text-sm sm:text-[17px] font-medium text-[#1E293B] leading-relaxed max-w-2xl text-balance"
+                className="text-sm sm:text-[17px] font-medium text-[#334155] leading-relaxed max-w-2xl text-balance"
               >
                 Create impactful{' '}
                 <strong className="font-extrabold text-[#0B1120]">presentations</strong>, complete
@@ -155,31 +129,36 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
               </p>
             </div>
 
-            {/* 4 Compact Highlight Tiles */}
+            {/* Clean Inline Mentor Credential Strip (Repositioned & Light Editorial Style) */}
             <div
-              data-testid="hero-highlight-cards"
-              className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 w-full max-w-[860px]"
+              data-testid="hero-mentor-credentials"
+              className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 border-y border-[#E2E8F0] bg-white/75 backdrop-blur-xs px-5 py-2.5 w-full max-w-2xl text-xs sm:text-[13px]"
             >
-              {HERO_HIGHLIGHTS.map(({ id, label, Icon, iconBgClass }) => (
-                <div
-                  key={id}
-                  className="group relative rounded-xl p-[1px] bg-gradient-to-b from-white/25 via-[#3B82F6]/30 to-[#F59E0B]/25 shadow-[0_8px_20px_-12px_rgba(11,17,32,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#FBBF24]/65 hover:via-[#60A5FA]/45 hover:to-[#F59E0B]/50"
-                >
-                  <div className="h-full rounded-[11px] bg-gradient-to-br from-[#0F1B33] via-[#0B1222] to-[#080D1A] px-2.5 py-2 sm:px-3 sm:py-2.5 flex items-center justify-center sm:justify-start gap-2 sm:gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
-                    <div
-                      className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border ${iconBgClass} transition-transform duration-200 group-hover:scale-105`}
-                    >
-                      <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#FBBF24]" aria-hidden="true" />
-                    </div>
-                    <span className="text-[11.5px] sm:text-[12px] lg:text-[13px] font-bold tracking-[-0.01em] text-slate-100 leading-tight text-left lg:whitespace-nowrap">
-                      {label}
-                    </span>
-                  </div>
-                </div>
-              ))}
+              <div className="inline-flex items-center gap-2 text-[#475569]">
+                <GraduationCap className="h-4 w-4 text-[#2563EB] shrink-0" aria-hidden="true" />
+                <span>
+                  Learn from{' '}
+                  <strong className="font-extrabold text-[#0B1120]">
+                    Ex-McKinsey &amp; IIITB Alumni
+                  </strong>
+                </span>
+              </div>
+              <span
+                className="hidden sm:inline-block h-4 w-px bg-[#CBD5E1] shrink-0"
+                aria-hidden="true"
+              />
+              <div className="inline-flex items-center gap-2 text-[#475569]">
+                <Briefcase className="h-4 w-4 text-[#D97706] shrink-0" aria-hidden="true" />
+                <span>
+                  Experience from{' '}
+                  <strong className="font-extrabold text-[#0B1120]">
+                    Ex-Microsoft &amp; Jio
+                  </strong>
+                </span>
+              </div>
             </div>
 
-            {/* Centered Row of Core Covered Tool Chips */}
+            {/* Core Covered Tool Chips */}
             <div className="flex flex-wrap items-center justify-center gap-2">
               {HERO_CORE_TOOLS.map((t) => (
                 <CourseToolBadge
@@ -197,8 +176,8 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
               </Link>
             </div>
 
-            {/* Centered Pricing + Countdown Strip */}
-            <div className="w-full max-w-2xl rounded-2xl border-2 border-[#F59E0B]/70 bg-white/95 px-4 py-3.5 sm:px-6 sm:py-4 shadow-[0_14px_34px_-18px_rgba(245,158,11,0.32)] space-y-2.5">
+            {/* Pricing + Countdown Card */}
+            <div className="w-full max-w-2xl rounded-2xl border border-[#E2E8F0] bg-white/95 px-4 py-3.5 sm:px-6 sm:py-4 shadow-[0_14px_34px_-18px_rgba(15,23,42,0.18)] space-y-2.5">
               <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
                 <div className="flex items-baseline justify-center gap-2.5">
                   <span className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B1120] tabular-nums">
@@ -232,8 +211,8 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
               </div>
             </div>
 
-            {/* Centered Large Wide Shaking Primary CTA -> Dedicated Payment Page */}
-            <div className="w-full flex flex-col items-center pt-0.5">
+            {/* Primary CTA + Secondary LMS Login */}
+            <div className="w-full flex flex-col items-center gap-2.5 pt-0.5">
               <Link
                 href="/checkout"
                 className="animate-cta-catchy w-full max-w-2xl inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#EA580C] px-10 py-4 font-display text-lg sm:text-xl font-extrabold text-[#0B1120] border border-amber-300 shadow-[0_18px_36px_-14px_rgba(234,88,12,0.5)] hover:brightness-105 transition-all"
@@ -243,6 +222,44 @@ export function HeroSection({ config, initialNowMs, serverOffsetMs }) {
                 </span>
                 <ArrowRight className="relative z-10 h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
               </Link>
+              <Link
+                href="/student"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white/95 px-5 py-2 text-sm font-bold text-[#0B1120] hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors"
+              >
+                <LogIn className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                <span>Already paid? Login to LMS</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Clean Light Architectural 4-Column Outcome Strip (Moved to Bottom Anchor) */}
+          <div
+            data-testid="hero-highlight-cards"
+            className="mx-auto mt-7 sm:mt-8 max-w-5xl rounded-2xl border border-[#E2E8F0] bg-white/90 backdrop-blur-xs shadow-[0_10px_28px_-20px_rgba(15,23,42,0.22)] overflow-hidden"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
+              {HERO_HIGHLIGHTS.map(({ id, label, detail, Icon, iconClass }, idx) => (
+                <div
+                  key={id}
+                  className={`flex items-center gap-3 px-4 py-3.5 sm:px-5 sm:py-4 transition-colors hover:bg-[#F8FAFC] ${
+                    idx >= 2 ? 'sm:border-t lg:border-t-0 border-[#E2E8F0]' : ''
+                  }`}
+                >
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${iconClass}`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 text-left">
+                    <div className="font-display text-[13px] font-extrabold text-[#0B1120] leading-tight lg:whitespace-nowrap">
+                      {label}
+                    </div>
+                    <div className="text-[11.5px] font-medium text-[#64748B] leading-snug mt-0.5 truncate">
+                      {detail}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

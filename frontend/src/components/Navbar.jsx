@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, LogIn, Menu, X } from 'lucide-react';
 import { BRAND_LOGO_URL } from '@/data/webinarData';
 
 export function Navbar({ config }) {
@@ -32,7 +32,7 @@ export function Navbar({ config }) {
           />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-6 shrink-0" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0" aria-label="Main navigation">
           {navLinks.map((item) => (
             <Link
               key={item.href}
@@ -44,7 +44,14 @@ export function Navbar({ config }) {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center shrink-0">
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <Link
+            href="/student"
+            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs sm:text-[13px] font-bold text-[#0B1120] hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors"
+          >
+            <LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>LMS Login</span>
+          </Link>
           <Link
             href="/checkout"
             className="animate-cta-catchy inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-xl bg-gradient-to-r from-[#FDE047] via-[#FBBF24] to-[#F59E0B] px-4 py-2 text-xs sm:text-[13px] font-extrabold text-[#0B1120] border border-amber-300 hover:brightness-105 transition-all"
@@ -79,14 +86,24 @@ export function Navbar({ config }) {
               </Link>
             ))}
           </div>
-          <Link
-            href="/checkout"
-            onClick={() => setMobileOpen(false)}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-3 text-center text-sm font-extrabold text-white"
-          >
-            <span>Reserve My Seat · ₹{config.offerPriceInr}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-col gap-2">
+            <Link
+              href="/checkout"
+              onClick={() => setMobileOpen(false)}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-3 text-center text-sm font-extrabold text-white"
+            >
+              <span>Reserve My Seat · ₹{config.offerPriceInr}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/student"
+              onClick={() => setMobileOpen(false)}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-center text-sm font-bold text-[#0B1120] hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors"
+            >
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              <span>Already Paid? LMS Login</span>
+            </Link>
+          </div>
         </div>
       )}
     </header>

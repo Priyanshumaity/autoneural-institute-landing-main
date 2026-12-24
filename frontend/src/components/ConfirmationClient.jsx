@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  LogIn,
   MailCheck,
   Receipt,
 } from 'lucide-react';
@@ -37,14 +38,21 @@ export function ConfirmationClient() {
           </p>
           <div className="flex flex-col gap-2.5">
             <Link
+              href="/student"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#1D4ED8] transition-colors"
+            >
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              Login to Student LMS
+            </Link>
+            <Link
               href="/checkout"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#1D4ED8]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-5 py-3 text-sm font-bold text-[#111318] hover:bg-[#F8F8F9] transition-colors"
             >
               Reserve a Workshop Seat
             </Link>
             <Link
               href="/"
-              className="inline-flex w-full items-center justify-center rounded-xl border border-[#E5E7EB] px-5 py-3 text-sm font-bold text-[#111318] hover:bg-[#F8F8F9]"
+              className="inline-flex w-full items-center justify-center rounded-xl border border-transparent px-5 py-2.5 text-sm font-semibold text-[#4B5563] hover:text-[#111318]"
             >
               Back to Website
             </Link>
@@ -80,8 +88,15 @@ export function ConfirmationClient() {
 
           <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Link
-              href="/"
+              href="/student"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-4 font-display text-base font-extrabold text-white hover:bg-[#1D4ED8] transition-colors"
+            >
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              Login to Student LMS
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-4 font-display text-base font-bold text-white hover:bg-white/10 transition-colors"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
               Back to Masterclass Overview
